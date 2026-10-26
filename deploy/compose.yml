@@ -1,0 +1,39 @@
+name: tripmind
+services:
+  tripmind:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        VITE_AMAP_KEY: ${VITE_AMAP_KEY:-}
+        VITE_AMAP_SECURITY_CODE: ${VITE_AMAP_SECURITY_CODE:-}
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:8765"
+    env_file:
+      - ../repos/travel-planning-agent/aggentic_RAG/.env
+      - ../.env
+    environment:
+      LLM_PROVIDER: deepseek
+      EMBEDDING_PROVIDER: local
+      WORKFLOW_VERSION: v2
+      EMBEDDING_CACHE_DIR: /app/persist/models
+      CHROMA_PERSIST_DIR: /app/persist/vectors
+      MCP_CONFIG_PATH: /app/config/mcp.local.json
+      CORS_ORIGINS: http://127.0.0.1:8088,http://localhost:8088
+      ANONYMIZED_TELEMETRY: "false"
+      LANGCHAIN_TRACING_V2: "false"
+    volumes:
+      - sqlite:/app/main/backend/data
+      - vectors:/app/persist/vectors
+      - ../runtime/embedding-models:/app/persist/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+volumes:
+  sqlite:
+  vectors:

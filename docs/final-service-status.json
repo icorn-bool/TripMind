@@ -1,0 +1,62 @@
+[
+  {
+    "Service": "main-api",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:8765/api/health",
+    "Details": {
+      "status": "ok",
+      "checks": {
+        "database": "ok",
+        "mcp": "not initialized",
+        "api_key": "configured",
+        "llm_provider": "deepseek",
+        "embedding_provider": "local"
+      },
+      "version": "0.2.0"
+    }
+  },
+  {
+    "Service": "main-web",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:5173/",
+    "Details": null
+  },
+  {
+    "Service": "travel-agent-api",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:8080/health",
+    "Details": {
+      "status": "warning",
+      "message": "OPENAI_API_KEY 未配置",
+      "llm_model": "gpt-4o-mini",
+      "api_key_configured": false,
+      "timestamp": "2026-10-26T14:26:41.633468"
+    }
+  },
+  {
+    "Service": "travel-agent-web",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:8501/_stcore/health",
+    "Details": null
+  },
+  {
+    "Service": "tripbreeze-api",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:8100/healthz",
+    "Details": {
+      "status": "ok"
+    }
+  },
+  {
+    "Service": "tripbreeze-web",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:3000/",
+    "Details": null
+  }
+]

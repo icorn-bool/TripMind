@@ -1,20 +1,80 @@
 {
   "date": "2026-10-26",
   "timezone": "Asia/Shanghai",
-  "scope": "local_basic_deployment",
-  "main_backend_tests": {"passed": 113, "failed": 0},
-  "tripbreeze_backend_tests": {"passed": 453, "failed": 0},
-  "tripbreeze_frontend_tests": {"passed": 66, "failed": 0},
-  "travel_agent_persistence_tests": {"passed": 0, "failed": 2, "reason": "Redis and PostgreSQL are not installed/running"},
-  "frontend_production_builds": {"main": "passed", "tripbreeze": "passed"},
-  "setup_rerun_in_current_workspace": "passed",
+  "scope": "local_tripmind_v2_delivery",
+  "main_backend_tests": {
+    "passed": 170,
+    "failed": 0
+  },
+  "core_statement_coverage": {
+    "package": "travel_agent.tripmind",
+    "covered": 648,
+    "total": 691,
+    "percent": 93.77713458755427
+  },
+  "tripbreeze_backend_tests": {
+    "passed": 453,
+    "failed": 0
+  },
+  "tripbreeze_frontend_tests": {
+    "passed": 66,
+    "failed": 0
+  },
+  "travel_agent_persistence_tests": {
+    "passed": 0,
+    "failed": 2,
+    "reason": "Redis and PostgreSQL are not installed/running"
+  },
+  "frontend_production_builds": {
+    "main": "passed",
+    "tripbreeze": "passed"
+  },
+  "setup_rerun_in_current_workspace": "passed_before_final_V2_patch",
   "main_restart_and_auth_persistence": "passed",
   "clean_machine_installation": "not_tested",
-  "docker_deployment": "not_tested_docker_not_installed",
-  "live_provider_integration": "DeepSeek_chat_and_SSE_plan_passed_Amap_key_missing",
-  "local_chinese_rag": {"source_files": 21, "chunks": 41, "source_attributed_queries": 3},
+  "docker_deployment": {
+    "compose_config": "passed",
+    "linux_hash_lock": "resolved_not_installed",
+    "image_build": "not_tested_no_engine",
+    "container_volume_recovery": "not_tested"
+  },
+  "live_provider_integration": "DeepSeek_chat_Amap_POI_weather_walking_and_V2_edit_restore_passed",
+  "local_chinese_rag": {
+    "source_files": 21,
+    "chunks": 41,
+    "document_recall_at_5": 1,
+    "retrieval_queries": 50,
+    "label_review": "agent_authored_not_independently_human_reviewed"
+  },
+  "offline_rule_scenarios": {
+    "passed": 30,
+    "total": 30,
+    "accepted": 24,
+    "expected_budget_rejected": 6
+  },
   "personal_rag_isolation": "passed_with_real_local_embedding",
   "frontend_private_credential_scan": "passed",
-  "gate1": "pending_live_integration",
-  "workflow_version": "upstream_v1_unchanged"
+  "browser": {
+    "desktop": "passed",
+    "mobile_viewport": 390,
+    "mobile_scroll_width": 390,
+    "generate_edit_restore_reload": "passed"
+  },
+  "workflow_version": "v2_default_v1_retained",
+  "gates": {
+    "stage0": "passed",
+    "stage1": "main_passed_reference_persistence_pending",
+    "stage2": "passed",
+    "stage3": "passed",
+    "stage4": "passed",
+    "stage5": "engineering_passed_independent_quality_assessment_pending",
+    "stage6": "artifacts_ready_runtime_pending"
+  },
+  "limitations": [
+    "Prices, opening hours and reservations remain unverified",
+    "No controlled V1 versus V2 quality comparison",
+    "In-flight jobs are in memory and do not resume after process restart",
+    "No public deployment"
+  ],
+  "production_spa_and_api_404": "passed_after_Windows_separator_fix"
 }

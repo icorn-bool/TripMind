@@ -1,0 +1,6 @@
+# Resolve for CPython 3.12 / Linux x86_64 using the tested Windows versions as constraints.
+-c main-py312.lock
+-r ../repos/travel-planning-agent/aggentic_RAG/requirements.txt
+-r ../repos/travel-planning-agent/aggentic_RAG/backend/requirements.txt
+fastembed==0.9.1
+PyJWT==2.15.1

@@ -18,10 +18,10 @@ index 30e9c03..7b0fcc1 100644
 \ No newline at end of file
 +**/.pytest_cache/
 diff --git a/aggentic_RAG/backend/app/main.py b/aggentic_RAG/backend/app/main.py
-index 7b94486..5f594fd 100644
+index 7b94486..c6c8a48 100644
 --- a/aggentic_RAG/backend/app/main.py
 +++ b/aggentic_RAG/backend/app/main.py
-@@ -25,6 +25,17 @@ from fastapi.middleware.cors import CORSMiddleware
+@@ -25,6 +25,20 @@ from fastapi.middleware.cors import CORSMiddleware
  from fastapi.middleware.gzip import GZipMiddleware
  from fastapi.responses import JSONResponse
  from fastapi.staticfiles import StaticFiles
@@ -33,13 +33,16 @@ index 7b94486..5f594fd 100644
 +        try:
 +            return await super().get_response(path, scope)
 +        except StarletteHTTPException as exc:
-+            if exc.status_code == 404 and not path.startswith(("api/", "docs", "redoc")) and "." not in path.rsplit("/", 1)[-1]:
++            # StaticFiles normalizes separators to backslashes on Windows.
++            url_path = path.replace("\\", "/").strip("/")
++            reserved = url_path.split("/", 1)[0] in {"api", "docs", "redoc"}
++            if exc.status_code == 404 and not reserved and "." not in url_path.rsplit("/", 1)[-1]:
 +                return await super().get_response("index.html", scope)
 +            raise
  
  # 将 backend/ 和 aggentic_RAG/ 加入 sys.path
  _BACKEND = Path(__file__).resolve().parent.parent  # backend/
-@@ -47,6 +58,8 @@ async def lifespan(app: FastAPI):
+@@ -47,6 +61,8 @@ async def lifespan(app: FastAPI):
      yield
      # ---- 关闭阶段 ----
      logger.info("Travel Plan API 正在关闭...")
@@ -48,7 +51,7 @@ index 7b94486..5f594fd 100644
      # 关闭 MCP 连接
      try:
          from travel_agent.tools.mcp_tools import shutdown_mcp_manager
-@@ -104,11 +117,13 @@ def create_app() -> FastAPI:
+@@ -104,11 +120,13 @@ def create_app() -> FastAPI:
      app.include_router(modify.router, prefix="/api/plan", tags=["修改与多方案"])
      app.include_router(feedback.router, prefix="/api/feedback", tags=["用户反馈"])
      app.include_router(admin.router, prefix="/api", tags=["管理员"])
@@ -64,10 +67,18 @@ index 7b94486..5f594fd 100644
      return app
  
 diff --git a/aggentic_RAG/backend/app/routers/config.py b/aggentic_RAG/backend/app/routers/config.py
-index 14d082e..d3569c0 100644
+index 14d082e..635131f 100644
 --- a/aggentic_RAG/backend/app/routers/config.py
 +++ b/aggentic_RAG/backend/app/routers/config.py
-@@ -48,6 +48,8 @@ async def get_config():
+@@ -1,4 +1,6 @@
+-from fastapi import APIRouter
++from fastapi import APIRouter, Depends
++from app.routers.auth import require_admin
++from app.schemas.auth import UserInfo
+ from pydantic import BaseModel, Field
+ from typing import Dict, Any, Optional
+ 
+@@ -48,6 +50,8 @@ async def get_config():
  # ========== 模型配置 API ==========
  
  AVAILABLE_MODELS = [
@@ -76,6 +87,15 @@ index 14d082e..d3569c0 100644
      "glm-5.1",
      "deepseek-v3",
      "deepseek-r1",
+@@ -79,7 +83,7 @@ async def get_models_config():
+ 
+ 
+ @router.put("/config/models")
+-async def update_models_config(body: ModelUpdateRequest):
++async def update_models_config(body: ModelUpdateRequest, user: UserInfo = Depends(require_admin)):
+     """更新模块的模型配置"""
+     from app.services.model_config_service import update_model_config
+     update_model_config(body.models)
 diff --git a/aggentic_RAG/backend/app/routers/health.py b/aggentic_RAG/backend/app/routers/health.py
 index 7b3104d..b002197 100644
 --- a/aggentic_RAG/backend/app/routers/health.py
@@ -300,6 +320,49 @@ index 08c75a9..67d213e 100644
              resp = await c.get("/api/auth/me")
 -        assert resp.status_code == 200  # 返回 None（非强制登录）
 +        assert resp.status_code == 401  # /me requires authentication.
+diff --git a/aggentic_RAG/backend/tests/test_model_config.py b/aggentic_RAG/backend/tests/test_model_config.py
+index 01da79c..cce7298 100644
+--- a/aggentic_RAG/backend/tests/test_model_config.py
++++ b/aggentic_RAG/backend/tests/test_model_config.py
+@@ -68,6 +68,12 @@ class TestModelConfigService:
+ class TestModelConfigAPI:
+     """测试模型配置 API 端点"""
+ 
++    @pytest.fixture
++    def admin_headers(self, register_user, monkeypatch):
++        monkeypatch.setattr("app.auth.ADMIN_USERS", {"config_admin"})
++        _, token = register_user("config_admin")
++        return {"Authorization": "Bearer " + token}
++
+     @pytest.mark.asyncio
+     async def test_get_models_config(self, test_db, client):
+         """GET /api/config/models 应返回模型配置和可用模型列表"""
+@@ -81,10 +87,10 @@ class TestModelConfigAPI:
+         assert len(data["available_models"]) > 0
+ 
+     @pytest.mark.asyncio
+-    async def test_update_models_config(self, test_db, client):
++    async def test_update_models_config(self, test_db, client, admin_headers):
+         """PUT /api/config/models 应更新模型配置"""
+         async with await client() as ac:
+-            resp = await ac.put("/api/config/models", json={
++            resp = await ac.put("/api/config/models", headers=admin_headers, json={
+                 "models": {
+                     "planner": {"model": "deepseek-v3", "temperature": 0.5},
+                     "synthesizer": {"model": "qwen-max"},
+@@ -97,10 +103,10 @@ class TestModelConfigAPI:
+         assert data["models"]["planner"]["temperature"] == 0.5
+ 
+     @pytest.mark.asyncio
+-    async def test_update_invalid_module_ignored(self, test_db, client):
++    async def test_update_invalid_module_ignored(self, test_db, client, admin_headers):
+         """更新不存在的模块应被忽略"""
+         async with await client() as ac:
+-            resp = await ac.put("/api/config/models", json={
++            resp = await ac.put("/api/config/models", headers=admin_headers, json={
+                 "models": {
+                     "nonexistent_module": {"model": "gpt-4o"},
+                     "planner": {"model": "glm-5.1"},
 diff --git a/aggentic_RAG/frontend/index.html b/aggentic_RAG/frontend/index.html
 index 7bb8851..1d2cfac 100644
 --- a/aggentic_RAG/frontend/index.html
@@ -410,6 +473,37 @@ index 901d447..a8ad06e 100644
    { path: "/", name: "home", component: HomeView, meta: { title: "旅行规划" } },
    { path: "/sessions", name: "sessions", component: () => import("../views/SessionsView.vue"), meta: { title: "我的规划" } },
    { path: "/knowledge", name: "knowledge", component: () => import("../views/KnowledgeBaseView.vue"), meta: { title: "知识库" } },
+diff --git a/aggentic_RAG/frontend/src/views/ConfigView.vue b/aggentic_RAG/frontend/src/views/ConfigView.vue
+index f2a21b6..97aa56b 100644
+--- a/aggentic_RAG/frontend/src/views/ConfigView.vue
++++ b/aggentic_RAG/frontend/src/views/ConfigView.vue
+@@ -3,6 +3,8 @@ import { ref, onMounted } from "vue";
+ import api from "../services/api.js";
+ import EmptyState from "../components/EmptyState.vue";
+ import { useToast } from "../composables/useToast.js";
++import { useAuth } from "../composables/useAuth.js";
++const { isAdmin, checkAdmin } = useAuth();
+ 
+ const { success, error: toastError } = useToast();
+ 
+@@ -14,6 +16,7 @@ const saving = ref(false);
+ const error = ref("");
+ 
+ onMounted(async () => {
++  await checkAdmin();
+   try {
+     const [configRes, modelsRes] = await Promise.all([
+       api.get("/api/config"),
+@@ -98,7 +101,8 @@ const moduleOrder = [
+           </div>
+         </div>
+ 
+-        <button class="btn btn-primary mt-3" @click="saveModels" :disabled="saving">
++        <p v-if="!isAdmin" class="text-muted mt-2">当前为只读配置；全局模型设置由管理员维护。</p>
++        <button class="btn btn-primary mt-3" @click="saveModels" :disabled="saving || !isAdmin">
+           {{ saving ? "保存中…" : "保存模型配置" }}
+         </button>
+       </div>
 diff --git a/aggentic_RAG/frontend/src/views/SessionsView.vue b/aggentic_RAG/frontend/src/views/SessionsView.vue
 index 1b62cb1..5b62402 100644
 --- a/aggentic_RAG/frontend/src/views/SessionsView.vue
@@ -675,7 +769,7 @@ index 78de785..5814fa9 100644
      async def call_tool(self, server_name: str, tool_name: str, **kwargs) -> str:
          """
 diff --git a/aggentic_RAG/travel_agent/tools/rag_tool.py b/aggentic_RAG/travel_agent/tools/rag_tool.py
-index d09021a..c7471ce 100644
+index d09021a..04b8160 100644
 --- a/aggentic_RAG/travel_agent/tools/rag_tool.py
 +++ b/aggentic_RAG/travel_agent/tools/rag_tool.py
 @@ -2,7 +2,7 @@
@@ -699,6 +793,16 @@ index d09021a..c7471ce 100644
          
          # 文本分割器
          self.text_splitter = RecursiveCharacterTextSplitter(
+@@ -249,6 +246,9 @@ class TravelRAG:
+         
+         # 分割文档
+         split_docs = self.text_splitter.split_documents(documents)
++        from ..tripmind.rag_metadata import metadata_for
++        for index, doc in enumerate(split_docs):
++            doc.metadata.update(metadata_for(doc.metadata.get("source", ""), self.generate_doc_id(doc, index)))
+         print(f"✅ 文档分割完成，共 {len(split_docs)} 个块")
+         
+         # 生成UUID
 diff --git a/aggentic_RAG/travel_agent/tools/resilient.py b/aggentic_RAG/travel_agent/tools/resilient.py
 index 4f15844..bf243db 100644
 --- a/aggentic_RAG/travel_agent/tools/resilient.py
@@ -1124,6 +1228,152 @@ index 0000000..fc3dbb5
 +    costs = estimate_budget(req, days*activities)
 +    assert costs.estimated_max == sum(item.estimated_max for item in costs.items)
 +    assert all(item.basis == "planning_assumption" for item in costs.items)
+diff --git a/aggentic_RAG/backend/tests/test_tripmind_providers.py b/aggentic_RAG/backend/tests/test_tripmind_providers.py
+new file mode 100644
+index 0000000..fb433b5
+--- /dev/null
++++ b/aggentic_RAG/backend/tests/test_tripmind_providers.py
+@@ -0,0 +1,107 @@
++from datetime import datetime, timezone
++from types import SimpleNamespace
++import pytest
++from langchain_core.documents import Document
++from travel_agent.tripmind.models import TravelRequest, Poi
++from travel_agent.tripmind.providers import Providers
++from travel_agent.tripmind.workflow import LLM, Advice
++
++
++class Adapter:
++    def __init__(self, fail=False, empty=False): self.calls = 0; self.fail = fail; self.empty = empty
++    async def call_tool(self, name, arguments):
++        self.calls += 1
++        if self.fail: raise RuntimeError("secret-key-in-upstream-url")
++        base = {"status":"1","retrieved_at":datetime.now(timezone.utc).isoformat(),"source_url":"https://restapi.amap.com/test"}
++        if name == "maps_text_search":
++            n = self.calls*10
++            base["pois"] = [] if self.empty else [{"id":f"P{n+i}","name":f"博物馆{i}","location":f"120.{i},30.1","cityname":"杭州市","typecode":"140100","address":"街道"} for i in range(6)] + [
++                {"id":"bad","name":"博物馆停车场","location":"120.1,30.1","cityname":"杭州市","typecode":"110000"},
++                {"id":"foreign","name":"别处博物馆","location":"120.1,30.1","cityname":"上海市","typecode":"140100"}]
++        elif name == "maps_weather": base["forecasts"] = [{"date":"2030-05-01","dayweather":"晴"}]
++        else: base["route"] = {} if self.empty else {"paths":[{"duration":"121","distance":"155"}],"transits":[{"duration":"121","distance":"155"}]}
++        return base
++
++
++def req(**values):
++    return TravelRequest.model_validate({"destination":"杭州","start_date":"2030-05-01","end_date":"2030-05-02","budget":"2000", **values})
++
++
++@pytest.mark.asyncio
++async def test_filter_city_cache_and_call_limit():
++    adapter = Adapter(); provider = Providers(adapter)
++    pois, refs = await provider.search("杭州", "博物馆", True)
++    assert len(pois) == 6 and all(p.indoor for p in pois)
++    assert all(p.poi_id not in {"bad","foreign"} for p in pois)
++    await provider.search("杭州", "博物馆", True)
++    assert adapter.calls == 1
++    provider.calls = 32
++    result = await provider.call("maps_geo", address="另一处")
++    assert result.status == "error" and adapter.calls == 1
++
++
++@pytest.mark.asyncio
++async def test_provider_errors_are_redacted_and_weather_is_not_fabricated():
++    provider = Providers(Adapter(fail=True))
++    result = await provider.call("maps_weather", city="杭州")
++    assert result.status == "unavailable" and "secret-key" not in result.model_dump_json()
++    forecasts, references, warnings = await provider.weather(req())
++    assert forecasts == {} and references == [] and warnings
++
++
++@pytest.mark.asyncio
++async def test_attractions_require_enough_real_pois():
++    provider = Providers(Adapter())
++    pois, refs = await provider.attractions(req())
++    assert len(pois) >= 4 and len({p.poi_id for p in pois}) == len(pois)
++    with pytest.raises(ValueError, match="少于所需"):
++        await Providers(Adapter(empty=True)).attractions(req())
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("mode", ["walking","driving","transit"])
++async def test_route_duration_and_source(mode):
++    a=Poi(poi_id="A",name="甲",longitude=120,latitude=30,source_id="a")
++    b=Poi(poi_id="B",name="乙",longitude=120.1,latitude=30.1,source_id="b")
++    transfer, ref = await Providers(Adapter()).route(a,b,req(transport=mode))
++    assert transfer.duration_minutes == 3
++    assert ref.fields["from_poi_id"] == "A" and transfer.source_id == ref.source_id
++    with pytest.raises(ValueError, match="可用路线"):
++        await Providers(Adapter(empty=True)).route(a,b,req(transport=mode))
++
++
++@pytest.mark.asyncio
++async def test_city_filtered_rag_retains_source_and_handles_absence(monkeypatch):
++    from travel_agent.tools import rag_tool
++    def search(query, k, filter):
++        assert filter == {"city":"杭州"}
++        return [Document(page_content="杭州游览资料", metadata={"source":"03_杭州西湖攻略.md","chunk_id":"chunk-a","title":"西湖"})]
++    monkeypatch.setattr(rag_tool, "get_rag_instance", lambda: SimpleNamespace(vector_store=SimpleNamespace(similarity_search=search)))
++    refs = await Providers(Adapter()).knowledge("杭州市")
++    assert refs[0].source_type == "local_guide" and "publication" not in refs[0].source_url
++    monkeypatch.setattr(rag_tool, "get_rag_instance", lambda: SimpleNamespace(vector_store=None))
++    assert await Providers(Adapter()).knowledge("杭州") == []
++
++
++@pytest.mark.asyncio
++async def test_llm_budget_and_usage_tracking(monkeypatch):
++    from app.services import model_config_service
++    class Stub:
++        def with_structured_output(self, schema, **kwargs): self.schema=schema; return self
++        async def ainvoke(self, messages, **kwargs):
++            assert kwargs["max_tokens"] == 6000
++            return {"parsed":Advice(recommendations=["测试建议"]),"raw":SimpleNamespace(usage_metadata={"input_tokens":3,"output_tokens":2})}
++    monkeypatch.setattr(model_config_service,"get_llm_for_module",lambda name:Stub())
++    llm=LLM(); result=await llm.ask("weather",Advice,{})
++    assert result.recommendations and llm.metrics[0]["input_tokens"] == 3
++    llm.calls=8
++    with pytest.raises(ValueError,match="上限"): await llm.ask("weather",Advice,{})
++
++
++@pytest.mark.asyncio
++async def test_model_update_requires_admin(client,register_user):
++    _, token=register_user("normal_config_user")
++    async with await client() as c:
++        body={"models":{"planner":{"model":"deepseek-flash"}}}
++        assert (await c.put("/api/config/models",json=body)).status_code == 401
++        assert (await c.put("/api/config/models",json=body,headers={"Authorization":"Bearer "+token})).status_code == 403
+diff --git a/aggentic_RAG/backend/tests/test_tripmind_static.py b/aggentic_RAG/backend/tests/test_tripmind_static.py
+new file mode 100644
+index 0000000..8e483f4
+--- /dev/null
++++ b/aggentic_RAG/backend/tests/test_tripmind_static.py
+@@ -0,0 +1,27 @@
++"""SPA deep links must not turn unknown API or asset paths into successful HTML."""
++import pytest
++from fastapi import FastAPI
++from fastapi.testclient import TestClient
++
++
++@pytest.mark.parametrize("path,status", [
++    ("/tripmind", 200),
++    ("/sessions", 200),
++    ("/api", 404),
++    ("/api/nonexistent", 404),
++    ("/docs/nonexistent", 404),
++    ("/redoc/nonexistent", 404),
++    ("/missing.js", 404),
++])
++def test_spa_deep_links_preserve_namespace_errors(tmp_path, path, status):
++    from app.main import SPAStaticFiles
++    (tmp_path / "index.html").write_text("<html>TripMind</html>", encoding="utf-8")
++    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
++    app.mount("/", SPAStaticFiles(directory=str(tmp_path), html=True))
++    with TestClient(app) as client:
++        response = client.get(path)
++        assert response.status_code == status
++        if status == 200:
++            assert "TripMind" in response.text
++        else:
++            assert response.json() == {"detail": "Not Found"}
 diff --git a/aggentic_RAG/backend/tests/test_tripmind_storage_api.py b/aggentic_RAG/backend/tests/test_tripmind_storage_api.py
 new file mode 100644
 index 0000000..ce52f69
@@ -1971,7 +2221,7 @@ index 0000000..609248d
 +    target_version: int = Field(ge=1)
 diff --git a/aggentic_RAG/travel_agent/tripmind/providers.py b/aggentic_RAG/travel_agent/tripmind/providers.py
 new file mode 100644
-index 0000000..2c9afd5
+index 0000000..3409d30
 --- /dev/null
 +++ b/aggentic_RAG/travel_agent/tripmind/providers.py
 @@ -0,0 +1,141 @@
@@ -2035,7 +2285,7 @@ index 0000000..2c9afd5
 +            if not useful_poi(raw) or not raw.get("id"):
 +                continue
 +            provider_city = raw.get("cityname")
-+            if isinstance(provider_city, str) and city.removesuffix("市") not in provider_city:
++            if not isinstance(provider_city, str) or city.removesuffix("市") not in provider_city + str(raw.get("adname", "")):
 +                continue
 +            indoor = any(word in raw["name"] for word in INDOOR)
 +            if indoor_only and not indoor:
@@ -2050,7 +2300,7 @@ index 0000000..2c9afd5
 +                continue
 +            pois.append(poi)
 +            refs.append(Evidence(source_id=source, source_type="poi", provider="amap", source_url=result.source_url,
-+                                 retrieved_at=result.retrieved_at, fields={**poi.model_dump(), "city": provider_city if isinstance(provider_city, str) else city}))
++                                 retrieved_at=result.retrieved_at, fields={**poi.model_dump(), "city": provider_city + str(raw.get("adname", ""))}))
 +        return pois, refs
 +
 +    async def attractions(self, request: TravelRequest):
@@ -2116,6 +2366,24 @@ index 0000000..2c9afd5
 +        ref = Evidence(source_id=source, source_type="route", provider="amap", source_url=result.source_url,
 +                       retrieved_at=result.retrieved_at, fields=transfer.model_dump())
 +        return transfer, ref
+diff --git a/aggentic_RAG/travel_agent/tripmind/rag_metadata.py b/aggentic_RAG/travel_agent/tripmind/rag_metadata.py
+new file mode 100644
+index 0000000..a30c9f7
+--- /dev/null
++++ b/aggentic_RAG/travel_agent/tripmind/rag_metadata.py
+@@ -0,0 +1,12 @@
++from datetime import datetime, timezone
++import hashlib
++from pathlib import Path
++
++CITIES = ["北京", "上海", "杭州", "成都", "西安", "三亚", "苏州", "丽江", "重庆", "桂林", "厦门", "张家界", "九寨沟", "大理", "黄山", "拉萨", "哈尔滨", "青岛", "广州", "南京", "深圳", "长沙", "武汉", "天津", "昆明"]
++
++
++def metadata_for(source, chunk_id):
++    filename = Path(source).name
++    return {"city": next((city for city in CITIES if city in filename), "unknown"), "title": filename,
++            "chunk_id": str(chunk_id), "source_id": "guide:"+hashlib.sha256(str(chunk_id).encode()).hexdigest()[:24],
++            "indexed_at": datetime.now(timezone.utc).isoformat(), "freshness": "publication_date_unverified"}
 diff --git a/aggentic_RAG/travel_agent/tripmind/storage.py b/aggentic_RAG/travel_agent/tripmind/storage.py
 new file mode 100644
 index 0000000..7b85662

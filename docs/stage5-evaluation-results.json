@@ -1,0 +1,15 @@
+{
+  "rule_scenarios": 30,
+  "rule_passed": 30,
+  "accepted": 24,
+  "expected_budget_rejections": 6,
+  "rule_provider_and_llm": "explicit offline test fixtures",
+  "retrieval_queries": 50,
+  "document_recall_at_5": 1.0,
+  "retrieval_model": "real local Chinese BGE; no city filter used for this metric",
+  "limitations": [
+    "Retrieval labels are agent-authored and not independently human-reviewed",
+    "Offline scenarios test engineering invariants, not real-world recommendation quality",
+    "No controlled claim that V2 is better than V1 is made"
+  ]
+}

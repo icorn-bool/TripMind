@@ -1,0 +1,266 @@
+[
+  {
+    "case": 1,
+    "expected": "reject",
+    "actual": "reject",
+    "passed": true,
+    "days": 2,
+    "people": 1
+  },
+  {
+    "case": 2,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 3,
+    "people": 1,
+    "estimated_max": "1200"
+  },
+  {
+    "case": 3,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 4,
+    "people": 1,
+    "estimated_max": "1860"
+  },
+  {
+    "case": 4,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 5,
+    "people": 1,
+    "estimated_max": "1570"
+  },
+  {
+    "case": 5,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 6,
+    "people": 1,
+    "estimated_max": "2580"
+  },
+  {
+    "case": 6,
+    "expected": "reject",
+    "actual": "reject",
+    "passed": true,
+    "days": 7,
+    "people": 1
+  },
+  {
+    "case": 7,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 2,
+    "people": 2,
+    "estimated_max": "860"
+  },
+  {
+    "case": 8,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 3,
+    "people": 2,
+    "estimated_max": "2040"
+  },
+  {
+    "case": 9,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 4,
+    "people": 2,
+    "estimated_max": "3180"
+  },
+  {
+    "case": 10,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 5,
+    "people": 2,
+    "estimated_max": "2420"
+  },
+  {
+    "case": 11,
+    "expected": "reject",
+    "actual": "reject",
+    "passed": true,
+    "days": 6,
+    "people": 2
+  },
+  {
+    "case": 12,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 7,
+    "people": 2,
+    "estimated_max": "5700"
+  },
+  {
+    "case": 13,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 2,
+    "people": 3,
+    "estimated_max": "1380"
+  },
+  {
+    "case": 14,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 3,
+    "people": 3,
+    "estimated_max": "3240"
+  },
+  {
+    "case": 15,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 4,
+    "people": 3,
+    "estimated_max": "5040"
+  },
+  {
+    "case": 16,
+    "expected": "reject",
+    "actual": "reject",
+    "passed": true,
+    "days": 5,
+    "people": 3
+  },
+  {
+    "case": 17,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 6,
+    "people": 3,
+    "estimated_max": "6840"
+  },
+  {
+    "case": 18,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 7,
+    "people": 3,
+    "estimated_max": "9090"
+  },
+  {
+    "case": 19,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 2,
+    "people": 4,
+    "estimated_max": "1720"
+  },
+  {
+    "case": 20,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 3,
+    "people": 4,
+    "estimated_max": "4080"
+  },
+  {
+    "case": 21,
+    "expected": "reject",
+    "actual": "reject",
+    "passed": true,
+    "days": 4,
+    "people": 4
+  },
+  {
+    "case": 22,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 5,
+    "people": 4,
+    "estimated_max": "4840"
+  },
+  {
+    "case": 23,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 6,
+    "people": 4,
+    "estimated_max": "8520"
+  },
+  {
+    "case": 24,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 7,
+    "people": 4,
+    "estimated_max": "11400"
+  },
+  {
+    "case": 25,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 2,
+    "people": 5,
+    "estimated_max": "2240"
+  },
+  {
+    "case": 26,
+    "expected": "reject",
+    "actual": "reject",
+    "passed": true,
+    "days": 3,
+    "people": 5
+  },
+  {
+    "case": 27,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 4,
+    "people": 5,
+    "estimated_max": "8220"
+  },
+  {
+    "case": 28,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 5,
+    "people": 5,
+    "estimated_max": "6410"
+  },
+  {
+    "case": 29,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 6,
+    "people": 5,
+    "estimated_max": "11100"
+  },
+  {
+    "case": 30,
+    "expected": "accept",
+    "actual": "accept",
+    "passed": true,
+    "days": 7,
+    "people": 5,
+    "estimated_max": "14790"
+  }
+]

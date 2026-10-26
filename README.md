@@ -1,72 +1,83 @@
-# TripMind · 基础部署工作区
+# TripMind · 智能旅行规划系统
 
-2026-10-26 已完成三个仓库拉取、版本锁定、隔离依赖安装、前后端本机启动，并继续完成 DeepSeek 和本地中文 RAG 联调。地图、天气与参考项目数据库联调仍待完成；尚未开始 V2 多 Agent 改造。
+项目目录：`E:\AI-Agent\TripMind`。2026-10-26 已完成三仓库基础部署，并在主仓库上完成可本地使用的 V2：DeepSeek、多专家规划、真实高德 POI/路线/天气、本地中文 RAG、结构化行程、局部修改和历史恢复。
 
-**后续进展：DeepSeek 已真实接通，本地中文 RAG 已入库 21 个文件、41 块，真实规划/SSE/历史保存已验证，主后端 113 项测试通过。统一配置放在本目录 `.env`，当前还需填写 `AMAP_WEB_SERVICE_KEY`。** 详见 [DeepSeek 接入记录](docs/deepseek-integration.md)。
+**使用入口：[TripMind](http://127.0.0.1:5173/tripmind)**。首次进入注册自己的账号。也可使用后端托管的生产构建：[8765/tripmind](http://127.0.0.1:8765/tripmind)。API 文档：[8765/docs](http://127.0.0.1:8765/docs)。全部服务仅对本机开放。
 
-| 项目 | 页面入口 | API 文档 | 当前状态 |
-|---|---|---|---|
-| 主项目 travel-planning-agent | <http://127.0.0.1:5173> | <http://127.0.0.1:8765/docs> | DeepSeek/本地 RAG/SSE/SQLite 可用；高德 Key 待配置 |
-| 架构参考 Travel-Agent | <http://127.0.0.1:8501> | <http://127.0.0.1:8080/docs> | Streamlit/FastAPI 可用，显式 Mock 接口通过；真实模型和持久化待配置 |
-| 工程参考 TripBreeze | <http://127.0.0.1:3000> | <http://127.0.0.1:8100/docs> | Next 生产构建/FastAPI 可用；登录、历史和规划需要数据库及 API Key |
+支持单个国内目的地、2–7天、1–20人。程序验证预算估算上界、每日时间、真实交通时长、地点来源和版本一致性。费用为明确标注的估算，不含往返目的地的大交通与购物；门票、开放时间和预约状态仍需出行前核实。超过高德预报范围时显示天气不可用，不补写预测。
 
-所有入口只监听本机回环地址。主项目已完成生产前端构建，也可通过 <http://127.0.0.1:8765> 查看构建后的页面；开发入口 5173 带有 API 代理。
+## 配置
 
-## 日常操作
+私密凭据统一放在本目录 **`.env`**，已加入 Git 忽略。DeepSeek 和高德 Web 服务 Key 已通过真实调用验证，不必再发送到聊天。
 
-在 PowerShell 中执行：
+```dotenv
+LLM_PROVIDER=deepseek
+DEEPSEEK_API_KEY=在本地填写
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_MODEL=deepseek-flash
+DEEPSEEK_ANALYSIS_MODEL=deepseek-flash
+AMAP_WEB_SERVICE_KEY=在本地填写
+EMBEDDING_PROVIDER=local
+EMBEDDING_LOCAL_MODEL=BAAI/bge-small-zh-v1.5
+WORKFLOW_VERSION=v2
+```
+
+`VITE_AMAP_KEY` 和 `VITE_AMAP_SECURITY_CODE` 是可选的高德 JS 地图凭据。未填时活动仍有真实高德地点链接；如需页面内地图，申请 JSAPI 凭据并填写这两项，再重新构建和启动。不要把 Web 服务 Key 填到 `VITE_` 字段。
+
+JWT 随机密钥由初始化脚本保存在主仓库 `.env`，已有密钥不会覆盖。没有默认管理员账号，`ADMIN_USERS` 为空；普通用户不能修改全局模型配置。请勿运行上游带固定口令的 `create_admin.py`。
+
+## 启停与验证
+
+在 PowerShell 中运行：
 
 ```powershell
 cd E:\AI-Agent\TripMind
-.\scripts\start.ps1                 # 六个服务，重复启动不会创建多份
-.\scripts\status.ps1                # HTTP 可达性检查
-.\scripts\stop.ps1                  # 核对 PID、启动时间和路径后停止自己的进程树
-.\scripts\start.ps1 -Project main   # 仅主项目；还支持 travel-agent/tripbreeze
-.\scripts\test.ps1                  # 113 + 453 + 66 项离线测试
-.\runtime\main312\Scripts\python.exe .\scripts\smoke.py
+.\scripts\start.ps1 -Project main
+.\scripts\status.ps1
+.\scripts\stop.ps1 -Project main
 ```
 
-首次安装或恢复依赖：`.\scripts\setup.ps1`。该脚本会停止本工作区已管理的服务、验证固定 Commit、应用最小补丁、同步依赖并构建前端，最后再运行 `start.ps1`。需要联网；已有 `.env` 不会覆盖。若缺少 Codex 自带 Python，可通过 `-BootstrapPython C:\path\to\python.exe` 指定可用解释器。
+修改服务端配置后停止、重新启动主项目。启动全部六个服务用 `start.ps1`，停止全部用 `stop.ps1`；脚本核对进程身份后只管理本工作区进程树。日志位于 `logs/`。HTTP 200 表示存活，业务就绪以真实 Provider 和闭环报告为准。
 
-启动日志位于 `logs/<服务名>.out.log` 和 `.err.log`。HTTP 200 表示进程可访问，**不代表外部 API 或业务闭环已就绪**；`status.ps1 -Json` 可查看后端返回的详细状态。
-
-如果手动操作 Git 时提示仓库所有者不同，可仅对当前命令指定可信工作区，例如 `git -c safe.directory=E:/AI-Agent/TripMind/repos/travel-planning-agent -C E:/AI-Agent/TripMind/repos/travel-planning-agent diff`。setup 已对各固定路径作同样处理，没有修改全局 Git 安全设置。
-
-## 配置真实服务
-
-请在本地文件中填写凭据，不要提交到 Git：
-
-- 主项目：本工作区根目录 `.env` 中填写 `DEEPSEEK_API_KEY` 和 `AMAP_WEB_SERVICE_KEY`，本地 Embedding 无需密钥。JS 地图另填 `VITE_AMAP_KEY`、`VITE_AMAP_SECURITY_CODE`。旧百炼凭据和 MCP 仍可选用，优先使用根配置；详见接入记录。
-- Travel-Agent：`repos/Travel-Agent/backend/.env` 中配置 OpenAI 兼容模型、QWeather 和 Chroma Cloud。它的 RAG 实际使用 Chroma Cloud。
-- TripBreeze：`repos/tripbreeze-ai/.env` 中配置 `OPENAI_API_KEY`、`SERPAPI_API_KEY`、`DATABASE_URL`。缺少数据库时仅页面和健康接口可用，认证与历史不可用。构建 RAG 使用其原始 `scripts/rebuild_rag.py`，会调用真实 Embedding 服务。
-
-主项目 JWT 和 TripBreeze session secret 已本地随机生成；没有建立默认管理员账号，`ADMIN_USERS` 为空。修改配置后先 `stop.ps1` 再 `start.ps1`。不要运行上游默认弱口令的 `create_admin.py`。
-
-## 可选的参考项目数据库
-
-本机未安装 Docker、PostgreSQL、Redis。已提供 `deploy/compose.infra.yml`，**尚未实际构建或启动验证**。安装并启动 Docker Desktop 后执行：
+首次安装或恢复依赖：`scripts\setup.ps1`，联网拉取锁定源码/依赖并构建前端，保留已有配置；随后执行：
 
 ```powershell
-.\scripts\infra-start.ps1
-.\scripts\test.ps1 -WithInfrastructure
+.\scripts\download_embeddings.ps1
+.\runtime\main312\Scripts\python.exe .\scripts\prepare_rag.py
+.\scripts\start.ps1 -Project main
 ```
 
-该脚本启动本机 `15432` PostgreSQL 和 `16379` Redis，分别创建 `tripbreeze`、`travel_agent` 数据库并更新参考项目连接配置。密码来自被忽略的 `runtime/infra.env`。已有数据库卷不会重建。此配置只服务参考项目；主项目继续使用原有 SQLite/Chroma。
+若没有 Codex 自带 Python，用 `setup.ps1 -BootstrapPython C:\path\to\python.exe` 指定可用解释器。模型固定版本及 SHA 校验见下载脚本。完整新机器安装尚未验收；已有工作区 setup 重跑通过。Git 所有者提示可对单条命令添加 `-c safe.directory=E:/AI-Agent/TripMind`，无需修改全局配置。
 
-## 工程组织与证据
-
-```text
-TripMind/
-  repos/          三个独立 Git 仓库，未相互合并
-  runtime/        独立 Python、虚拟环境、缓存、进程记录和本地凭据
-  scripts/        安装、启动、停止、测试与存储探针
-  requirements/   主项目和 Travel-Agent 的实测依赖锁定
-  patches/        最小修复补丁，原始 Commit 保持不变
-  config/         MCP 空配置和填写示例
-  deploy/         参考项目可选数据库 Compose
-  docs/           原始方案、审计、验收报告和 JSON 证据
-  logs/           安装、构建、测试及运行原始日志
-  repos.lock.json 三仓库地址、分支、SHA 与许可证结果
+```powershell
+.\scripts\test.ps1
+.\runtime\main312\Scripts\python.exe .\scripts\check_providers.py --live
+.\runtime\main312\Scripts\python.exe .\scripts\evaluate_tripmind.py
+.\runtime\main312\Scripts\python.exe .\scripts\build_main_frontend.py
 ```
 
-主仓库 MIT 声明保留；两个参考仓库未发现许可证文件，当前独立运行和研究，不将其业务代码并入主项目。详见 [源码审计](docs/stage0_source_audit.md)、[部署验收](docs/stage1_baseline_report.md)、[依赖矩阵](docs/dependency_matrix.md) 和 [后续路线](docs/roadmap.md)。
+真实 Provider 检查会使用少量 API 额度。`live_v2_api.py` 是真实生成/编辑/恢复验收脚本，同样会产生 API 调用。
+
+## 验收结果与边界
+
+- 主后端 **170 项通过**；新增 `travel_agent.tripmind` 核心语句覆盖率 **93.78%**，不代表整个仓库覆盖率。
+- DeepSeek/高德真实生成、局部修改、跨用户隔离、冲突拒绝、恢复到新版本及重启持久化通过；浏览器桌面/390px 手机交互通过。
+- 中文 RAG：21 个原始资料文件、41 块；50 个回归问题文档 Recall@5=1.0。标注由开发代理编写，未经独立人工审核，不能据此声称 V2 推荐质量优于 V1。
+- 30 个明确使用离线模型和工具夹具的规则场景全部符合预期；生产前端构建和实际私密 Key 扫描通过。
+- Dockerfile、Linux 哈希依赖锁与 Compose 配置已提供并完成配置校验；**本机无 Docker 引擎，镜像构建、容器启动与卷恢复尚未实测**。操作见 [容器交付说明](docs/stage6_deployment.md)。
+
+详细证据：[Stage 4 行程与版本验收](docs/stage4_itinerary_report.md)、[Stage 5 评测](docs/stage5_quality_report.md)、[汇总](docs/validation-summary.json)、[路线与剩余工作](docs/roadmap.md)。
+
+## 三个基础仓库
+
+| 仓库 | 入口 | 用途与状态 |
+|---|---|---|
+| travel-planning-agent | [主页面](http://127.0.0.1:5173/tripmind) / [API](http://127.0.0.1:8765/docs) | 唯一业务底座；保留 V1，新增独立 V2 图与版本化页面 |
+| Travel-Agent | [Streamlit](http://127.0.0.1:8501) / [API](http://127.0.0.1:8080/docs) | 架构参考；页面可访问，持久化缺 PostgreSQL/Redis，2项集成测试明确失败 |
+| TripBreeze | [Next](http://127.0.0.1:3000) / [API](http://127.0.0.1:8100/docs) | 工程参考；453后端、66前端测试通过，真实认证/历史仍需其数据库与外部服务 |
+
+主项目不依赖参考项目数据库。可选 `deploy/compose.infra.yml` 与 `scripts/infra-start.ps1` 尚未启动实测。
+
+三仓库保留独立 Git 历史及固定 SHA，详见 `repos.lock.json`。主仓库 MIT 声明保留；另两个仓库未发现许可证文件，当前独立运行研究，未将其业务代码并入主项目。变更保存在根仓库累计补丁 `patches/main-baseline.patch`，setup 可重放；配置、数据库、缓存和日志不会提交。
+
+目录：`repos/` 源码；`scripts/` 运维与验收；`requirements/` 依赖锁；`patches/` 源码差异；`evals/` 回归数据；`deploy/` 容器配置；`docs/` 方案与证据；`runtime/` 隔离运行环境；`output/playwright/` 浏览器截图。

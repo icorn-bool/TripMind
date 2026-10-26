@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/tripmind",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  },
+  {
+    "path": "/sessions",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  },
+  {
+    "path": "/api/health",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  },
+  {
+    "path": "/api/tripmind/settings",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  },
+  {
+    "path": "/api",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "path": "/api/nonexistent",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "path": "/missing.js",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  }
+]

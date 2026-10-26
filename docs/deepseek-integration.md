@@ -1,3 +1,5 @@
+> 历史接入记录：下文保留初期状态。最新进展：DeepSeek与高德真实调用、V2生成/编辑/恢复、170项测试均已通过；当前说明见 README.md、stage4_itinerary_report.md、stage5_quality_report.md。
+
 # DeepSeek 与本地 RAG 接入记录
 
 更新日期：2026-10-26。继续使用 travel-planning-agent 作为唯一业务底座，参考仓库不合并。
