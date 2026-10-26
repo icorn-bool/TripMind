@@ -22,7 +22,7 @@ def check(name, fn):
 def main_auth():
     usernames = ["smoke_" + uuid.uuid4().hex[:14] for _ in range(2)]
     user_ids = []
-    with httpx.Client(base_url="http://127.0.0.1:8765", timeout=30) as client:
+    with httpx.Client(base_url="http://127.0.0.1:8765", timeout=30, trust_env=False) as client:
         try:
             tokens = []
             for username in usernames:
@@ -57,7 +57,7 @@ def main_auth():
 def reference_mock():
     response = httpx.post("http://127.0.0.1:8080/mock-plan", json={
         "destination": "杭州", "start_date": "2026-11-02", "end_date": "2026-11-04",
-        "budget_range": "经济型", "group_size": 1, "interests": ["历史文化"]}, timeout=30)
+        "budget_range": "经济型", "group_size": 1, "interests": ["历史文化"]}, timeout=30, trust_env=False)
     data = response.raise_for_status().json()
     assert data["status"] == "completed"
     assert "模拟" in data["message"]

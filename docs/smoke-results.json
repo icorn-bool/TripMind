@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-10-26T01:50:48.292791+00:00",
+  "recorded_at": "2026-10-26T01:53:07.280968+00:00",
   "real_provider_calls": false,
   "results": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "check": "travel_agent_explicit_mock_endpoint",
-      "passed": false,
-      "detail": "Server error '502 Bad Gateway' for url 'http://127.0.0.1:8080/mock-plan'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+      "passed": true,
+      "detail": "upstream MOCK endpoint passed; generated itinerary is a test fixture, not live travel data"
     },
     {
       "check": "chroma_cross_process_persistence",

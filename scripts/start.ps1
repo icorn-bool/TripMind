@@ -27,5 +27,14 @@ foreach ($Service in $TripMindServices) {
     $State[$Name] = @{ Pid=$Proc.Id; Started=$Proc.StartTime.ToUniversalTime().ToString('o'); Executable=$Python }
     $State | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $StatePath -Encoding utf8
     Write-Host "Started $Name (PID $($Proc.Id)): $($Service.Url)"
+    $Ready = $false
+    $Deadline = (Get-Date).AddSeconds(45)
+    do {
+        try {
+            $Response = Invoke-WebRequest -Uri $Service.Url -TimeoutSec 2 -UseBasicParsing
+            if ($Response.StatusCode -eq 200) { $Ready = $true; break }
+        } catch { Start-Sleep -Milliseconds 500 }
+    } while ((Get-Date) -lt $Deadline)
+    if (!$Ready) { throw "Service $Name did not become reachable within 45 seconds; inspect logs/$Name.err.log." }
 }
 

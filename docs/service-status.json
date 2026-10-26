@@ -23,10 +23,16 @@
   },
   {
     "Service": "travel-agent-api",
-    "Reachable": false,
-    "Http": null,
+    "Reachable": true,
+    "Http": 200,
     "Url": "http://127.0.0.1:8080/health",
-    "Details": "由于目标计算机积极拒绝，无法连接。 (127.0.0.1:8080)"
+    "Details": {
+      "status": "warning",
+      "message": "OPENAI_API_KEY 未配置",
+      "llm_model": "gpt-4o-mini",
+      "api_key_configured": false,
+      "timestamp": "2026-10-26T09:53:03.13902"
+    }
   },
   {
     "Service": "travel-agent-web",
