@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "generated_version": 1,
+  "edited_version": 2,
+  "restored_version": 3,
+  "unchanged_days": true,
+  "estimated_budget_not_increased": true,
+  "cross_user_isolation": true,
+  "stale_version_rejected": true,
+  "restart_persistence": true,
+  "model_and_map_calls": "real",
+  "note": "Prices and opening hours remain unverified"
+}
