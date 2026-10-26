@@ -1,0 +1,89 @@
+{
+  "source_revision": "73240af9e768f923aecb0c710d118d7333c0cb6a",
+  "files": [
+    {
+      "filename": "01_北京故宫攻略.md",
+      "sha256": "8bad687303a7e45f343f19442f68c744920a919db643444d663895ccb2ff1456"
+    },
+    {
+      "filename": "02_上海外滩攻略.md",
+      "sha256": "8218f9471cc7ff539c028290b64c0aee8b2f9fa772f680484f8e12b57c333d90"
+    },
+    {
+      "filename": "03_杭州西湖攻略.md",
+      "sha256": "09e649fa3333ca3d460988e7c2429429e78d0b4b524c9eef13c9eac0236533ce"
+    },
+    {
+      "filename": "04_成都大熊猫基地攻略.md",
+      "sha256": "203043b35c9ef9b97512df5abb6dbd33505aae1fc154eef600807d0ca47dfc03"
+    },
+    {
+      "filename": "05_西安兵马俑攻略.md",
+      "sha256": "3e81630f1ac61313e46ce9f09f908e9d0aa6fe630124ea5457f974073e07798e"
+    },
+    {
+      "filename": "06_三亚旅游攻略.md",
+      "sha256": "7dc99f4ac4e21132dfc09fb9559c15bdc53a416a64eefcc24dd02260742a6018"
+    },
+    {
+      "filename": "07_苏州园林攻略.md",
+      "sha256": "5ca7995b26a9bacdc2970ad040f924ce05a5fa41a6ef52e533c8c09ad4db6ce6"
+    },
+    {
+      "filename": "08_丽江古城攻略.md",
+      "sha256": "8a63f15af7d205a45ff00d7b8f53da822f38de106d5f6411b0bae1e8da500466"
+    },
+    {
+      "filename": "09_重庆旅游攻略.md",
+      "sha256": "557b747d72255084581133d60774d0e71e96249f70e2f575c85ad1b44f619596"
+    },
+    {
+      "filename": "10_桂林漓江攻略.md",
+      "sha256": "2cffe577b4489a14d13a7d39859bc6a52bed486b9f6980f9551df07789812f84"
+    },
+    {
+      "filename": "11_厦门鼓浪屿攻略.md",
+      "sha256": "3a45ceccf208fd314edd53026759af938387be517388bd277d060a0a098c8361"
+    },
+    {
+      "filename": "12_张家界天门山攻略.md",
+      "sha256": "a0bf5d3d7d690cebedf4734e800030c1559e4bec81f6de06d56a5b5788183979"
+    },
+    {
+      "filename": "13_九寨沟攻略.md",
+      "sha256": "8d3e34af96f85d6f503474e504b96f86f03dbef6aba7bbb40126f43884941db4"
+    },
+    {
+      "filename": "14_大理洱海攻略.md",
+      "sha256": "a0914d6a2eb478c4ef9292942a640271e19a1bbdc5e552546e4f802fef857144"
+    },
+    {
+      "filename": "15_黄山攻略.md",
+      "sha256": "51844aa8a8e4aae40f3ec723d37120f96afa35f07100c923effaaff280242085"
+    },
+    {
+      "filename": "16_西藏拉萨攻略.md",
+      "sha256": "41d51aa75c34aa131e45f6893a124bbb47e2d235550635751d4a20fb0e474858"
+    },
+    {
+      "filename": "17_哈尔滨冰雪大世界攻略.md",
+      "sha256": "43aedd4947dc4842108b77f5cff046a9d9f2d5b83c33cc736fdef83e416e3688"
+    },
+    {
+      "filename": "18_青岛旅游攻略.md",
+      "sha256": "8114ee1192eec8a7b229d62383f24433886afea579d7910ae05c21b90639b6c0"
+    },
+    {
+      "filename": "19_广州长隆攻略.md",
+      "sha256": "832fb4a5ff4f3c2b1beeadb411a597b98085937bb78bc701cd13e346e9b24b8f"
+    },
+    {
+      "filename": "20_旅行实用贴士.md",
+      "sha256": "f94dafed6ff0f043047c7eaf50db57ce157261f93db60d4c9571e7d8208d54f7"
+    },
+    {
+      "filename": "sample_guides.txt",
+      "sha256": "11dc6f2888bf02b44d9d502bbd816d5f172b277e8a60cb086a96964bdb16b1c1"
+    }
+  ]
+}

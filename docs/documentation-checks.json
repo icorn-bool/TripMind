@@ -1,6 +1,6 @@
 {
-  "markdown_files_checked": 25,
+  "markdown_files_checked": 26,
   "missing_local_links": 0,
-  "root_python_scripts_parsed": 24,
-  "project_document_status": "acceptance_candidate_not_final_Docker_or_independent_human_review"
+  "human_review_rows_unfilled": true,
+  "project_document_status": "non_docker_engineering_V1.2_Docker_deferred_human_review_pending"
 }

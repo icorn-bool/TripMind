@@ -1,6 +1,6 @@
 # TripMind · 智能旅行规划系统
 
-**当前为本地交付候选版，尚未完成Docker运行与独立人工质量审核。** 完整 [项目技术文档](docs/TripMind_项目技术文档.md)、[相对原仓库改进](docs/source_attribution.md)、[逐项验收矩阵](docs/acceptance-matrix.md)、[正式V1/V2评测](docs/stage5_evaluation_report.md)。
+**本地工程交付版 V1.2；用户已暂缓Docker，独立人工质量审核仍待审。** [本次交付范围](docs/non-docker-delivery.md)。 完整 [项目技术文档](docs/TripMind_项目技术文档.md)、[相对原仓库改进](docs/source_attribution.md)、[逐项验收矩阵](docs/acceptance-matrix.md)、[正式V1/V2评测](docs/stage5_evaluation_report.md)。
 
 项目目录：`E:\AI-Agent\TripMind`。2026-10-26 已完成三仓库基础部署，并在主仓库上完成可本地使用的 V2：DeepSeek、多专家规划、真实高德 POI/路线/天气、本地中文 RAG、结构化行程、局部修改、整体改期、预算/住宿调整和历史恢复。
 

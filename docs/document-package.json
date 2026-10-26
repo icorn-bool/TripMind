@@ -1,0 +1,23 @@
+{
+  "version": "V1.2",
+  "scope": "non_Docker_local_engineering",
+  "Docker": "deferred_by_user",
+  "independent_human_review": "pending_no_scores_fabricated",
+  "documentation": {
+    "path": "E:\\AI-Agent\\TripMind\\output\\TripMind_项目文档_本地交付版_V1.2.zip",
+    "sha256": "c7e8efad495b565141d03f4623f0b16bb314875aa01b5651ca2cee290b7ebdc9",
+    "size_bytes": 983657,
+    "entries": 268,
+    "private_credential_scan": "passed",
+    "crc_check": "passed"
+  },
+  "independent_review_materials": {
+    "path": "E:\\AI-Agent\\TripMind\\output\\TripMind_独立人工审核材料_V1.2.zip",
+    "sha256": "3b75184390474382b0a32e2d79719026d7a06d133aff774f226d833eddae191b",
+    "size_bytes": 176547,
+    "entries": 56,
+    "private_credential_scan": "passed",
+    "crc_check": "passed"
+  },
+  "note": "Documentation ZIP includes proposed labels and A/B decoding key; independent reviewers should receive only the independent-review ZIP. Runtime code and private configuration are not part of either archive."
+}
