@@ -1,0 +1,8 @@
+repos/
+runtime/
+logs/
+.env
+**/.env
+__pycache__/
+*.pyc
+

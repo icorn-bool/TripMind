@@ -1,0 +1,13 @@
+diff --git a/tests/test_vectorstore.py b/tests/test_vectorstore.py
+index e090d2d..70db74d 100644
+--- a/tests/test_vectorstore.py
++++ b/tests/test_vectorstore.py
+@@ -14,7 +14,7 @@ from infrastructure.rag.vectorstore import (
+ 
+ class TestChromaDirForProvider:
+     def test_provider_gets_own_directory(self):
+-        assert str(_chroma_dir_for_provider("openai")).endswith("chroma_db/openai")
++        assert _chroma_dir_for_provider("openai").as_posix().endswith("chroma_db/openai")
+ 
+ 
+ class TestMetadataExtraction:

@@ -1,0 +1,63 @@
+diff --git a/aggentic_RAG/backend/tests/conftest.py b/aggentic_RAG/backend/tests/conftest.py
+index 3ac998d..817445d 100644
+--- a/aggentic_RAG/backend/tests/conftest.py
++++ b/aggentic_RAG/backend/tests/conftest.py
+@@ -25,7 +25,7 @@ for _p in [_BACKEND, _PROJECT]:
+ 
+ # 设置测试环境变量（必须在 import app 之前）
+ os.environ["DASHSCOPE_API_KEY"] = "test-key-not-real"
+-os.environ["JWT_SECRET"] = "test-jwt-secret-for-unit-tests"
++os.environ["JWT_SECRET"] = "test-jwt-secret-for-unit-tests-only-32-plus"
+ os.environ["MCP_CONFIG_PATH"] = str(_PROJECT / "travel_agent" / "config" / "servers_config.json")
+ os.environ["CHROMA_PERSIST_DIR"] = str(_PROJECT / "data" / "test_vectordb")
+ 
+@@ -137,7 +137,12 @@ def test_db(tmp_path, monkeypatch):
+     conn.commit()
+     conn.close()
+ 
+-    yield
++    # Consumers use this fixture as a real connection; keep it on the isolated DB.
++    fixture_conn = db_module.get_db()
++    try:
++        yield fixture_conn
++    finally:
++        fixture_conn.close()
+ 
+ 
+ # ========== 用户认证 Fixtures ==========
+diff --git a/aggentic_RAG/backend/tests/test_auth.py b/aggentic_RAG/backend/tests/test_auth.py
+index 08c75a9..67d213e 100644
+--- a/aggentic_RAG/backend/tests/test_auth.py
++++ b/aggentic_RAG/backend/tests/test_auth.py
+@@ -161,4 +161,4 @@ class TestGetCurrentUser:
+     async def test_get_me_no_token(self, client):
+         async with await client() as c:
+             resp = await c.get("/api/auth/me")
+-        assert resp.status_code == 200  # 返回 None（非强制登录）
++        assert resp.status_code == 401  # /me requires authentication.
+diff --git a/aggentic_RAG/travel_agent/config/settings.py b/aggentic_RAG/travel_agent/config/settings.py
+index 4af8a43..194ae5c 100644
+--- a/aggentic_RAG/travel_agent/config/settings.py
++++ b/aggentic_RAG/travel_agent/config/settings.py
+@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
+ 
+ # 加载环境变量（明确指定.env文件路径）
+ env_path = PROJECT_ROOT / ".env"
+-load_dotenv(dotenv_path=env_path, override=True)
++load_dotenv(dotenv_path=env_path, override=False)
+ 
+ # ========== 阿里云百炼 OpenAI 兼容网关 ==========
+ BAILIAN_COMPAT_BASE = os.getenv(
+diff --git a/aggentic_RAG/travel_agent/tools/resilient.py b/aggentic_RAG/travel_agent/tools/resilient.py
+index 4f15844..bf243db 100644
+--- a/aggentic_RAG/travel_agent/tools/resilient.py
++++ b/aggentic_RAG/travel_agent/tools/resilient.py
+@@ -29,7 +29,7 @@ DEFAULT_FALLBACKS: Dict[str, str] = {
+     "lucky_day": "黄历查询暂不可用，将跳过吉日分析。",
+     "flight": "航班查询暂不可用，请参考火车或自驾方案。",
+     "rag": "知识库检索暂不可用，将基于实时信息规划。",
+-    "hotel": "酒店搜索暂不可用。",
++    "hotel": "酒店搜索暂不可用，请自行核实房价与可订情况。",
+     "gaode_poi": "高德地图 POI 搜索暂不可用。",
+     "gaode_driving": "高德驾车路线查询暂不可用。",
+     "gaode_geo": "地理编码暂不可用。",

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": [
+    "JWT remains valid across restart",
+    "SQLite session survives restart"
+  ],
+  "real_provider_calls": false
+}

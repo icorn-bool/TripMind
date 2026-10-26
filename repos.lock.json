@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-10-26",
+  "repositories": [
+    {
+      "name": "travel-planning-agent",
+      "role": "main",
+      "url": "https://github.com/a805026135/travel-planning-agent.git",
+      "branch": "master",
+      "commit": "73240af9e768f923aecb0c710d118d7333c0cb6a",
+      "license": "MIT",
+      "python": "3.12.15"
+    },
+    {
+      "name": "Travel-Agent",
+      "role": "architecture-reference",
+      "url": "https://github.com/LiYiYiMUA/Travel-Agent.git",
+      "branch": "main",
+      "commit": "5817cb24f5015d7a73d4d71844c3722d33ab623c",
+      "license": "NO_LICENSE_FILE_FOUND",
+      "python": "3.11.17"
+    },
+    {
+      "name": "tripbreeze-ai",
+      "role": "engineering-reference",
+      "url": "https://github.com/sarakshnbzg/tripbreeze-ai.git",
+      "branch": "main",
+      "commit": "5edc4efc687f4816691a87e58bb1a01919512261",
+      "license": "NO_LICENSE_FILE_FOUND",
+      "python": "3.13.17"
+    }
+  ]
+}

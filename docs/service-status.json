@@ -1,0 +1,54 @@
+[
+  {
+    "Service": "main-api",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:8765/api/health",
+    "Details": {
+      "status": "ok",
+      "checks": {
+        "database": "ok",
+        "mcp": "not initialized",
+        "api_key": "missing"
+      },
+      "version": "0.2.0"
+    }
+  },
+  {
+    "Service": "main-web",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:5173/",
+    "Details": null
+  },
+  {
+    "Service": "travel-agent-api",
+    "Reachable": false,
+    "Http": null,
+    "Url": "http://127.0.0.1:8080/health",
+    "Details": "由于目标计算机积极拒绝，无法连接。 (127.0.0.1:8080)"
+  },
+  {
+    "Service": "travel-agent-web",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:8501/_stcore/health",
+    "Details": null
+  },
+  {
+    "Service": "tripbreeze-api",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:8100/healthz",
+    "Details": {
+      "status": "ok"
+    }
+  },
+  {
+    "Service": "tripbreeze-web",
+    "Reachable": true,
+    "Http": 200,
+    "Url": "http://127.0.0.1:3000/",
+    "Details": null
+  }
+]

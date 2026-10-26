@@ -1,0 +1,8 @@
+{
+  "mcp_servers": [
+    {"name": "12306 Server", "url": "", "transport": "streamable_http"},
+    {"name": "Gaode Server", "url": "", "transport": "streamable_http"},
+    {"name": "bazi Server", "url": "", "transport": "streamable_http"},
+    {"name": "flight Server", "url": "", "transport": "streamable_http"}
+  ]
+}
