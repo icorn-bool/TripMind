@@ -1,0 +1,451 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 3,
+  "usage": [
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 2.701,
+      "input_tokens": 930,
+      "output_tokens": 254,
+      "structured_valid": true
+    },
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.737,
+      "input_tokens": 1895,
+      "output_tokens": 290,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 2.683,
+      "input_tokens": 794,
+      "output_tokens": 285,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 1.912,
+      "input_tokens": 1832,
+      "output_tokens": 241,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "828ff7c5-a8ad-4c86-8587-5f708ec19107",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "杭州",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-28",
+      "travelers": 1,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 1
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "832c8681-f625-5d5a-81da-b7e9f68d22c1",
+            "poi_id": "B0HGNGK3FG",
+            "name": "南宋德寿宫遗址博物馆",
+            "longitude": 120.173273,
+            "latitude": 30.238678,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00",
+            "indoor": true,
+            "reason": "德寿宫遗址是南宋皇城核心遗存，室内展厅适合作为首日历史文化主题的深度参观；9:00开门时段人流较少，安排2小时可从容看遗址与展陈，且为室内，早晚温差大时可避寒。",
+            "references": [
+              "poi:01fa1362de249c8006428a07"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "多云",
+            "nightweather": "晴",
+            "daytemp": "22",
+            "nighttemp": "14",
+            "daywind": "东北",
+            "nightwind": "东北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "22.0",
+            "nighttemp_float": "14.0"
+          },
+          "source_id": "weather:c215793899e68d8e1b002973"
+        },
+        "notes": [
+          "10月27日杭州多云、22/14℃，风力东北1-3级，适合步行游览历史文化景点（如西湖周边、南宋御街一带），白天舒适，建议早晚加一件薄外套。",
+          "10月28日晴、20/14℃，天气条件优于27日，可把需要较长户外步行的历史文化线路（如西湖—孤山—岳庙方向）安排在28日，注意日间温差6℃、早晚偏凉。",
+          "两天风力均为1-3级、无降水，紫外线在晴天日需注意，28日建议防晒；行程按9:00-18:00室内外结合，历史文化类博物馆可作中途休息点。",
+          "行程外的日期（10月29日及以后）天气未知，暂不作安排；注意10月29日有小雨，若行程顺延需备雨具。",
+          "仅1人、预算10000元较宽裕，可优先选择西湖景区附近住宿，减少步行通勤距离；以上仅为天气与出行提示，不含费用明细。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "49f35244-8830-5337-b39e-a0b077a833ce",
+            "poi_id": "B023B14R0K",
+            "name": "朱炳仁铜雕艺术博物馆",
+            "longitude": 120.167138,
+            "latitude": 30.239925,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": true,
+            "reason": "铜雕艺术博物馆位于河坊街，与南宋历史文化脉络相呼应，室内参观不受日间温差影响；9:00开始游览1.5小时，之后可沿河坊街步行感受历史街区氛围。",
+            "references": [
+              "poi:24bb7ec7c7ad34512b64fa1e"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "晴",
+            "nightweather": "多云",
+            "daytemp": "20",
+            "nighttemp": "14",
+            "daywind": "东北",
+            "nightwind": "东北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "14.0"
+          },
+          "source_id": "weather:c215793899e68d8e1b002973"
+        },
+        "notes": [
+          "10月27日杭州多云、22/14℃，风力东北1-3级，适合步行游览历史文化景点（如西湖周边、南宋御街一带），白天舒适，建议早晚加一件薄外套。",
+          "10月28日晴、20/14℃，天气条件优于27日，可把需要较长户外步行的历史文化线路（如西湖—孤山—岳庙方向）安排在28日，注意日间温差6℃、早晚偏凉。",
+          "两天风力均为1-3级、无降水，紫外线在晴天日需注意，28日建议防晒；行程按9:00-18:00室内外结合，历史文化类博物馆可作中途休息点。",
+          "行程外的日期（10月29日及以后）天气未知，暂不作安排；注意10月29日有小雨，若行程顺延需备雨具。",
+          "仅1人、预算10000元较宽裕，可优先选择西湖景区附近住宿，减少步行通勤距离；以上仅为天气与出行提示，不含费用明细。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "70",
+          "estimated_max": "120",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "100",
+          "estimated_max": "180",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "30",
+          "estimated_max": "60",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "160",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "200",
+      "estimated_max": "520",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "预算1万元对1人2天杭州行程极为宽裕，程序估算区间200–520元（仅含餐饮、住宿、市内交通、门票，不含往返大交通与购物），建议把重心放在体验质量而非省钱，同时仍预留1000–1500元作为往返交通与临时支出缓冲。",
+        "住宿估算按2人一间100–180元/晚计，但本次为1人独行，实际可能需承担整间房价，建议按单间口径重新核实房价后再定住宿档次，避免低估。",
+        "偏好历史文化、且全程步行、每天仅1项活动：建议每天只安排一处集中区域（如西湖周边历史街区类目的地），减少步行跨区消耗，把省下的交通与门票预算用于讲解服务或特色餐饮。",
+        "门票估算0–160元仅为规划假设，并非真实票价或免费确认，历史文化类景点常有预约限额与分时政策，出行前须逐一核实票价、预约要求与开放时间。",
+        "10月底杭州天气多变，建议保留室内备选（博物馆、展馆类），并预留约10%–15%的弹性预算应对临时改期、打车替代步行等变动。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:01fa1362de249c8006428a07",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:12:01.385739Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0HGNGK3FG",
+          "name": "南宋德寿宫遗址博物馆",
+          "longitude": 120.173273,
+          "latitude": 30.238678,
+          "address": "望江路228-264号(江城路地铁站E口步行460米)",
+          "indoor": true,
+          "source_id": "poi:01fa1362de249c8006428a07",
+          "city": "杭州市上城区"
+        }
+      },
+      {
+        "source_id": "poi:24bb7ec7c7ad34512b64fa1e",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:12:01.385739Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B023B14R0K",
+          "name": "朱炳仁铜雕艺术博物馆",
+          "longitude": 120.167138,
+          "latitude": 30.239925,
+          "address": "河坊街207-221号",
+          "indoor": true,
+          "source_id": "poi:24bb7ec7c7ad34512b64fa1e",
+          "city": "杭州市上城区"
+        }
+      },
+      {
+        "source_id": "guide:0c055dd928062ec157aaf05f",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/03_%E6%9D%AD%E5%B7%9E%E8%A5%BF%E6%B9%96%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:12:02.131552Z",
+        "valid_until": null,
+        "fields": {
+          "city": "杭州",
+          "title": "03_杭州西湖攻略.md",
+          "text": "# 杭州西湖旅游攻略\n\n## 景点介绍\n西湖是中国著名的风景旅游胜地，2011年被列入世界文化遗产名录。湖面面积6.39平方公里，环湖一周约15公里。\"西湖十景\"闻名天下：苏堤春晓、曲院风荷、平湖秋月、断桥残雪、花港观鱼、柳浪闻莺、三潭印月、双峰插云、雷峰夕照、南屏晚钟。\n\n## 门票信息\n- 西湖景区免费开放\n- 雷峰塔：40元/人\n- 灵隐寺：30元/人（需购买飞来峰门票45元）\n- 三潭印月（坐船上岛）：55元/人\n- 岳庙：25元/人\n\n## 游览路线\n一日游路线：断桥残雪→白堤→平湖秋月→孤山→曲院风荷→苏堤→花港观鱼→雷峰塔→柳浪闻莺\n骑行路线：环湖一圈约15公里，骑行约1.5小时，可租公共自行车\n\n## 交通\n- 杭州东站乘地铁1号线至龙翔桥站，步行10分钟到湖滨\n- 杭州萧山机场乘机场大巴至武林门，换乘公交\n\n## 美食推荐\n- 楼外楼（西湖醋鱼、东坡肉、龙井虾仁）\n- 知味观（小笼包、猫耳朵、片儿川）\n- 河坊街小吃街（定胜糕、葱包桧）",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "guide:de7b75ae1f4e14f6f82e96f8",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/03_%E6%9D%AD%E5%B7%9E%E8%A5%BF%E6%B9%96%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:12:02.131552Z",
+        "valid_until": null,
+        "fields": {
+          "city": "杭州",
+          "title": "03_杭州西湖攻略.md",
+          "text": "## 住宿建议\n- 西湖边酒店：价格较高（500-2000元/晚），但景色绝佳\n- 武林广场附近：交通便利，性价比高（200-500元/晚）\n- 建议至少住1晚，体验西湖夜景\n\n## 注意事项\n- 春季（3-5月）和秋季（9-11月）是最佳旅游季节\n- 夏季炎热，注意防晒和补水\n- 西湖边禁止游泳和垂钓",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:c215793899e68d8e1b002973",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:12:01.696577Z",
+        "valid_until": null,
+        "fields": {
+          "city": "杭州",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "25",
+              "nighttemp": "17",
+              "daywind": "东北",
+              "nightwind": "东北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "25.0",
+              "nighttemp_float": "17.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "多云",
+              "nightweather": "晴",
+              "daytemp": "22",
+              "nighttemp": "14",
+              "daywind": "东北",
+              "nightwind": "东北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "22.0",
+              "nighttemp_float": "14.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "晴",
+              "nightweather": "多云",
+              "daytemp": "20",
+              "nighttemp": "14",
+              "daywind": "东北",
+              "nightwind": "东北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "14.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "小雨",
+              "nightweather": "晴",
+              "daytemp": "23",
+              "nighttemp": "15",
+              "daywind": "东北",
+              "nightwind": "东北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "23.0",
+              "nighttemp_float": "15.0"
+            }
+          }
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:29:44.689542Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.741
+      },
+      {
+        "node": "weather",
+        "seconds": 2.702
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 2.685,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.0
+      },
+      {
+        "node": "planner",
+        "seconds": 1.915
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 3,
+        "model_usage": [
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 2.701,
+            "input_tokens": 930,
+            "output_tokens": 254,
+            "structured_valid": true
+          },
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.737,
+            "input_tokens": 1895,
+            "output_tokens": 290,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 2.683,
+            "input_tokens": 794,
+            "output_tokens": 285,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 1.912,
+            "input_tokens": 1832,
+            "output_tokens": 241,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 1,
+  "version": "v2",
+  "request": {
+    "destination": "杭州",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-28",
+    "travelers": 1,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 1
+  },
+  "snapshot_sha256": "6eb9ee196ddfd729caa2f72cd7e26665d8a0e879715fcf3af4a9c5c96fe960b7",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "protocol": "native-api-prefill-2",
+  "seconds": 7.347
+}

@@ -1,0 +1,13 @@
+{
+  "plans_audited": 30,
+  "factual_claims_checked": 240,
+  "supported": 240,
+  "support_rate": 1.0,
+  "negative_control_detected": true,
+  "scope": "Structured POI identity/coordinates, route fields and dated forecast mappings",
+  "limitations": [
+    "Does not prove external providers are correct",
+    "Does not grade free-form reasons, recommendations or travel experience",
+    "Costs are assumptions, not externally verified quotes"
+  ]
+}

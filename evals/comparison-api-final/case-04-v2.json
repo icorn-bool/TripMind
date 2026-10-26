@@ -1,0 +1,437 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 3,
+  "usage": [
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.245,
+      "input_tokens": 1583,
+      "output_tokens": 257,
+      "structured_valid": true
+    },
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 2.941,
+      "input_tokens": 930,
+      "output_tokens": 264,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 2.523,
+      "input_tokens": 794,
+      "output_tokens": 274,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 1.785,
+      "input_tokens": 1813,
+      "output_tokens": 229,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "a9d94b1b-3d7b-4220-b742-8a98b6d78853",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "北京",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-28",
+      "travelers": 1,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 1
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "6842dd18-d638-5dd0-ae2d-0f76e281281c",
+            "poi_id": "B000A83U0P",
+            "name": "中国国家博物馆",
+            "longitude": 116.401304,
+            "latitude": 39.905374,
+            "start_time": "09:00:00",
+            "end_time": "12:00:00",
+            "indoor": true,
+            "reason": "历史文化偏好核心室内展馆，9点开场即入馆，避开早晚低温；半天时长便于细看常设与专题展，预约与开放时间需提前在官方渠道核实。",
+            "references": [
+              "poi:7564e9bb7f245954bb101b97"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "16",
+            "nighttemp": "1",
+            "daywind": "西北",
+            "nightwind": "西北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "16.0",
+            "nighttemp_float": "1.0"
+          },
+          "source_id": "weather:b2cab35e3f341156df7a6a6f"
+        },
+        "notes": [
+          "预报仅覆盖10月26—29日，行程10月27—28日两天均为晴天：白天16℃/15℃、夜间降至1℃/3℃，昼夜温差达13—15℃，建议穿保暖外套并分层穿搭，早晚加围巾手套。",
+          "两天全程步行、每日安排1个历史文化景点：可把故宫或天坛这类需大量户外步行的景点放在白天最暖的11:00—15:00时段，室内展馆（如国家博物馆）安排在上午9点开场或16点后避寒。",
+          "风力仅1—3级、天气晴好，适合步行游览，但午间紫外线与干燥明显，需备防晒与润唇膏、多补水。",
+          "夜间1—3℃且行程18点结束，建议住宿选在地铁/景点步行可达处，减少夜间户外停留；若需晚间活动，务必穿厚外套。",
+          "预算1万元单人两天较充裕，可优先把预算用于市中心步行便利的历史文化区住宿，但具体票价与房费需另行核实，本预报不含相关信息。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "20bf52c7-d638-5161-9818-225aacfe4577",
+            "poi_id": "B000A83C1S",
+            "name": "天安门广场",
+            "longitude": 116.397755,
+            "latitude": 39.903182,
+            "start_time": "11:00:00",
+            "end_time": "13:00:00",
+            "indoor": false,
+            "reason": "户外广场安排在白天最暖的11:00—13:00（约15℃），步行参观中轴线历史空间；日照强、昼夜温差大，需保暖外套、防晒补水，并核实当日开放与安检要求。",
+            "references": [
+              "poi:37f4f468252e3601e682d3eb"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "15",
+            "nighttemp": "3",
+            "daywind": "南",
+            "nightwind": "南",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "15.0",
+            "nighttemp_float": "3.0"
+          },
+          "source_id": "weather:b2cab35e3f341156df7a6a6f"
+        },
+        "notes": [
+          "预报仅覆盖10月26—29日，行程10月27—28日两天均为晴天：白天16℃/15℃、夜间降至1℃/3℃，昼夜温差达13—15℃，建议穿保暖外套并分层穿搭，早晚加围巾手套。",
+          "两天全程步行、每日安排1个历史文化景点：可把故宫或天坛这类需大量户外步行的景点放在白天最暖的11:00—15:00时段，室内展馆（如国家博物馆）安排在上午9点开场或16点后避寒。",
+          "风力仅1—3级、天气晴好，适合步行游览，但午间紫外线与干燥明显，需备防晒与润唇膏、多补水。",
+          "夜间1—3℃且行程18点结束，建议住宿选在地铁/景点步行可达处，减少夜间户外停留；若需晚间活动，务必穿厚外套。",
+          "预算1万元单人两天较充裕，可优先把预算用于市中心步行便利的历史文化区住宿，但具体票价与房费需另行核实，本预报不含相关信息。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "70",
+          "estimated_max": "120",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "100",
+          "estimated_max": "180",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "30",
+          "estimated_max": "60",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "160",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "200",
+      "estimated_max": "520",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "预算1万元对1人2天北京历史文化行程极为宽裕：程序估算区间约200–520元仅覆盖餐饮、住宿、市内交通、门票，不含往返北京的大交通与购物，建议先单列往返交通费用再判断余量。",
+        "住宿估算按2人一间100–180元/晚假设，但本行程仅1人，实际可能需按单间计价，房价存在上浮风险，建议预留每晚200–400元的弹性空间并提前核实。",
+        "偏好历史文化且每日仅1个活动、步行出行，建议把每天的核心景点集中在同一片区（如中轴线一带），减少步行与市内交通耗时；门票估算0–160元为非确认价，需在官方渠道核实预约与票价。",
+        "每日9:00–18:00、仅1个活动，节奏宽松，可将节省的时间用于免费开放的历史街区漫步，把预算更多留给讲解服务或特色餐饮体验。",
+        "建议保留总预算的15%–20%（约1500–2000元）作为未核实费用与临时调整的备用金，所有估算均为规划假设，非真实报价。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:37f4f468252e3601e682d3eb",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:13:43.032684Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B000A83C1S",
+          "name": "天安门广场",
+          "longitude": 116.397755,
+          "latitude": 39.903182,
+          "address": "东长安街",
+          "indoor": false,
+          "source_id": "poi:37f4f468252e3601e682d3eb",
+          "city": "北京市东城区"
+        }
+      },
+      {
+        "source_id": "poi:7564e9bb7f245954bb101b97",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:13:43.816847Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B000A83U0P",
+          "name": "中国国家博物馆",
+          "longitude": 116.401304,
+          "latitude": 39.905374,
+          "address": "东长安街16号天安门广场东侧",
+          "indoor": true,
+          "source_id": "poi:7564e9bb7f245954bb101b97",
+          "city": "北京市东城区"
+        }
+      },
+      {
+        "source_id": "guide:c830f3db2bcf69e752df13f9",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/01_%E5%8C%97%E4%BA%AC%E6%95%85%E5%AE%AB%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:13:44.187704Z",
+        "valid_until": null,
+        "fields": {
+          "city": "北京",
+          "title": "01_北京故宫攻略.md",
+          "text": "# 北京故宫旅游攻略\n\n## 景点介绍\n故宫博物院（紫禁城）是明清两代皇宫，世界上现存规模最大的宫殿型建筑群。占地面积72万平方米，建筑面积约15万平方米，有大小宫殿七十多座，房屋九千余间。\n\n## 门票信息\n- 旺季（4月-10月）：60元/人\n- 淡季（11月-3月）：40元/人\n- 珍宝馆：10元/人\n- 钟表馆：10元/人\n- 需提前在\"故宫博物院\"微信公众号实名预约\n\n## 开放时间\n- 旺季：8:30-17:00（16:10停止入院）\n- 淡季：8:30-16:30（15:40停止入院）\n- 周一闭馆（法定节假日除外）\n\n## 游览路线推荐\n经典两小时路线：午门→太和殿→中和殿→保和殿→乾清宫→坤宁宫→御花园→神武门\n深度半日游：加上珍宝馆、钟表馆、东六宫\n\n## 交通\n- 地铁1号线天安门东站B口出，步行约10分钟\n- 地铁1号线天安门西站B口出，步行约10分钟\n- 公交1路、52路、120路等至天安门东站\n\n## 注意事项\n- 必须携带身份证\n- 不允许携带自拍杆、三脚架\n- 建议穿舒适的步行鞋\n- 旺季建议早上8:30前到达排队",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:b2cab35e3f341156df7a6a6f",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:13:44.183706Z",
+        "valid_until": null,
+        "fields": {
+          "city": "北京",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "18",
+              "nighttemp": "6",
+              "daywind": "西",
+              "nightwind": "西",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "18.0",
+              "nighttemp_float": "6.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "16",
+              "nighttemp": "1",
+              "daywind": "西北",
+              "nightwind": "西北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "16.0",
+              "nighttemp_float": "1.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "15",
+              "nighttemp": "3",
+              "daywind": "南",
+              "nightwind": "南",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "15.0",
+              "nighttemp_float": "3.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "16",
+              "nighttemp": "5",
+              "daywind": "西南",
+              "nightwind": "西南",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "16.0",
+              "nighttemp_float": "5.0"
+            }
+          }
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:30:41.055755Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.248
+      },
+      {
+        "node": "weather",
+        "seconds": 2.942
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 2.524,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.0
+      },
+      {
+        "node": "planner",
+        "seconds": 1.788
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 3,
+        "model_usage": [
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.245,
+            "input_tokens": 1583,
+            "output_tokens": 257,
+            "structured_valid": true
+          },
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 2.941,
+            "input_tokens": 930,
+            "output_tokens": 264,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 2.523,
+            "input_tokens": 794,
+            "output_tokens": 274,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 1.785,
+            "input_tokens": 1813,
+            "output_tokens": 229,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 4,
+  "version": "v2",
+  "request": {
+    "destination": "北京",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-28",
+    "travelers": 1,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 1
+  },
+  "snapshot_sha256": "9594e0aec86e1037768c52ea36eff7b4b65327e311738ea0a4e078b8609b5735",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "protocol": "native-api-prefill-2",
+  "seconds": 7.262
+}

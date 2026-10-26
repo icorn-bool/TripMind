@@ -1,0 +1,451 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 3,
+  "usage": [
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.147,
+      "input_tokens": 1913,
+      "output_tokens": 256,
+      "structured_valid": true
+    },
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 3.022,
+      "input_tokens": 930,
+      "output_tokens": 288,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 3.285,
+      "input_tokens": 794,
+      "output_tokens": 338,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 1.862,
+      "input_tokens": 1900,
+      "output_tokens": 217,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "f50239ae-1032-407c-9abd-f5e0cd590c54",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "苏州",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-28",
+      "travelers": 1,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 1
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "26e00c18-a382-5a8e-a662-80ed0b503551",
+            "poi_id": "B02000IFFA",
+            "name": "留园",
+            "longitude": 120.59226,
+            "latitude": 31.315369,
+            "start_time": "09:00:00",
+            "end_time": "11:30:00",
+            "indoor": false,
+            "reason": "上午9点开园时段进入留园，游客较少、光线柔和，适合按历史文化偏好细看建筑与庭院；游览150分钟（含中途休息），留出下午余量，避开早晚温差。",
+            "references": [
+              "poi:3d7d7c2dec3d95fb203b121d"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "21",
+            "nighttemp": "12",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "21.0",
+            "nighttemp_float": "12.0"
+          },
+          "source_id": "weather:b20c27332e3a001cc55d270b"
+        },
+        "notes": [
+          "10月27日苏州晴，白天21℃、夜间12℃，风力1-3级，适合步行游览历史文化街区；早晚温差约9℃，建议穿薄外套并随身带一件保暖层，白天行走出汗后及时加衣。",
+          "10月28日白天多云20℃、夜间小雨15℃，风力1-3级：把园林、博物馆等户外+室内结合的行程安排在白天9:00-18:00，随身带折叠伞和防滑鞋，傍晚18:00前结束户外步行，夜间降雨时段以室内活动为主。",
+          "两日均适合步行，单日仅安排1项主要活动，建议每天选一处集中区域深度游览（如27日古城历史街区、28日园林或博物馆类），避免跨区长距离步行消耗体力与时间。",
+          "10月26日与10月29日不在你的行程范围内，天气仅供参考；若考虑前后延伸行程，需重新确认对应日期的实际预报，本分析不对其出行风险作判断。",
+          "住宿建议选在古城步行可达范围内，减少雨天与早晚低温时的通勤暴露；预算1万元单人两晚较宽裕，可优先考虑位置与步行便利性而非奢华程度。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "aac8b2dc-fe60-5df7-b532-93b11de431bf",
+            "poi_id": "B0200178TG",
+            "name": "七里山塘景区",
+            "longitude": 120.602105,
+            "latitude": 31.317059,
+            "start_time": "09:00:00",
+            "end_time": "11:30:00",
+            "indoor": false,
+            "reason": "白天多云，9点起沿山塘街步行游览，150分钟可覆盖主要历史街区段并中途歇脚；18点前结束户外步行，避开夜间小雨与低温。",
+            "references": [
+              "poi:4748b08e4f99f84e619a276e"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "多云",
+            "nightweather": "小雨",
+            "daytemp": "20",
+            "nighttemp": "15",
+            "daywind": "东",
+            "nightwind": "东",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "15.0"
+          },
+          "source_id": "weather:b20c27332e3a001cc55d270b"
+        },
+        "notes": [
+          "10月27日苏州晴，白天21℃、夜间12℃，风力1-3级，适合步行游览历史文化街区；早晚温差约9℃，建议穿薄外套并随身带一件保暖层，白天行走出汗后及时加衣。",
+          "10月28日白天多云20℃、夜间小雨15℃，风力1-3级：把园林、博物馆等户外+室内结合的行程安排在白天9:00-18:00，随身带折叠伞和防滑鞋，傍晚18:00前结束户外步行，夜间降雨时段以室内活动为主。",
+          "两日均适合步行，单日仅安排1项主要活动，建议每天选一处集中区域深度游览（如27日古城历史街区、28日园林或博物馆类），避免跨区长距离步行消耗体力与时间。",
+          "10月26日与10月29日不在你的行程范围内，天气仅供参考；若考虑前后延伸行程，需重新确认对应日期的实际预报，本分析不对其出行风险作判断。",
+          "住宿建议选在古城步行可达范围内，减少雨天与早晚低温时的通勤暴露；预算1万元单人两晚较宽裕，可优先考虑位置与步行便利性而非奢华程度。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "70",
+          "estimated_max": "120",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "100",
+          "estimated_max": "180",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "30",
+          "estimated_max": "60",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "160",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "200",
+      "estimated_max": "520",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "预算1万元对1人2天苏州行程非常宽裕，程序估算区间（200–520元，仅含餐饮、住宿、市内交通、门票，不含往返大交通与购物）明显低于你的预算，可把余量优先用于提升住宿位置（如临近平江路、拙政园一带）以减少步行距离，而非增加每日景点数量。",
+        "你每日只安排1个活动、9:00–18:00且全程步行，历史文化偏好下建议优先选择集中片区的深度体验（如古城内园林+街区组合），把省下的交通预算用于讲解服务或预约类项目，提升单点深度而非走马观花。",
+        "注意住宿估算按2人一间计，而你是1人出行，单人入住可能无法享受该摊薄假设，实际房价可能高于估算上限；建议按单人间/单住差价另行预留，并在预订前核实真实房价。",
+        "门票区间为0–160元且明确未核实真实票价，园林类景点旺季或需预约限流；10月底属秋季客流较旺时段，建议提前查证票价与预约要求，并预留一定弹性资金应对价格上浮。",
+        "市内交通按步行方式预留30–60元，但苏州古城到部分园林、火车站接驳难以全程步行，建议额外预留打车/公交备用金，并保留约10%–15%的总预算作为未核实费用与临时变动的缓冲。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:4748b08e4f99f84e619a276e",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:18:23.131743Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0200178TG",
+          "name": "七里山塘景区",
+          "longitude": 120.602105,
+          "latitude": 31.317059,
+          "address": "山塘街177号",
+          "indoor": false,
+          "source_id": "poi:4748b08e4f99f84e619a276e",
+          "city": "苏州市姑苏区"
+        }
+      },
+      {
+        "source_id": "poi:3d7d7c2dec3d95fb203b121d",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:18:23.757381Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B02000IFFA",
+          "name": "留园",
+          "longitude": 120.59226,
+          "latitude": 31.315369,
+          "address": "阊门外留园路338号",
+          "indoor": false,
+          "source_id": "poi:3d7d7c2dec3d95fb203b121d",
+          "city": "苏州市姑苏区"
+        }
+      },
+      {
+        "source_id": "guide:b529e1fd614abc2a836a320d",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/07_%E8%8B%8F%E5%B7%9E%E5%9B%AD%E6%9E%97%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:18:24.083352Z",
+        "valid_until": null,
+        "fields": {
+          "city": "苏州",
+          "title": "07_苏州园林攻略.md",
+          "text": "# 苏州园林旅游攻略\n\n## 景点介绍\n苏州古典园林是中国私家园林的代表，拙政园、留园、网师园等9座园林被列为世界文化遗产。以精巧的布局、典雅的建筑和深厚的文化内涵著称。\n\n## 主要园林门票\n- 拙政园：旺季70元，淡季50元（最大最著名）\n- 留园：旺季55元，淡季45元\n- 虎丘：旺季60元，淡季40元\n- 网师园：旺季40元，淡季30元\n- 狮子林：旺季40元，淡季30元\n- 沧浪亭：旺季20元，淡季15元\n\n## 推荐路线\n一日游：拙政园（2小时）→苏州博物馆（1.5小时，免费）→平江路（1小时，午餐）→狮子林（1小时）→观前街（晚餐+购物）\n二日游：第一天加留园、虎丘；第二天加网师园、沧浪亭、金鸡湖\n\n## 交通\n- 苏州站：地铁2号线，到拙政园约20分钟\n- 苏州北站：高铁站，地铁2号线转4号线\n- 上海到苏州：高铁约25分钟，票价39.5元\n\n## 美食推荐\n- 松鹤楼（松鼠桂鱼、响油鳝糊）\n- 得月楼（蟹粉小笼、苏式汤面）\n- 同得兴（枫镇大肉面）\n- 哑巴生煎（生煎包）\n- 苏式糕点：猪油年糕、海棠糕、梅花糕",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "guide:4ddc10dedd4eb58cf7a3740e",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/07_%E8%8B%8F%E5%B7%9E%E5%9B%AD%E6%9E%97%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:18:24.083352Z",
+        "valid_until": null,
+        "fields": {
+          "city": "苏州",
+          "title": "07_苏州园林攻略.md",
+          "text": "## 住宿建议\n- 平江路附近：古城区核心，步行可达多个园林\n- 观前街附近：商业中心，餐饮购物方便\n- 价格：200-600元/晚\n\n## 最佳时间\n- 春季（3-5月）：园林花开，最美季节\n- 秋季（9-11月）：桂花飘香，气候宜人\n- 夏季炎热，冬季较冷但游客少",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:b20c27332e3a001cc55d270b",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:18:24.080348Z",
+        "valid_until": null,
+        "fields": {
+          "city": "苏州",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "晴",
+              "nightweather": "多云",
+              "daytemp": "24",
+              "nighttemp": "15",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "24.0",
+              "nighttemp_float": "15.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "21",
+              "nighttemp": "12",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "21.0",
+              "nighttemp_float": "12.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "多云",
+              "nightweather": "小雨",
+              "daytemp": "20",
+              "nighttemp": "15",
+              "daywind": "东",
+              "nightwind": "东",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "15.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "小雨",
+              "nightweather": "晴",
+              "daytemp": "20",
+              "nighttemp": "16",
+              "daywind": "西",
+              "nightwind": "西",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "16.0"
+            }
+          }
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:34:31.037505Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.148
+      },
+      {
+        "node": "weather",
+        "seconds": 3.024
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 3.286,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.0
+      },
+      {
+        "node": "planner",
+        "seconds": 1.865
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 3,
+        "model_usage": [
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.147,
+            "input_tokens": 1913,
+            "output_tokens": 256,
+            "structured_valid": true
+          },
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 3.022,
+            "input_tokens": 930,
+            "output_tokens": 288,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 3.285,
+            "input_tokens": 794,
+            "output_tokens": 338,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 1.862,
+            "input_tokens": 1900,
+            "output_tokens": 217,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 13,
+  "version": "v2",
+  "request": {
+    "destination": "苏州",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-28",
+    "travelers": 1,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 1
+  },
+  "snapshot_sha256": "504855504d5a63c28722981a7d8d63e72c5307e73728d231ed9e7c24c4e313fa",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "protocol": "native-api-prefill-2",
+  "seconds": 8.182
+}

@@ -1,0 +1,695 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 6,
+  "usage": [
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 2.872,
+      "input_tokens": 930,
+      "output_tokens": 310,
+      "structured_valid": true
+    },
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 3.093,
+      "input_tokens": 1881,
+      "output_tokens": 387,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 2.844,
+      "input_tokens": 796,
+      "output_tokens": 291,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 2.629,
+      "input_tokens": 2776,
+      "output_tokens": 455,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "96812cf7-b06f-4dfe-9a1d-bd540958bcb8",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "成都",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-29",
+      "travelers": 3,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 2
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "3f005c9e-bdd7-5919-9fd3-cc9149b6034f",
+            "poi_id": "B0H1YHVHFK",
+            "name": "交子金融博物馆",
+            "longitude": 104.076625,
+            "latitude": 30.582839,
+            "start_time": "09:00:00",
+            "end_time": "10:45:00",
+            "indoor": true,
+            "reason": "上午先入室内金融主题博物馆，了解交子纸币历史，避开早晨凉意；开放与预约需提前核实",
+            "references": [
+              "poi:bea02f74ade4390bd6be2f2d"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "49fdb3af-19b2-5d4d-9374-069aca0cf5b9",
+            "poi_id": "B0FFHUHA9B",
+            "name": "交子公园",
+            "longitude": 104.072828,
+            "latitude": 30.582568,
+            "start_time": "11:07:00",
+            "end_time": "12:47:00",
+            "indoor": false,
+            "reason": "步行约7分钟加15分钟缓冲后到公园，午后气温升至约21℃适合户外漫步；开放时间需核实",
+            "references": [
+              "poi:62fb6399c6904ee26329abfd"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0H1YHVHFK",
+            "to_poi_id": "B0FFHUHA9B",
+            "mode": "walking",
+            "duration_minutes": 7,
+            "distance_meters": 497,
+            "source_id": "route:ab726d90420f3e07d8fd4f7b",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "多云",
+            "nightweather": "阴",
+            "daytemp": "21",
+            "nighttemp": "13",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "21.0",
+            "nighttemp_float": "13.0"
+          },
+          "source_id": "weather:a283f5b26fcf19a30e715688"
+        },
+        "notes": [
+          "三天（10/27–10/29）预报均为多云为主、北风1-3级、白天17–24℃、夜间13–14℃，无降水提示，适合按步行方式安排历史文化类户外+室内结合的行程；10/26阴天数据仅供参考，不属行程日。",
+          "10/28白天最高仅17℃且多云，是三天中最凉的一天，建议把步行量较大的户外历史街区安排在10/27（21℃）或10/29（24℃），10/28多安排武侯祠、博物馆等可随时进室内取暖的点位。",
+          "昼夜温差8–11℃，早晚13–14℃，成都步行游览建议分层穿着（薄外套+长袖），并为3人备好轻便雨具以防多云转阴时的零星降雨，具体降水情况预报未给出，需出行前再确认。",
+          "每日9:00–18:00、2个活动点的节奏下，建议每天1个户外历史景点+1个室内文化场馆（如博物馆、古建院落），步行距离控制在合理范围，中途安排室内休息与午餐。",
+          "住宿建议选在历史文化景点集中的中心城区，便于步行串联并减少早晚温差时段的户外暴露；10/30及以后天气未知，如需延长行程请出发前重新查询预报。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "4c2164a2-9218-5d74-8aa6-b2482fc5c8f4",
+            "poi_id": "B0K2D9EUZC",
+            "name": "双子塔夜景打卡点",
+            "longitude": 104.060512,
+            "latitude": 30.582369,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "当天最凉（最高约17℃），先短时户外打卡双子塔区域，便于随时转入商场室内取暖",
+            "references": [
+              "poi:45485e94df2279dcdcbc03be"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "aa971bab-335c-58f8-a114-23f4e4f9bc3c",
+            "poi_id": "B0LRLHN1PH",
+            "name": "森邻奇镜自然博物馆(悠方店)",
+            "longitude": 104.055625,
+            "latitude": 30.582875,
+            "start_time": "11:21:00",
+            "end_time": "13:21:00",
+            "indoor": true,
+            "reason": "步行约11分钟加15分钟缓冲，随后在室内自然博物馆长时停留，符合阴冷天室内为主的安排",
+            "references": [
+              "poi:c6a3e5ce0666bd0db40a702d"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0K2D9EUZC",
+            "to_poi_id": "B0LRLHN1PH",
+            "mode": "walking",
+            "duration_minutes": 11,
+            "distance_meters": 776,
+            "source_id": "route:69ac79f5da08003f68606535",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "多云",
+            "nightweather": "阴",
+            "daytemp": "17",
+            "nighttemp": "13",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "17.0",
+            "nighttemp_float": "13.0"
+          },
+          "source_id": "weather:a283f5b26fcf19a30e715688"
+        },
+        "notes": [
+          "三天（10/27–10/29）预报均为多云为主、北风1-3级、白天17–24℃、夜间13–14℃，无降水提示，适合按步行方式安排历史文化类户外+室内结合的行程；10/26阴天数据仅供参考，不属行程日。",
+          "10/28白天最高仅17℃且多云，是三天中最凉的一天，建议把步行量较大的户外历史街区安排在10/27（21℃）或10/29（24℃），10/28多安排武侯祠、博物馆等可随时进室内取暖的点位。",
+          "昼夜温差8–11℃，早晚13–14℃，成都步行游览建议分层穿着（薄外套+长袖），并为3人备好轻便雨具以防多云转阴时的零星降雨，具体降水情况预报未给出，需出行前再确认。",
+          "每日9:00–18:00、2个活动点的节奏下，建议每天1个户外历史景点+1个室内文化场馆（如博物馆、古建院落），步行距离控制在合理范围，中途安排室内休息与午餐。",
+          "住宿建议选在历史文化景点集中的中心城区，便于步行串联并减少早晚温差时段的户外暴露；10/30及以后天气未知，如需延长行程请出发前重新查询预报。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "activities": [
+          {
+            "activity_id": "eff5adec-3de7-591b-b30a-f755e582cbf0",
+            "poi_id": "B0FFG86UMF",
+            "name": "锦城公园",
+            "longitude": 104.052308,
+            "latitude": 30.570449,
+            "start_time": "09:00:00",
+            "end_time": "10:45:00",
+            "indoor": false,
+            "reason": "天气较好（约24℃），上午在锦城公园户外步行游览，节奏从容",
+            "references": [
+              "poi:c4963924cfe0db74819cd552"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "8408a954-763d-59bc-8877-740d97fa86a8",
+            "poi_id": "B0FFK5Q1NR",
+            "name": "立巢航空博物馆",
+            "longitude": 104.060695,
+            "latitude": 30.569163,
+            "start_time": "11:25:00",
+            "end_time": "13:25:00",
+            "indoor": true,
+            "reason": "步行约25分钟加15分钟缓冲后进入室内航空博物馆，午后避开日晒并补充文化内容",
+            "references": [
+              "poi:ab9a3862486fc63d94714577"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0FFG86UMF",
+            "to_poi_id": "B0FFK5Q1NR",
+            "mode": "walking",
+            "duration_minutes": 25,
+            "distance_meters": 1857,
+            "source_id": "route:0c4d0d1b85468b5f321d6160",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-29",
+            "week": "4",
+            "dayweather": "多云",
+            "nightweather": "多云",
+            "daytemp": "24",
+            "nighttemp": "14",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "24.0",
+            "nighttemp_float": "14.0"
+          },
+          "source_id": "weather:a283f5b26fcf19a30e715688"
+        },
+        "notes": [
+          "三天（10/27–10/29）预报均为多云为主、北风1-3级、白天17–24℃、夜间13–14℃，无降水提示，适合按步行方式安排历史文化类户外+室内结合的行程；10/26阴天数据仅供参考，不属行程日。",
+          "10/28白天最高仅17℃且多云，是三天中最凉的一天，建议把步行量较大的户外历史街区安排在10/27（21℃）或10/29（24℃），10/28多安排武侯祠、博物馆等可随时进室内取暖的点位。",
+          "昼夜温差8–11℃，早晚13–14℃，成都步行游览建议分层穿着（薄外套+长袖），并为3人备好轻便雨具以防多云转阴时的零星降雨，具体降水情况预报未给出，需出行前再确认。",
+          "每日9:00–18:00、2个活动点的节奏下，建议每天1个户外历史景点+1个室内文化场馆（如博物馆、古建院落），步行距离控制在合理范围，中途安排室内休息与午餐。",
+          "住宿建议选在历史文化景点集中的中心城区，便于步行串联并减少早晚温差时段的户外暴露；10/30及以后天气未知，如需延长行程请出发前重新查询预报。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "315",
+          "estimated_max": "540",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "400",
+          "estimated_max": "720",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "135",
+          "estimated_max": "270",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "1440",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "850",
+      "estimated_max": "2970",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "预算10000元对3人3天2晚相当宽裕：程序估算区间850–2970元仅覆盖餐饮、住宿、市内交通和门票，且不含往返成都的大交通与购物，建议先为大交通和购物单独预留，再决定住宿档次。",
+        "住宿是弹性最大的一项（估算400–720元，按2人一间）；3人住宿需注意2人一间会产生单房差，可考虑三人间或加床，实际房型与房价须自行核实。",
+        "偏好历史文化且全程步行：景点门票估算区间跨度大（0–1440元），说明票价未核实；建议优先安排免费或低价的历史文化街区类景点，把门票预算留作上限而非默认支出。",
+        "每日9:00–18:00、每天2个活动，步行节奏下建议把活动集中在同一片区，减少市内交通支出与体力消耗，历史文化类景点多需长时间步行，预留休息与餐饮时间。",
+        "建议按估算上限的1.2–1.5倍设置应急预留，并保留10%–15%的机动金应对票价、房价与天气变化；所有数字均为规划假设，不是真实报价，预订前需逐项核实。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:62fb6399c6904ee26329abfd",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:19:52.426451Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFHUHA9B",
+          "name": "交子公园",
+          "longitude": 104.072828,
+          "latitude": 30.582568,
+          "address": "天府大道北段",
+          "indoor": false,
+          "source_id": "poi:62fb6399c6904ee26329abfd",
+          "city": "成都市武侯区"
+        }
+      },
+      {
+        "source_id": "poi:45485e94df2279dcdcbc03be",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:19:51.709772Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0K2D9EUZC",
+          "name": "双子塔夜景打卡点",
+          "longitude": 104.060512,
+          "latitude": 30.582369,
+          "address": "交子大道与益州大道北段交叉口东40米",
+          "indoor": false,
+          "source_id": "poi:45485e94df2279dcdcbc03be",
+          "city": "成都市武侯区"
+        }
+      },
+      {
+        "source_id": "poi:c4963924cfe0db74819cd552",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:19:52.426451Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFG86UMF",
+          "name": "锦城公园",
+          "longitude": 104.052308,
+          "latitude": 30.570449,
+          "address": "益州大道北段1666号",
+          "indoor": false,
+          "source_id": "poi:c4963924cfe0db74819cd552",
+          "city": "成都市武侯区"
+        }
+      },
+      {
+        "source_id": "poi:bea02f74ade4390bd6be2f2d",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:19:51.658160Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0H1YHVHFK",
+          "name": "交子金融博物馆",
+          "longitude": 104.076625,
+          "latitude": 30.582839,
+          "address": "桂溪街道桂溪街道锦云东二巷",
+          "indoor": true,
+          "source_id": "poi:bea02f74ade4390bd6be2f2d",
+          "city": "成都市武侯区"
+        }
+      },
+      {
+        "source_id": "poi:ab9a3862486fc63d94714577",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:19:51.658160Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFK5Q1NR",
+          "name": "立巢航空博物馆",
+          "longitude": 104.060695,
+          "latitude": 30.569163,
+          "address": "天府大道1700号环球中心D馆",
+          "indoor": true,
+          "source_id": "poi:ab9a3862486fc63d94714577",
+          "city": "成都市武侯区"
+        }
+      },
+      {
+        "source_id": "poi:c6a3e5ce0666bd0db40a702d",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:19:51.658160Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0LRLHN1PH",
+          "name": "森邻奇镜自然博物馆(悠方店)",
+          "longitude": 104.055625,
+          "latitude": 30.582875,
+          "address": "悠方购物中心B1层B43号(鹿岛对面)",
+          "indoor": true,
+          "source_id": "poi:c6a3e5ce0666bd0db40a702d",
+          "city": "成都市武侯区"
+        }
+      },
+      {
+        "source_id": "guide:cb18b19c36664fe3ae07c487",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/04_%E6%88%90%E9%83%BD%E5%A4%A7%E7%86%8A%E7%8C%AB%E5%9F%BA%E5%9C%B0%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:19:52.722039Z",
+        "valid_until": null,
+        "fields": {
+          "city": "成都",
+          "title": "04_成都大熊猫基地攻略.md",
+          "text": "# 成都大熊猫繁育研究基地攻略\n\n## 景点介绍\n成都大熊猫繁育研究基地是世界著名的大熊猫迁地保护基地，占地面积1000亩，现养有大熊猫、小熊猫等珍稀动物。是来成都必去的景点之一。\n\n## 门票信息\n- 全票：55元/人（需提前在官方公众号预约）\n- 半票：27元/人（60-65岁老人、6-18岁学生）\n- 免票：6岁以下或1.3米以下儿童、65岁以上老人\n- 开放时间：7:30-18:00（17:00停止入园）\n\n## 游览建议\n- **最佳时间**：早上7:30-10:00，熊猫最活跃的时段（喂食时间）\n- 建议游览时长：3-4小时\n- 入园后建议先坐观光车到山顶月亮产房（20元/人），再步行下山游览\n- 太阳产房和月亮产房是看幼年熊猫的最佳地点\n\n## 交通\n- 地铁3号线熊猫大道站A口出，换乘熊猫基地直通车\n- 打车从市区约30-40元\n- 景区内有观光车（往返20元）\n\n## 周边美食\n- 基地内有餐厅，但价格偏高\n- 建议返回市区就餐：春熙路、宽窄巷子、锦里等地美食众多\n- 成都特色：火锅、串串香、担担面、钟水饺、龙抄手",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "guide:7c3a22d1833ecff1e790cd9f",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/04_%E6%88%90%E9%83%BD%E5%A4%A7%E7%86%8A%E7%8C%AB%E5%9F%BA%E5%9C%B0%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:19:52.722039Z",
+        "valid_until": null,
+        "fields": {
+          "city": "成都",
+          "title": "04_成都大熊猫基地攻略.md",
+          "text": "## 注意事项\n- 禁止投喂动物\n- 禁止使用闪光灯拍照\n- 周末和节假日人流量大，建议工作日前往\n- 夏季炎热，建议早上去",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:a283f5b26fcf19a30e715688",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:19:52.718028Z",
+        "valid_until": null,
+        "fields": {
+          "city": "成都",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "阴",
+              "nightweather": "阴",
+              "daytemp": "20",
+              "nighttemp": "14",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "14.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "多云",
+              "nightweather": "阴",
+              "daytemp": "21",
+              "nighttemp": "13",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "21.0",
+              "nighttemp_float": "13.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "多云",
+              "nightweather": "阴",
+              "daytemp": "17",
+              "nighttemp": "13",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "17.0",
+              "nighttemp_float": "13.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "多云",
+              "nightweather": "多云",
+              "daytemp": "24",
+              "nighttemp": "14",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "24.0",
+              "nighttemp_float": "14.0"
+            }
+          }
+        }
+      },
+      {
+        "source_id": "route:ab726d90420f3e07d8fd4f7b",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:09.183837Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0H1YHVHFK",
+          "to_poi_id": "B0FFHUHA9B",
+          "mode": "walking",
+          "duration_minutes": 7,
+          "distance_meters": 497,
+          "source_id": "route:ab726d90420f3e07d8fd4f7b",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:69ac79f5da08003f68606535",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:53.320710Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0K2D9EUZC",
+          "to_poi_id": "B0LRLHN1PH",
+          "mode": "walking",
+          "duration_minutes": 11,
+          "distance_meters": 776,
+          "source_id": "route:69ac79f5da08003f68606535",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:0c4d0d1b85468b5f321d6160",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:05.856489Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFG86UMF",
+          "to_poi_id": "B0FFK5Q1NR",
+          "mode": "walking",
+          "duration_minutes": 25,
+          "distance_meters": 1857,
+          "source_id": "route:0c4d0d1b85468b5f321d6160",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:21:08.634077Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 3.1
+      },
+      {
+        "node": "weather",
+        "seconds": 2.874
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 2.846,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.001
+      },
+      {
+        "node": "planner",
+        "seconds": 2.632
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 6,
+        "model_usage": [
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 2.872,
+            "input_tokens": 930,
+            "output_tokens": 310,
+            "structured_valid": true
+          },
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 3.093,
+            "input_tokens": 1881,
+            "output_tokens": 387,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 2.844,
+            "input_tokens": 796,
+            "output_tokens": 291,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 2.629,
+            "input_tokens": 2776,
+            "output_tokens": 455,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 18,
+  "version": "v2",
+  "request": {
+    "destination": "成都",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-29",
+    "travelers": 3,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 2
+  },
+  "snapshot_sha256": "af50550625226042b2bcc5b8ff40d38b74185984e68b256307e6890842d15044",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "seconds": 8.588
+}

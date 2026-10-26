@@ -1,0 +1,41 @@
+{
+  "protocol": "native-api-prefill-2",
+  "paired_cases": 30,
+  "model": "deepseek-flash",
+  "external_facts": "same hashed real Amap/RAG snapshot per pair",
+  "sampling": "one model sample per version per scenario; alternating execution order; descriptive only",
+  "versions": {
+    "v1": {
+      "runs": 30,
+      "completed": 30,
+      "mean_seconds": 15.055,
+      "input_tokens": 86545,
+      "output_tokens": 61138,
+      "tool_requests": 209,
+      "native_hard_rules_passed": null
+    },
+    "v2": {
+      "runs": 30,
+      "completed": 30,
+      "mean_seconds": 8.6,
+      "input_tokens": 176089,
+      "output_tokens": 38139,
+      "tool_requests": 140,
+      "native_hard_rules_passed": 30
+    }
+  },
+  "limitations": [
+    "Tool boundary replays snapshots; this does not measure live-provider outage rates",
+    "V1 native text cannot be assigned a zero hard-rule violation rate; unverified stays unknown",
+    "No independent human travel-quality judgment or statistical superiority claim",
+    "Failed runs may have incomplete token usage",
+    "Pilot campaigns under comparison/ and comparison-final/ are excluded: final V1 uses the production API prefill adapter and complete constraint notes"
+  ],
+  "v2_structure_attempts": {
+    "first_attempt_calls": 120,
+    "first_attempt_valid": 118,
+    "all_response_attempts": 122,
+    "repair_attempts": 2,
+    "invalid_response_attempts": 2
+  }
+}

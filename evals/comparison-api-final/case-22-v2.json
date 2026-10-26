@@ -1,0 +1,451 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 3,
+  "usage": [
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.511,
+      "input_tokens": 1977,
+      "output_tokens": 298,
+      "structured_valid": true
+    },
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 2.613,
+      "input_tokens": 930,
+      "output_tokens": 256,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 2.841,
+      "input_tokens": 794,
+      "output_tokens": 287,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 1.897,
+      "input_tokens": 1840,
+      "output_tokens": 239,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "8dfc7851-ccef-43fa-9607-7c976c01717f",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "重庆",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-28",
+      "travelers": 1,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 1
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "7d7d84ab-29a2-5091-ba37-9e2f8797eea2",
+            "poi_id": "B00178763W",
+            "name": "通远门城墙遗址公园",
+            "longitude": 106.567734,
+            "latitude": 29.555908,
+            "start_time": "09:30:00",
+            "end_time": "11:30:00",
+            "indoor": false,
+            "reason": "历史文化偏好核心点：城墙遗址公园步行游览约2小时，含登城段与遗址展示；雨天青石板湿滑，出发前备好防滑鞋与雨具，开放时间需出行前核实。",
+            "references": [
+              "poi:57d83504ba8d32eb5b915e4e"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "小雨",
+            "nightweather": "小雨",
+            "daytemp": "20",
+            "nighttemp": "16",
+            "daywind": "西南",
+            "nightwind": "西南",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "16.0"
+          },
+          "source_id": "weather:3a194c4b837624c7f0b81565"
+        },
+        "notes": [
+          "两天（10/27、10/28）重庆均有小雨，白天最高20℃/18℃、夜间16℃，全天湿冷，务必带防水外套或雨伞，穿防滑鞋，步行时注意青石板路面湿滑。",
+          "行程仅覆盖10/27-10/28；10/29及以后天气未知，请勿据此安排，出行前再查最新预报。",
+          "结合历史文化偏好与步行交通，建议选择解放碑—湖广会馆—白象街等老城历史街巷，遇雨可随时进入会馆、展馆等室内点避雨，减少长距离室外暴走。",
+          "每日只安排1个核心活动（09:00-18:00窗口充裕），优先安排有室内展厅的历史文化场馆，雨天备选方案为三峡博物馆等室内场所。",
+          "小雨天步行体力消耗与体感偏冷，建议随身备薄外套、替换袜子，并预留午后休整与热饮时间；住宿选靠近核心历史街区位置，减少雨中通勤。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "639c2839-1631-5a22-8889-137f1d4d21eb",
+            "poi_id": "B0G1XDI8P4",
+            "name": "重庆十八梯传统风貌区",
+            "longitude": 106.573042,
+            "latitude": 29.551015,
+            "start_time": "09:30:00",
+            "end_time": "12:00:00",
+            "indoor": false,
+            "reason": "十八梯传统风貌区为老城历史街巷，步行慢逛2.5小时，可穿插进店避雨；与首日通远门同属老城脉络，雨天注意台阶湿滑，营业与预约情况需核实。",
+            "references": [
+              "poi:ecb95c408184e3e38ae05636"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "小雨",
+            "nightweather": "小雨",
+            "daytemp": "18",
+            "nighttemp": "16",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "18.0",
+            "nighttemp_float": "16.0"
+          },
+          "source_id": "weather:3a194c4b837624c7f0b81565"
+        },
+        "notes": [
+          "两天（10/27、10/28）重庆均有小雨，白天最高20℃/18℃、夜间16℃，全天湿冷，务必带防水外套或雨伞，穿防滑鞋，步行时注意青石板路面湿滑。",
+          "行程仅覆盖10/27-10/28；10/29及以后天气未知，请勿据此安排，出行前再查最新预报。",
+          "结合历史文化偏好与步行交通，建议选择解放碑—湖广会馆—白象街等老城历史街巷，遇雨可随时进入会馆、展馆等室内点避雨，减少长距离室外暴走。",
+          "每日只安排1个核心活动（09:00-18:00窗口充裕），优先安排有室内展厅的历史文化场馆，雨天备选方案为三峡博物馆等室内场所。",
+          "小雨天步行体力消耗与体感偏冷，建议随身备薄外套、替换袜子，并预留午后休整与热饮时间；住宿选靠近核心历史街区位置，减少雨中通勤。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "70",
+          "estimated_max": "120",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "100",
+          "estimated_max": "180",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "30",
+          "estimated_max": "60",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "160",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "200",
+      "estimated_max": "520",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "预算1万元对1人2天重庆行程极为宽裕：程序估算的行程内费用区间为200–520元（不含往返重庆的大交通与购物），剩余额度可优先用于提升住宿档次或增加历史文化类付费讲解，而非堆砌景点。",
+        "住宿估算按“2人一间、100–180元/晚”预留，但你仅1人出行，单人间或大床房实际单价可能高于此假设，建议按1.5–2倍预留住宿，并在预订前核实真实房价。",
+        "偏好历史文化且全程步行：重庆老城坡道与台阶多，建议把住宿订在步行可达的历史街区附近，减少市内交通支出，同时为体力留出余量（每天仅安排1个活动，符合你的节奏）。",
+        "门票按每人每景点0–80元预留，并非确认免费或真实票价；博物馆、纪念馆类常有免费预约或限流，请在出行前逐一核实开放时间、预约要求与票价。",
+        "建议额外预留10%–15%的机动金（约数百元），应对节假日房价上浮、临时打车或天气变化；往返重庆的大交通费用未含在估算内，需单独规划。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:ecb95c408184e3e38ae05636",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:22:55.299884Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0G1XDI8P4",
+          "name": "重庆十八梯传统风貌区",
+          "longitude": 106.573042,
+          "latitude": 29.551015,
+          "address": "中兴路1号(较场口地铁站出入口旁)",
+          "indoor": false,
+          "source_id": "poi:ecb95c408184e3e38ae05636",
+          "city": "重庆市渝中区"
+        }
+      },
+      {
+        "source_id": "poi:57d83504ba8d32eb5b915e4e",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:22:57.083439Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00178763W",
+          "name": "通远门城墙遗址公园",
+          "longitude": 106.567734,
+          "latitude": 29.555908,
+          "address": "金汤街53号(七星岗地铁站1号口步行430米)",
+          "indoor": false,
+          "source_id": "poi:57d83504ba8d32eb5b915e4e",
+          "city": "重庆市渝中区"
+        }
+      },
+      {
+        "source_id": "guide:b827d6857db2542987bf703c",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/09_%E9%87%8D%E5%BA%86%E6%97%85%E6%B8%B8%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:22:57.452372Z",
+        "valid_until": null,
+        "fields": {
+          "city": "重庆",
+          "title": "09_重庆旅游攻略.md",
+          "text": "# 重庆旅游攻略\n\n## 景点介绍\n重庆是著名的山城、雾都、火锅之都。独特的地形造就了\"轻轨穿楼\"、\"洪崖洞吊脚楼\"等网红景观。夜景与香港维多利亚港、上海外滩并称中国三大夜景。\n\n## 主要景点\n- 洪崖洞：免费（夜景最美，晚上7-10点）\n- 解放碑步行街：免费（重庆地标）\n- 磁器口古镇：免费（千年古镇，小吃街）\n- 长江索道：单程20元，往返30元\n- 李子坝轻轨穿楼：免费（2号线李子坝站）\n- 武隆天生三桥：95元/人（世界自然遗产，车程约3小时）\n- 大足石刻：115元/人（世界文化遗产，车程约2小时）\n\n## 推荐路线\n三日游：\n- Day1：解放碑→洪崖洞→长江索道→南滨路夜景\n- Day2：磁器口→李子坝→鹅岭二厂→观音桥\n- Day3：武隆天生三桥一日游\n\n## 交通\n- 重庆江北机场→市区：地铁3号线/10号线，约40分钟\n- 市内交通：地铁+步行为主，重庆地形复杂导航可能不准\n- 建议用高德地图而非百度地图（重庆定位更准）",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "guide:9b7816ceeb29db083bdf5186",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/09_%E9%87%8D%E5%BA%86%E6%97%85%E6%B8%B8%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:22:57.452372Z",
+        "valid_until": null,
+        "fields": {
+          "city": "重庆",
+          "title": "09_重庆旅游攻略.md",
+          "text": "## 美食推荐（重点！）\n- 火锅：佩姐老火锅、周师兄大刀腰片、赵二火锅\n- 小面：花市豌杂面、板凳面庄\n- 酸辣粉：好又来酸辣粉\n- 烤鱼：万州烤鱼\n- 江湖菜：辣子鸡、毛血旺、水煮鱼\n- 特色：山城小汤圆、糍粑、凉虾\n\n## 住宿建议\n- 解放碑/洪崖洞附近：交通方便，夜景好\n- 南岸区南滨路：对看渝中半岛夜景\n- 价格：150-500元/晚\n\n## 注意事项\n- 重庆地形复杂，问路比导航更靠谱\n- 夏季极热（40℃+），建议春秋季前往\n- 火锅很辣，不能吃辣请提前说明要鸳鸯锅",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:3a194c4b837624c7f0b81565",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:22:57.448368Z",
+        "valid_until": null,
+        "fields": {
+          "city": "重庆",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "小雨",
+              "nightweather": "小雨",
+              "daytemp": "22",
+              "nighttemp": "17",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "22.0",
+              "nighttemp_float": "17.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "小雨",
+              "nightweather": "小雨",
+              "daytemp": "20",
+              "nighttemp": "16",
+              "daywind": "西南",
+              "nightwind": "西南",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "16.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "小雨",
+              "nightweather": "小雨",
+              "daytemp": "18",
+              "nighttemp": "16",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "18.0",
+              "nighttemp_float": "16.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "小雨",
+              "nightweather": "多云",
+              "daytemp": "20",
+              "nighttemp": "16",
+              "daywind": "西",
+              "nightwind": "西",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "16.0"
+            }
+          }
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:37:41.645496Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.513
+      },
+      {
+        "node": "weather",
+        "seconds": 2.614
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 2.843,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.0
+      },
+      {
+        "node": "planner",
+        "seconds": 1.9
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 3,
+        "model_usage": [
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.511,
+            "input_tokens": 1977,
+            "output_tokens": 298,
+            "structured_valid": true
+          },
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 2.613,
+            "input_tokens": 930,
+            "output_tokens": 256,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 2.841,
+            "input_tokens": 794,
+            "output_tokens": 287,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 1.897,
+            "input_tokens": 1840,
+            "output_tokens": 239,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 22,
+  "version": "v2",
+  "request": {
+    "destination": "重庆",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-28",
+    "travelers": 1,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 1
+  },
+  "snapshot_sha256": "c1d3ec268f2529329dcde330ba4cbc6517f41f97a04a465cb8cef2590b48ffef",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "protocol": "native-api-prefill-2",
+  "seconds": 7.365
+}

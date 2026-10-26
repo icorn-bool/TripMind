@@ -1,0 +1,20 @@
+{
+  "protocol": "native-api-prefill-2",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "temperature": 0.7,
+  "start_date": "2026-10-27",
+  "cities": [
+    "杭州",
+    "北京",
+    "上海",
+    "南京",
+    "苏州",
+    "成都",
+    "西安",
+    "重庆",
+    "广州",
+    "青岛"
+  ],
+  "snapshot_policy": "immutable per-city files; never refresh silently"
+}

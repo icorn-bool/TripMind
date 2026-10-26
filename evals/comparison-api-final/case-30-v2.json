@@ -1,0 +1,696 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 6,
+  "usage": [
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.871,
+      "input_tokens": 1929,
+      "output_tokens": 350,
+      "structured_valid": true
+    },
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 3.492,
+      "input_tokens": 930,
+      "output_tokens": 335,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 2.377,
+      "input_tokens": 796,
+      "output_tokens": 264,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 3.597,
+      "input_tokens": 2725,
+      "output_tokens": 571,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "d115880d-2131-4c08-9918-43ce4d2ad01c",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "青岛",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-29",
+      "travelers": 3,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 2
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "4c9736da-594a-5348-87d2-99e0fc49ba78",
+            "poi_id": "B0FFKDW8SZ",
+            "name": "青岛一战遗址博物馆",
+            "longitude": 120.345103,
+            "latitude": 36.068849,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00",
+            "indoor": true,
+            "reason": "上午先入室参观一战遗址博物馆，系统了解青岛近代史脉络，为后续户外遗址点的参观建立背景；室内展馆也适合27日较冷的早晨（预报15/9℃）。请提前核实开放时间与预约政策。",
+            "references": [
+              "poi:b744a79f74291a59224828d7"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "1a5a5a56-6d5c-5e1d-833c-b923d4de875b",
+            "poi_id": "B021403WNI",
+            "name": "青岛山一战遗址公园",
+            "longitude": 120.34313,
+            "latitude": 36.069595,
+            "start_time": "11:27:00",
+            "end_time": "13:27:00",
+            "indoor": false,
+            "reason": "步行约7分钟（502米）后进入青岛山一战遗址公园，实地对照博物馆所讲的历史遗迹；预留15分钟缓冲，11:27开始，午后晴天光线好，适合户外遗址拍照。请核实开放时间。",
+            "references": [
+              "poi:62d88a74770111b2944c167d"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0FFKDW8SZ",
+            "to_poi_id": "B021403WNI",
+            "mode": "walking",
+            "duration_minutes": 7,
+            "distance_meters": 502,
+            "source_id": "route:1ca7eefca7098447cad567e9",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "15",
+            "nighttemp": "9",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "15.0",
+            "nighttemp_float": "9.0"
+          },
+          "source_id": "weather:f8375bb62c2805cca4961d75"
+        },
+        "notes": [
+          "三天行程日（10/27–10/29）均有实际预报：27日晴15/9℃、28日晴转阴16/13℃、29日晴20/12℃，全程无降水，风力1–3级，适合步行游览历史文化街区；仅10/26的预报与行程无关，10/30及以后天气未知，如需延长请临行前再查。",
+          "温差较大（昼夜差6–8℃，27日最冷），建议穿可增减的外套+长袖，早晚加薄羽绒或风衣；步行全天建议舒适防滑鞋，日间紫外线强、空气干燥，备帽子、防晒和润唇膏。",
+          "按每日2个活动、9:00–18:00步行节奏安排：上午走老城历史建筑与博物馆（室内），午后沿海岸线、栈桥等户外点位，中间留出步行与休息时间，避免连续长距离暴晒。",
+          "以历史文化为主题，优先安排室内展馆类与老建筑街区各一处，室内外搭配可兼顾28日傍晚转阴的天气；室外拍照建议放在27日和29日的晴天时段。",
+          "住宿建议选老城/火车站一带步行可达历史街区的区域，3人可考虑家庭房或双床加床，预算1万元（含住宿、门票、餐饮）较为宽裕；夜间9–13℃偏凉，回住处路上注意保暖。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "66347ecc-ef25-5da0-be1f-51187c3fca99",
+            "poi_id": "B0214023A3",
+            "name": "青岛中山公园",
+            "longitude": 120.350415,
+            "latitude": 36.064394,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00",
+            "indoor": false,
+            "reason": "上午游览中山公园，以园林与近代城市绿化史为切入点，节奏舒缓；28日晴转阴，上午光线较好。请核实开放时间。",
+            "references": [
+              "poi:1454067f296f9b33a2176022"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "0ea69743-84c1-5936-b0e7-49b6e6b219bd",
+            "poi_id": "B0FFFFK5RN",
+            "name": "八大关风景区-韶关路54号甲",
+            "longitude": 120.35157,
+            "latitude": 36.057871,
+            "start_time": "11:27:00",
+            "end_time": "13:27:00",
+            "indoor": false,
+            "reason": "步行约12分钟（845米）后到八大关韶关路历史建筑街区，延续历史文化主题看近代别墅风貌；预留15分钟缓冲，11:27开始，午后转阴前完成户外漫步。请核实开放情况。",
+            "references": [
+              "poi:4c7eed6585b50f51a1b8a76c"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0214023A3",
+            "to_poi_id": "B0FFFFK5RN",
+            "mode": "walking",
+            "duration_minutes": 12,
+            "distance_meters": 845,
+            "source_id": "route:b7198ae5112dddd1608951d4",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "晴",
+            "nightweather": "阴",
+            "daytemp": "16",
+            "nighttemp": "13",
+            "daywind": "南",
+            "nightwind": "南",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "16.0",
+            "nighttemp_float": "13.0"
+          },
+          "source_id": "weather:f8375bb62c2805cca4961d75"
+        },
+        "notes": [
+          "三天行程日（10/27–10/29）均有实际预报：27日晴15/9℃、28日晴转阴16/13℃、29日晴20/12℃，全程无降水，风力1–3级，适合步行游览历史文化街区；仅10/26的预报与行程无关，10/30及以后天气未知，如需延长请临行前再查。",
+          "温差较大（昼夜差6–8℃，27日最冷），建议穿可增减的外套+长袖，早晚加薄羽绒或风衣；步行全天建议舒适防滑鞋，日间紫外线强、空气干燥，备帽子、防晒和润唇膏。",
+          "按每日2个活动、9:00–18:00步行节奏安排：上午走老城历史建筑与博物馆（室内），午后沿海岸线、栈桥等户外点位，中间留出步行与休息时间，避免连续长距离暴晒。",
+          "以历史文化为主题，优先安排室内展馆类与老建筑街区各一处，室内外搭配可兼顾28日傍晚转阴的天气；室外拍照建议放在27日和29日的晴天时段。",
+          "住宿建议选老城/火车站一带步行可达历史街区的区域，3人可考虑家庭房或双床加床，预算1万元（含住宿、门票、餐饮）较为宽裕；夜间9–13℃偏凉，回住处路上注意保暖。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "activities": [
+          {
+            "activity_id": "a2cbc437-6086-5efb-b8f3-97aab5716764",
+            "poi_id": "B0IRYZ9JWT",
+            "name": "太平山中央公园",
+            "longitude": 120.357684,
+            "latitude": 36.067606,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00",
+            "indoor": false,
+            "reason": "上午登太平山中央公园，从城市山体视角了解青岛地形与近代防御格局；29日晴20/12℃，适合户外步行。请核实开放时间。",
+            "references": [
+              "poi:df14d211f10cab5e43fbb03b"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "61879aaf-b0aa-5fc7-9dcf-988fc311f4a1",
+            "poi_id": "B0214024BB",
+            "name": "榉林公园",
+            "longitude": 120.356988,
+            "latitude": 36.070487,
+            "start_time": "11:27:00",
+            "end_time": "13:27:00",
+            "indoor": false,
+            "reason": "步行约12分钟（889米）后到榉林公园收尾，延续山林与城市历史主题，行程强度适中；预留15分钟缓冲，11:27开始，午后可在园内休息。请核实开放情况。",
+            "references": [
+              "poi:aa9aa6f9ecfacc00cdbeac6d"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0IRYZ9JWT",
+            "to_poi_id": "B0214024BB",
+            "mode": "walking",
+            "duration_minutes": 12,
+            "distance_meters": 889,
+            "source_id": "route:307a27b89550f8126539957c",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-29",
+            "week": "4",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "20",
+            "nighttemp": "12",
+            "daywind": "南",
+            "nightwind": "南",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "12.0"
+          },
+          "source_id": "weather:f8375bb62c2805cca4961d75"
+        },
+        "notes": [
+          "三天行程日（10/27–10/29）均有实际预报：27日晴15/9℃、28日晴转阴16/13℃、29日晴20/12℃，全程无降水，风力1–3级，适合步行游览历史文化街区；仅10/26的预报与行程无关，10/30及以后天气未知，如需延长请临行前再查。",
+          "温差较大（昼夜差6–8℃，27日最冷），建议穿可增减的外套+长袖，早晚加薄羽绒或风衣；步行全天建议舒适防滑鞋，日间紫外线强、空气干燥，备帽子、防晒和润唇膏。",
+          "按每日2个活动、9:00–18:00步行节奏安排：上午走老城历史建筑与博物馆（室内），午后沿海岸线、栈桥等户外点位，中间留出步行与休息时间，避免连续长距离暴晒。",
+          "以历史文化为主题，优先安排室内展馆类与老建筑街区各一处，室内外搭配可兼顾28日傍晚转阴的天气；室外拍照建议放在27日和29日的晴天时段。",
+          "住宿建议选老城/火车站一带步行可达历史街区的区域，3人可考虑家庭房或双床加床，预算1万元（含住宿、门票、餐饮）较为宽裕；夜间9–13℃偏凉，回住处路上注意保暖。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "315",
+          "estimated_max": "540",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "400",
+          "estimated_max": "720",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "135",
+          "estimated_max": "270",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "1440",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "850",
+      "estimated_max": "2970",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "估算区间850–2970元相对1万元预算有较大余量，建议把余量优先留给往返青岛的大交通（未计入估算）和不可预见支出，并保留约20%–30%作为应急预留。",
+        "住宿估算按2人一间、100–180元/晚计，3人出行会涉及房型或加床问题，实际可能需1间三人房或2间房，价格通常高于该假设，建议出发前查询真实房价并按上浮空间预留。",
+        "门票估算区间0–1440元跨度极大，历史文化类景点票价差异明显，建议先确认拟去景点是否需购票、是否需预约，再据此锁定门票预算。",
+        "市内交通按步行方式预留仍存在长距离移动或雨天打车需求，建议单独留出小额打车备用金，并注意青岛10月末天气对户外历史街区游览的影响。",
+        "餐饮估算按每人每天35–60元属节俭水平，若希望体验当地海鲜等特色餐食，需在预算中额外留出上浮空间并核实真实餐价。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:df14d211f10cab5e43fbb03b",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:26:02.441886Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0IRYZ9JWT",
+          "name": "太平山中央公园",
+          "longitude": 120.357684,
+          "latitude": 36.067606,
+          "address": "太平山景区内",
+          "indoor": false,
+          "source_id": "poi:df14d211f10cab5e43fbb03b",
+          "city": "青岛市市南区"
+        }
+      },
+      {
+        "source_id": "poi:1454067f296f9b33a2176022",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:26:02.441886Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0214023A3",
+          "name": "青岛中山公园",
+          "longitude": 120.350415,
+          "latitude": 36.064394,
+          "address": "八大关街道文登路26号",
+          "indoor": false,
+          "source_id": "poi:1454067f296f9b33a2176022",
+          "city": "青岛市市南区"
+        }
+      },
+      {
+        "source_id": "poi:aa9aa6f9ecfacc00cdbeac6d",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:26:02.441886Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0214024BB",
+          "name": "榉林公园",
+          "longitude": 120.356988,
+          "latitude": 36.070487,
+          "address": "龙潭路西100米",
+          "indoor": false,
+          "source_id": "poi:aa9aa6f9ecfacc00cdbeac6d",
+          "city": "青岛市市南区"
+        }
+      },
+      {
+        "source_id": "poi:62d88a74770111b2944c167d",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:26:02.441886Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B021403WNI",
+          "name": "青岛山一战遗址公园",
+          "longitude": 120.34313,
+          "latitude": 36.069595,
+          "address": "八大关街道京山路26号",
+          "indoor": false,
+          "source_id": "poi:62d88a74770111b2944c167d",
+          "city": "青岛市市南区"
+        }
+      },
+      {
+        "source_id": "poi:b744a79f74291a59224828d7",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:26:02.428863Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFKDW8SZ",
+          "name": "青岛一战遗址博物馆",
+          "longitude": 120.345103,
+          "latitude": 36.068849,
+          "address": "京山路26号",
+          "indoor": true,
+          "source_id": "poi:b744a79f74291a59224828d7",
+          "city": "青岛市市南区"
+        }
+      },
+      {
+        "source_id": "poi:4c7eed6585b50f51a1b8a76c",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:26:02.428863Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFFFK5RN",
+          "name": "八大关风景区-韶关路54号甲",
+          "longitude": 120.35157,
+          "latitude": 36.057871,
+          "address": "韶关路与香港西路交叉口西南40米",
+          "indoor": false,
+          "source_id": "poi:4c7eed6585b50f51a1b8a76c",
+          "city": "青岛市市南区"
+        }
+      },
+      {
+        "source_id": "guide:9964265377042bc77bf41c27",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/18_%E9%9D%92%E5%B2%9B%E6%97%85%E6%B8%B8%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:26:04.708675Z",
+        "valid_until": null,
+        "fields": {
+          "city": "青岛",
+          "title": "18_青岛旅游攻略.md",
+          "text": "# 青岛旅游攻略\n\n## 景点介绍\n青岛是著名的海滨城市，以红瓦绿树、碧海蓝天著称。拥有栈桥、八大关、崂山等著名景点，也是青岛啤酒的发源地。\n\n## 主要景点及门票\n- 栈桥：免费（青岛地标，始建于1892年）\n- 八大关：免费（万国建筑群，秋季银杏最美）\n- 崂山：南线90元/人，北线65元/人\n- 青岛啤酒博物馆：60元/人（含两杯啤酒品鉴）\n- 信号山公园：10元/人（俯瞰红瓦绿树）\n- 金沙滩：免费（黄岛区，沙质最好的海滩）\n- 五四广场：免费（\"五月的风\"雕塑）\n\n## 推荐路线\n三日游：\n- Day1：栈桥→天主教堂→信号山→大学路网红墙→劈柴院（晚餐）\n- Day2：八大关→第二海水浴场→五四广场→奥帆中心→台东夜市\n- Day3：崂山一日游（南线太清宫→仰口）\n\n## 交通\n- 青岛流亭机场→市区：地铁/机场大巴约1小时\n- 青岛站（老火车站）：就在栈桥旁边\n- 青岛北站（高铁站）：地铁3号线到市区约30分钟",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "guide:9e13cb45d561bf7935747d13",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/18_%E9%9D%92%E5%B2%9B%E6%97%85%E6%B8%B8%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:26:04.708675Z",
+        "valid_until": null,
+        "fields": {
+          "city": "青岛",
+          "title": "18_青岛旅游攻略.md",
+          "text": "## 美食推荐\n- 海鲜：营口路啤酒街（买海鲜到旁边啤酒屋加工）\n- 青岛啤酒：袋装啤酒是特色（路边摊3-5元/袋）\n- 排骨米饭（万和春）\n- 海菜凉粉、鲅鱼水饺\n- 推荐：船歌鱼水饺、前海沿\n\n## 住宿建议\n- 栈桥/中山路附近：老城区，有特色（200-500元/晚）\n- 五四广场/奥帆中心：新城区，现代感（300-800元/晚）\n\n## 最佳时间\n- 5-10月：适合海滨度假\n- 8月第二个周末：青岛国际啤酒节\n- 秋季（10-11月）：八大关银杏最美",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:f8375bb62c2805cca4961d75",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:26:04.704677Z",
+        "valid_until": null,
+        "fields": {
+          "city": "青岛",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "多云",
+              "nightweather": "晴",
+              "daytemp": "21",
+              "nighttemp": "11",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "21.0",
+              "nighttemp_float": "11.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "15",
+              "nighttemp": "9",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "15.0",
+              "nighttemp_float": "9.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "晴",
+              "nightweather": "阴",
+              "daytemp": "16",
+              "nighttemp": "13",
+              "daywind": "南",
+              "nightwind": "南",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "16.0",
+              "nighttemp_float": "13.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "20",
+              "nighttemp": "12",
+              "daywind": "南",
+              "nightwind": "南",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "12.0"
+            }
+          }
+        }
+      },
+      {
+        "source_id": "route:1ca7eefca7098447cad567e9",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:26:15.930905Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFKDW8SZ",
+          "to_poi_id": "B021403WNI",
+          "mode": "walking",
+          "duration_minutes": 7,
+          "distance_meters": 502,
+          "source_id": "route:1ca7eefca7098447cad567e9",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:b7198ae5112dddd1608951d4",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:26:05.791000Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0214023A3",
+          "to_poi_id": "B0FFFFK5RN",
+          "mode": "walking",
+          "duration_minutes": 12,
+          "distance_meters": 845,
+          "source_id": "route:b7198ae5112dddd1608951d4",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:307a27b89550f8126539957c",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:26:09.858426Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0IRYZ9JWT",
+          "to_poi_id": "B0214024BB",
+          "mode": "walking",
+          "duration_minutes": 12,
+          "distance_meters": 889,
+          "source_id": "route:307a27b89550f8126539957c",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:40:58.400061Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.873
+      },
+      {
+        "node": "weather",
+        "seconds": 3.493
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 2.379,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.0
+      },
+      {
+        "node": "planner",
+        "seconds": 3.6
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 6,
+        "model_usage": [
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.871,
+            "input_tokens": 1929,
+            "output_tokens": 350,
+            "structured_valid": true
+          },
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 3.492,
+            "input_tokens": 930,
+            "output_tokens": 335,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 2.377,
+            "input_tokens": 796,
+            "output_tokens": 264,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 3.597,
+            "input_tokens": 2725,
+            "output_tokens": 571,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 30,
+  "version": "v2",
+  "request": {
+    "destination": "青岛",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-29",
+    "travelers": 3,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 2
+  },
+  "snapshot_sha256": "7a6d12223be84aa8d0e298c492d538200dd76c798e91ddce8211e166a432f7c1",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "protocol": "native-api-prefill-2",
+  "seconds": 9.481
+}

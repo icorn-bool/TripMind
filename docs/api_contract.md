@@ -29,3 +29,9 @@ JSON 中 Decimal 以字符串序列化，客户端只负责展示，后端执行
 - `DELETE .../{plan_id}`：仅所有者可删除，级联删除该行程快照。
 
 401表示未登录；404不区分资源不存在和不属于该用户；409为版本冲突；422为约束/证据不足；429为任务限额；503为上游暂不可用。任务记录驻内存保留30分钟，已完成行程和版本写入原SQLite，重启保留。
+
+## 日期与费用调整
+
+POST /api/tripmind/plans/{plan_id}/adjust：AdjustRequest包含expected_version，以及可选start_date、budget、needs_lodging，至少填写一项。改期保留原天数和活动/路线并刷新天气；费用调整保留days，超支返回422且不保存；冲突409。/revise也可自然语言解析这些要求，模糊要求澄清，整体调整与活动替换分开提交。
+
+RAG按城市、travel_guide类型、相关度和可选发表时间过滤；日期unknown不视为最新。来源URL仅在有依据时提供，上传资料不伪造上游GitHub链接。高德最多3次底层HTTP尝试；Graph的32次工具上限统计逻辑请求，HTTP重试计数与之不同。

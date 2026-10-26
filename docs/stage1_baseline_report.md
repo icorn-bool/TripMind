@@ -1,3 +1,5 @@
+> 阶段时点记录：保留下文当时的测试数、限制与操作。当前能力/证据见 TripMind_项目技术文档.md、acceptance-matrix.md、validation-summary.json；后续进展不反向改写历史记录。
+
 # Stage 1：基础部署验收报告
 
 日期：2026-10-26，Asia/Shanghai。范围是三个基础仓库的本机部署与原系统初步复现；尚未完成整个 TripMind 项目，也未通过完整 Gate 1。

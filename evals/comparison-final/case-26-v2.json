@@ -1,0 +1,570 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 5,
+  "usage": [
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 2.948,
+      "input_tokens": 931,
+      "output_tokens": 317,
+      "structured_valid": true
+    },
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 3.07,
+      "input_tokens": 1917,
+      "output_tokens": 308,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 3.236,
+      "input_tokens": 796,
+      "output_tokens": 320,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 2.305,
+      "input_tokens": 2376,
+      "output_tokens": 366,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "b5f2f3d8-dc46-48e7-adc3-1838a3a95c74",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "广州",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-28",
+      "travelers": 2,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "自然风光"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 2
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "ac42b824-bf4f-5aef-89bd-5fe2e25e5b50",
+            "poi_id": "B00140UFEV",
+            "name": "人民公园",
+            "longitude": 113.264345,
+            "latitude": 23.127159,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "上午气温较凉、紫外线尚弱，先在人民公园林荫步道慢行90分钟，符合自然风光偏好；开放时间与预约需提前核实",
+            "references": [
+              "poi:f80050f9d6101853434029ac"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "b4216c3a-e6e5-53a1-b795-b40c58c729f1",
+            "poi_id": "B00140UFHC",
+            "name": "中山纪念堂",
+            "longitude": 113.264692,
+            "latitude": 23.13286,
+            "start_time": "11:06:00",
+            "end_time": "12:36:00",
+            "indoor": false,
+            "reason": "步行约21分钟（1546米）加15分钟缓冲后于11:06开始，避开正午暴晒；园区户外参观90分钟，结束约12:36，仍在18:00前",
+            "references": [
+              "poi:89b52736109465e65c705941"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B00140UFEV",
+            "to_poi_id": "B00140UFHC",
+            "mode": "walking",
+            "duration_minutes": 21,
+            "distance_meters": 1546,
+            "source_id": "route:025583d5d336800d864de4cc",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "31",
+            "nighttemp": "20",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "31.0",
+            "nighttemp_float": "20.0"
+          },
+          "source_id": "weather:d589409953cdbe305f113252"
+        },
+        "notes": [
+          "行程日期2026-10-27（晴，20~31℃，北风1-3级）与10-28（多云转晴，20~29℃，北风1-3级）天气稳定，无降水与大风风险，适合按户外自然风光安排；10-26、10-29不在行程内，仅供参照。",
+          "两天最高温31℃/29℃、日间紫外线强，户外自然类景点（如公园、湿地、山林步道）建议安排在09:00-11:30与15:30-18:00，正午12:00-15:00避开暴晒，改在树荫、室内展馆或休息用餐。",
+          "昼夜温差约10℃，早晚20℃较凉，建议薄外套+透气短袖分层穿着，白天注意防晒帽、太阳镜与补水；行走交通为主，请穿舒适徒步鞋并控制单日步行量。",
+          "全程步行意味着景点需集中在同一区域，每天2个活动建议选同一片区（如公园+相邻江边绿道），避免跨区长途步行；优先选有遮阴和休息点的自然线路。",
+          "住宿建议选在地铁/公交便利且靠近首日自然景点的区域，便于减少步行接驳；预算1万元充裕，可留出打车应急与防晒防暑物资费用。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "cc5f27d9-73f9-5b81-83a8-7fb3552f9999",
+            "poi_id": "B00141IEY5",
+            "name": "三元宫",
+            "longitude": 113.263246,
+            "latitude": 23.134993,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "早晨20℃左右较凉，先游览三元宫及周边庭院90分钟，步行交通为主且同一片区，开放时间需提前核实",
+            "references": [
+              "poi:6f58d6b7677a9a7d39c46f5f"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "ef414011-30b8-5350-ace9-c57dcbf97f2f",
+            "poi_id": "B00140BAAA",
+            "name": "光孝寺",
+            "longitude": 113.256587,
+            "latitude": 23.129347,
+            "start_time": "11:06:00",
+            "end_time": "12:36:00",
+            "indoor": false,
+            "reason": "步行约21分钟（1540米）加15分钟缓冲后11:06开始，正午前后以树荫与殿廊为主减少暴晒；结束约12:36，符合9:00–18:00安排",
+            "references": [
+              "poi:59887bbb35ac955640818617"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B00141IEY5",
+            "to_poi_id": "B00140BAAA",
+            "mode": "walking",
+            "duration_minutes": 21,
+            "distance_meters": 1540,
+            "source_id": "route:78394da2c39509f5b3babf6e",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "多云",
+            "nightweather": "晴",
+            "daytemp": "29",
+            "nighttemp": "20",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "29.0",
+            "nighttemp_float": "20.0"
+          },
+          "source_id": "weather:d589409953cdbe305f113252"
+        },
+        "notes": [
+          "行程日期2026-10-27（晴，20~31℃，北风1-3级）与10-28（多云转晴，20~29℃，北风1-3级）天气稳定，无降水与大风风险，适合按户外自然风光安排；10-26、10-29不在行程内，仅供参照。",
+          "两天最高温31℃/29℃、日间紫外线强，户外自然类景点（如公园、湿地、山林步道）建议安排在09:00-11:30与15:30-18:00，正午12:00-15:00避开暴晒，改在树荫、室内展馆或休息用餐。",
+          "昼夜温差约10℃，早晚20℃较凉，建议薄外套+透气短袖分层穿着，白天注意防晒帽、太阳镜与补水；行走交通为主，请穿舒适徒步鞋并控制单日步行量。",
+          "全程步行意味着景点需集中在同一区域，每天2个活动建议选同一片区（如公园+相邻江边绿道），避免跨区长途步行；优先选有遮阴和休息点的自然线路。",
+          "住宿建议选在地铁/公交便利且靠近首日自然景点的区域，便于减少步行接驳；预算1万元充裕，可留出打车应急与防晒防暑物资费用。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "140",
+          "estimated_max": "240",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "100",
+          "estimated_max": "180",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "60",
+          "estimated_max": "120",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "640",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "300",
+      "estimated_max": "1180",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "按2人1晚、每日2个活动、9:00–18:00步行为主的安排，程序给出的费用区间为300–1180元（不含往返广州的大交通与购物），相对1万元预算非常宽裕，建议把主要预算留给往返大交通、住宿升级与机动备用金。",
+        "住宿估算仅按100–180元/间/晚的规划假设给出，广州中心城区同档位真实房价可能明显更高；若偏好自然风光（如白云山、越秀公园、珠江沿岸），建议优先选择地铁沿线而非景区门口的住宿，并自行核实实际房价后再确定。",
+        "门票区间0–640元跨度大，说明未核实真实票价；自然风光类景点多为免费或低价，但白云山等可能有门票与索道/观光车等附加费用，出行前逐一核实开放时间与票价。",
+        "市内交通按60–120元预留，但行程要求全程步行，实际支出可能更低；不过10月末广州仍偏热且可能多雨，建议预留少量打车/地铁应急费用，并注意景点间步行距离是否可行。",
+        "建议在总预算中单独预留约10%–20%的机动金，用于票价上涨、天气变化导致的行程调整及餐饮超支；所有数字均为估算区间，非真实报价，最终以查询和实际支付为准。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:6f58d6b7677a9a7d39c46f5f",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:24:27.792503Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00141IEY5",
+          "name": "三元宫",
+          "longitude": 113.263246,
+          "latitude": 23.134993,
+          "address": "应元路11号(地铁2号线纪念堂站C出口步行140米)",
+          "indoor": false,
+          "source_id": "poi:6f58d6b7677a9a7d39c46f5f",
+          "city": "广州市越秀区"
+        }
+      },
+      {
+        "source_id": "poi:89b52736109465e65c705941",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:24:27.792503Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00140UFHC",
+          "name": "中山纪念堂",
+          "longitude": 113.264692,
+          "latitude": 23.13286,
+          "address": "东风中路299号(纪念堂地铁站C口步行130米)",
+          "indoor": false,
+          "source_id": "poi:89b52736109465e65c705941",
+          "city": "广州市越秀区"
+        }
+      },
+      {
+        "source_id": "poi:59887bbb35ac955640818617",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:24:27.792503Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00140BAAA",
+          "name": "光孝寺",
+          "longitude": 113.256587,
+          "latitude": 23.129347,
+          "address": "光孝路109号",
+          "indoor": false,
+          "source_id": "poi:59887bbb35ac955640818617",
+          "city": "广州市越秀区"
+        }
+      },
+      {
+        "source_id": "poi:f80050f9d6101853434029ac",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:24:27.056068Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00140UFEV",
+          "name": "人民公园",
+          "longitude": 113.264345,
+          "latitude": 23.127159,
+          "address": "连新路2号(地铁1,2号线公园前站K出口步行60米)",
+          "indoor": false,
+          "source_id": "poi:f80050f9d6101853434029ac",
+          "city": "广州市越秀区"
+        }
+      },
+      {
+        "source_id": "guide:51f37dfa4d70662d88977503",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/19_%E5%B9%BF%E5%B7%9E%E9%95%BF%E9%9A%86%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:24:28.165367Z",
+        "valid_until": null,
+        "fields": {
+          "city": "广州",
+          "title": "19_广州长隆攻略.md",
+          "text": "# 广州长隆旅游度假区攻略\n\n## 景点介绍\n长隆旅游度假区位于广州番禺区，是中国顶级的主题乐园集群，包含长隆野生动物世界、长隆欢乐世界、长隆水上乐园、长隆国际大马戏等。\n\n## 门票信息\n- 长隆野生动物世界：300元/人（平日），350元/人（特定日）\n- 长隆欢乐世界：250元/人（平日），300元/人（特定日）\n- 长隆水上乐园：200元/人（夏季开放）\n- 长隆国际大马戏：380-680元/人（晚上演出）\n- 多园套票有优惠\n\n## 推荐路线\n二日游（亲子首选）：\n- Day1：长隆野生动物世界（全天，必坐小火车穿越非洲草原区）\n- Day2：长隆欢乐世界（适合大孩子和成人）或水上乐园（夏季）\n\n一日游精华：\n- 上午：长隆野生动物世界\n- 下午：继续游览或去欢乐世界\n- 晚上：看大马戏（强烈推荐，非常精彩）\n\n## 交通\n- 广州白云机场→长隆：地铁3号线到汉溪长隆站，约1.5小时\n- 广州南站→长隆：打车约20分钟\n- 地铁3号线/7号线汉溪长隆站\n\n## 餐饮\n- 园内有多个餐厅，价格偏高（人均80-150元）\n- 建议自带一些零食和水\n- 园外有万达广场等商业区",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "guide:4a41079c5128586c889798cb",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/19_%E5%B9%BF%E5%B7%9E%E9%95%BF%E9%9A%86%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:24:28.165367Z",
+        "valid_until": null,
+        "fields": {
+          "city": "广州",
+          "title": "19_广州长隆攻略.md",
+          "text": "## 住宿推荐\n- 长隆酒店：主题酒店，含乐园门票套餐（1000-3000元/晚）\n- 番禺区其他酒店：200-500元/晚\n- 建议住1-2晚\n\n## 注意事项\n- 野生动物世界建议早上9:30开园就进\n- 自驾区需另租车或坐园内小火车\n- 夏季注意防暑\n- 节假日人多，建议工作日前往\n- 1米以下儿童免票",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:d589409953cdbe305f113252",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:24:28.162369Z",
+        "valid_until": null,
+        "fields": {
+          "city": "广州",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "30",
+              "nighttemp": "21",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "30.0",
+              "nighttemp_float": "21.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "31",
+              "nighttemp": "20",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "31.0",
+              "nighttemp_float": "20.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "多云",
+              "nightweather": "晴",
+              "daytemp": "29",
+              "nighttemp": "20",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "29.0",
+              "nighttemp_float": "20.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "多云",
+              "nightweather": "多云",
+              "daytemp": "31",
+              "nighttemp": "21",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "31.0",
+              "nighttemp_float": "21.0"
+            }
+          }
+        }
+      },
+      {
+        "source_id": "route:025583d5d336800d864de4cc",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:24:28.755901Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B00140UFEV",
+          "to_poi_id": "B00140UFHC",
+          "mode": "walking",
+          "duration_minutes": 21,
+          "distance_meters": 1546,
+          "source_id": "route:025583d5d336800d864de4cc",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:78394da2c39509f5b3babf6e",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:24:42.287445Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B00141IEY5",
+          "to_poi_id": "B00140BAAA",
+          "mode": "walking",
+          "duration_minutes": 21,
+          "distance_meters": 1540,
+          "source_id": "route:78394da2c39509f5b3babf6e",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:25:18.672662Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 3.074
+      },
+      {
+        "node": "weather",
+        "seconds": 2.949
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 3.238,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.0
+      },
+      {
+        "node": "planner",
+        "seconds": 2.308
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 5,
+        "model_usage": [
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 2.948,
+            "input_tokens": 931,
+            "output_tokens": 317,
+            "structured_valid": true
+          },
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 3.07,
+            "input_tokens": 1917,
+            "output_tokens": 308,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 3.236,
+            "input_tokens": 796,
+            "output_tokens": 320,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 2.305,
+            "input_tokens": 2376,
+            "output_tokens": 366,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 26,
+  "version": "v2",
+  "request": {
+    "destination": "广州",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-28",
+    "travelers": 2,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "自然风光"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 2
+  },
+  "snapshot_sha256": "b97b82c1864da9e6385fadc2400ec11e7518a3ba000cf95cb65b34afced5cb40",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "seconds": 8.626
+}

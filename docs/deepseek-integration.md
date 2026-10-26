@@ -1,4 +1,4 @@
-> 历史接入记录：下文保留初期状态。最新进展：DeepSeek与高德真实调用、V2生成/编辑/恢复、182项测试均已通过；当前说明见 README.md、stage4_itinerary_report.md、stage5_quality_report.md。
+> 历史接入记录：下文保留初期状态。最新进展：DeepSeek与高德真实调用、V2生成/编辑/恢复、206项测试均已通过；当前说明见 README.md、stage4_itinerary_report.md、stage5_quality_report.md。
 
 # DeepSeek 与本地 RAG 接入记录
 

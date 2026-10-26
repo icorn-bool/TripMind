@@ -1,3 +1,5 @@
+> 阶段时点记录：保留下文当时的测试数、限制与操作。当前能力/证据见 TripMind_项目技术文档.md、acceptance-matrix.md、validation-summary.json；后续进展不反向改写历史记录。
+
 # Stage 0：来源与运行入口审计
 
 审计日期：2026-10-26（Asia/Shanghai）。证据以本地固定 Commit 和实际运行结果为准，原始实施方案单独保留于 `project-plan-v1.0.md`。

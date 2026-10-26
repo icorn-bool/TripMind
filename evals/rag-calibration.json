@@ -1,0 +1,27 @@
+{
+  "min_score": 0.4,
+  "chosen_before_heldout": true,
+  "queries": [
+    {
+      "query": "杭州西湖的游览路线有哪些",
+      "top_score": 0.7932
+    },
+    {
+      "query": "北京故宫如何预约参观",
+      "top_score": 0.6446
+    },
+    {
+      "query": "杭州量子纠错的数学证明",
+      "top_score": 0.1525
+    },
+    {
+      "query": "杭州酒店此刻真实空房数量",
+      "top_score": 0.2741
+    },
+    {
+      "query": "南京适合去哪些景点",
+      "top_score": 0.475
+    }
+  ],
+  "scope": "Small threshold calibration, not an evaluation score"
+}

@@ -5,7 +5,7 @@ $RepoCache = Join-Path $Root 'runtime\embedding-models\models--Qdrant--bge-small
 $Snapshot = Join-Path $RepoCache "snapshots\$Revision"
 New-Item -ItemType Directory -Path $Snapshot,(Join-Path $RepoCache 'refs') -Force | Out-Null
 $ExpectedHash = '1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38'
-foreach ($File in @('config.json','ort_config.json','special_tokens_map.json','tokenizer.json','tokenizer_config.json','vocab.txt','model_optimized.onnx')) {
+foreach ($File in @('README.md','config.json','ort_config.json','special_tokens_map.json','tokenizer.json','tokenizer_config.json','vocab.txt','model_optimized.onnx')) {
     $Target = Join-Path $Snapshot $File
     $Valid = Test-Path -LiteralPath $Target
     if ($Valid -and $File -eq 'model_optimized.onnx') { $Valid = ((Get-FileHash -LiteralPath $Target -Algorithm SHA256).Hash -eq $ExpectedHash) }

@@ -1,0 +1,450 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 3,
+  "usage": [
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 2.436,
+      "input_tokens": 930,
+      "output_tokens": 223,
+      "structured_valid": true
+    },
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.675,
+      "input_tokens": 1913,
+      "output_tokens": 261,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 2.334,
+      "input_tokens": 794,
+      "output_tokens": 255,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 1.487,
+      "input_tokens": 1750,
+      "output_tokens": 221,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "65621c29-e7c8-4cd6-b923-daf41cd0383d",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "苏州",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-28",
+      "travelers": 1,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 1
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "6ad4dda2-6eeb-5ac0-be9d-ba126828cb68",
+            "poi_id": "B02000IFFA",
+            "name": "留园",
+            "longitude": 120.59226,
+            "latitude": 31.315369,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00",
+            "indoor": false,
+            "reason": "晴好天气适合步行游览园林，上午光线佳、人流相对少；留园与次日西园相距约1公里，步行衔接顺，符合历史文化偏好。开放时间与预约需提前核实。",
+            "references": [
+              "poi:3d7d7c2dec3d95fb203b121d"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "21",
+            "nighttemp": "12",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "21.0",
+            "nighttemp_float": "12.0"
+          },
+          "source_id": "weather:b20c27332e3a001cc55d270b"
+        },
+        "notes": [
+          "10月27日苏州晴，白天21℃、夜间12℃，风力1-3级，最适合安排户外历史文化步行游览（如园林、古街），建议9:00出发，穿薄外套应对早晚温差。",
+          "10月28日白天多云20℃、夜间有小雨，白天可正常步行游览，但请随身携带雨具，并在18:00前结束户外行程，避免夜间降雨影响。",
+          "两天均为1-3级微风、无强风风险，步行体验良好；10月28日可优先选择有室内展陈的历史文化场馆，作为天气转雨的备选。",
+          "10月26日与10月29日不在您提供的行程日期内，其天气仅供参考，请勿作为出行依据；行程外日期天气未知。",
+          "昼夜温差8-9℃，注意分层着装；住宿建议选古城区步行可达范围，减少交通依赖。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "b23a55bf-bf61-50f4-a421-0e365414df1a",
+            "poi_id": "B02000IFB4",
+            "name": "西园戒幢律寺",
+            "longitude": 120.587334,
+            "latitude": 31.314823,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "与留园同片区，步行可达；白天多云可正常参观，随身带伞并在18:00前结束户外行程，避开夜间降雨。开放时间与预约需提前核实。",
+            "references": [
+              "poi:076382306cb60e458a668612"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "多云",
+            "nightweather": "小雨",
+            "daytemp": "20",
+            "nighttemp": "15",
+            "daywind": "东",
+            "nightwind": "东",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "15.0"
+          },
+          "source_id": "weather:b20c27332e3a001cc55d270b"
+        },
+        "notes": [
+          "10月27日苏州晴，白天21℃、夜间12℃，风力1-3级，最适合安排户外历史文化步行游览（如园林、古街），建议9:00出发，穿薄外套应对早晚温差。",
+          "10月28日白天多云20℃、夜间有小雨，白天可正常步行游览，但请随身携带雨具，并在18:00前结束户外行程，避免夜间降雨影响。",
+          "两天均为1-3级微风、无强风风险，步行体验良好；10月28日可优先选择有室内展陈的历史文化场馆，作为天气转雨的备选。",
+          "10月26日与10月29日不在您提供的行程日期内，其天气仅供参考，请勿作为出行依据；行程外日期天气未知。",
+          "昼夜温差8-9℃，注意分层着装；住宿建议选古城区步行可达范围，减少交通依赖。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "70",
+          "estimated_max": "120",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "100",
+          "estimated_max": "180",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "30",
+          "estimated_max": "60",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "160",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "200",
+      "estimated_max": "520",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "预算非常宽裕：估算区间200–520元仅为餐饮、住宿、市内交通与门票的规划假设，不含往返苏州的大交通与购物，请把高铁/机票单独预留并核实真实价格。",
+        "单人出行却按“2人一间”估算住宿，实际单人入住可能需承担整间房费，建议按整间房价再加30%–50%的缓冲预留，并以酒店实价为准。",
+        "仅1人、每天1个活动且全程步行，历史文化偏好下可选免费或低价的古城街区、园林类景点；门票按0–80元/景点预留，具体票价与是否需预约须在购票前核实。",
+        "日期为2026年10月底，属远期规划，房价与票价均可能变动；建议出发前1–2个月复核，并额外预留总估算10%–20%的应急金。",
+        "每天9:00–18:00步行游览，建议把景点集中在同一片区以减少跨区交通，同时核实景点开放时间与步行可达性。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:076382306cb60e458a668612",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:18:23.757381Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B02000IFB4",
+          "name": "西园戒幢律寺",
+          "longitude": 120.587334,
+          "latitude": 31.314823,
+          "address": "西园弄18号",
+          "indoor": false,
+          "source_id": "poi:076382306cb60e458a668612",
+          "city": "苏州市姑苏区"
+        }
+      },
+      {
+        "source_id": "poi:3d7d7c2dec3d95fb203b121d",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:18:23.757381Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B02000IFFA",
+          "name": "留园",
+          "longitude": 120.59226,
+          "latitude": 31.315369,
+          "address": "阊门外留园路338号",
+          "indoor": false,
+          "source_id": "poi:3d7d7c2dec3d95fb203b121d",
+          "city": "苏州市姑苏区"
+        }
+      },
+      {
+        "source_id": "guide:b529e1fd614abc2a836a320d",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/07_%E8%8B%8F%E5%B7%9E%E5%9B%AD%E6%9E%97%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:18:24.083352Z",
+        "valid_until": null,
+        "fields": {
+          "city": "苏州",
+          "title": "07_苏州园林攻略.md",
+          "text": "# 苏州园林旅游攻略\n\n## 景点介绍\n苏州古典园林是中国私家园林的代表，拙政园、留园、网师园等9座园林被列为世界文化遗产。以精巧的布局、典雅的建筑和深厚的文化内涵著称。\n\n## 主要园林门票\n- 拙政园：旺季70元，淡季50元（最大最著名）\n- 留园：旺季55元，淡季45元\n- 虎丘：旺季60元，淡季40元\n- 网师园：旺季40元，淡季30元\n- 狮子林：旺季40元，淡季30元\n- 沧浪亭：旺季20元，淡季15元\n\n## 推荐路线\n一日游：拙政园（2小时）→苏州博物馆（1.5小时，免费）→平江路（1小时，午餐）→狮子林（1小时）→观前街（晚餐+购物）\n二日游：第一天加留园、虎丘；第二天加网师园、沧浪亭、金鸡湖\n\n## 交通\n- 苏州站：地铁2号线，到拙政园约20分钟\n- 苏州北站：高铁站，地铁2号线转4号线\n- 上海到苏州：高铁约25分钟，票价39.5元\n\n## 美食推荐\n- 松鹤楼（松鼠桂鱼、响油鳝糊）\n- 得月楼（蟹粉小笼、苏式汤面）\n- 同得兴（枫镇大肉面）\n- 哑巴生煎（生煎包）\n- 苏式糕点：猪油年糕、海棠糕、梅花糕",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "guide:4ddc10dedd4eb58cf7a3740e",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/07_%E8%8B%8F%E5%B7%9E%E5%9B%AD%E6%9E%97%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:18:24.083352Z",
+        "valid_until": null,
+        "fields": {
+          "city": "苏州",
+          "title": "07_苏州园林攻略.md",
+          "text": "## 住宿建议\n- 平江路附近：古城区核心，步行可达多个园林\n- 观前街附近：商业中心，餐饮购物方便\n- 价格：200-600元/晚\n\n## 最佳时间\n- 春季（3-5月）：园林花开，最美季节\n- 秋季（9-11月）：桂花飘香，气候宜人\n- 夏季炎热，冬季较冷但游客少",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:b20c27332e3a001cc55d270b",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:18:24.080348Z",
+        "valid_until": null,
+        "fields": {
+          "city": "苏州",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "晴",
+              "nightweather": "多云",
+              "daytemp": "24",
+              "nighttemp": "15",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "24.0",
+              "nighttemp_float": "15.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "21",
+              "nighttemp": "12",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "21.0",
+              "nighttemp_float": "12.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "多云",
+              "nightweather": "小雨",
+              "daytemp": "20",
+              "nighttemp": "15",
+              "daywind": "东",
+              "nightwind": "东",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "15.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "小雨",
+              "nightweather": "晴",
+              "daytemp": "20",
+              "nighttemp": "16",
+              "daywind": "西",
+              "nightwind": "西",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "16.0"
+            }
+          }
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:19:05.213481Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.682
+      },
+      {
+        "node": "weather",
+        "seconds": 2.437
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 2.336,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.0
+      },
+      {
+        "node": "planner",
+        "seconds": 1.489
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 3,
+        "model_usage": [
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 2.436,
+            "input_tokens": 930,
+            "output_tokens": 223,
+            "structured_valid": true
+          },
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.675,
+            "input_tokens": 1913,
+            "output_tokens": 261,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 2.334,
+            "input_tokens": 794,
+            "output_tokens": 255,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 1.487,
+            "input_tokens": 1750,
+            "output_tokens": 221,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 13,
+  "version": "v2",
+  "request": {
+    "destination": "苏州",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-28",
+    "travelers": 1,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 1
+  },
+  "snapshot_sha256": "504855504d5a63c28722981a7d8d63e72c5307e73728d231ed9e7c24c4e313fa",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "seconds": 6.513
+}

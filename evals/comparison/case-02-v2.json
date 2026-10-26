@@ -1,0 +1,30 @@
+{
+  "completed": false,
+  "error_type": "ValueError",
+  "error": "冻结快照无此路线，拒绝生成时长",
+  "usage": [],
+  "case": 2,
+  "version": "v2",
+  "request": {
+    "destination": "杭州",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-28",
+    "travelers": 2,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "自然风光"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 2
+  },
+  "snapshot_sha256": "0ed5f71b6c2240b46e8c37309abc194737329179cbfad22e6546bf4238f5e1f0",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "seconds": 2.937
+}

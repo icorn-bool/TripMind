@@ -1,3 +1,5 @@
+> 阶段时点记录：保留下文当时的测试数、限制与操作。当前能力/证据见 TripMind_项目技术文档.md、acceptance-matrix.md、validation-summary.json；后续进展不反向改写历史记录。
+
 # Stage 2：契约、来源与规则验收
 
 日期：2026-10-26。以 Stage 1 真实联调通过为起点，继续使用原主仓库。

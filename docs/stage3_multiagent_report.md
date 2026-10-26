@@ -1,3 +1,5 @@
+> 阶段时点记录：保留下文当时的测试数、限制与操作。当前能力/证据见 TripMind_项目技术文档.md、acceptance-matrix.md、validation-summary.json；后续进展不反向改写历史记录。
+
 # Stage 3：独立 V2 多智能体验收
 
 日期：2026-10-26。代码：travel_agent/tripmind/workflow.py；原 V1 工作流保留。

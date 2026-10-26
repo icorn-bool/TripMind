@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-10-26T09:38:32.889024+00:00",
+  "cases_sha256": "88206c0674f6c21c455c8a8994771d14771020650a9af15cdec3c262b3b94b8b",
+  "total": 60,
+  "answerable": 40,
+  "unanswerable_or_ambiguous": 20,
+  "document_recall_at_5": 1.0,
+  "answerable_policy_accuracy": 0.925,
+  "abstention_accuracy": 1.0,
+  "overall_policy_accuracy": 0.95,
+  "threshold": 0.4,
+  "threshold_frozen_before_cases": true,
+  "limitations": [
+    "Labels are agent-authored and not independently human-reviewed",
+    "Document relevance is not proof that every requested detail is answered",
+    "Live-fact cases explicitly require recent publication; unknown publication dates are excluded"
+  ]
+}

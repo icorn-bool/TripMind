@@ -13,7 +13,7 @@ docs, ids = [], []
 for chunk_id, content, metadata in zip(data["ids"], data["documents"], data["metadatas"]):
     metadata = dict(metadata or {})
     filename = Path(metadata.get("source", "")).name
-    metadata.update(metadata_for(metadata.get("source", ""), chunk_id))
+    metadata.update(metadata_for(metadata.get("source", ""), chunk_id, origin=metadata.get("source_origin", "bundled")))
     docs.append(Document(page_content=content, metadata=metadata)); ids.append(chunk_id)
 rag.vector_store.update_documents(ids=ids, documents=docs)
 print(f"Updated metadata for {len(ids)} chunks without changing collection or IDs")

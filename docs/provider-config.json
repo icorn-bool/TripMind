@@ -1,11 +1,11 @@
 {
-  "recorded_at": "2026-10-26T03:41:57.348740+00:00",
+  "recorded_at": "2026-10-26T09:49:30.482746+00:00",
   "live": false,
   "provider": "deepseek",
   "base_url": "https://api.deepseek.com",
   "model": "deepseek-flash",
   "chat_key_configured": true,
-  "amap_key_configured": false,
+  "amap_key_configured": true,
   "embedding_provider": "local",
   "checks": []
 }

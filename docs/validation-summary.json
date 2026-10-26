@@ -3,14 +3,14 @@
   "timezone": "Asia/Shanghai",
   "scope": "local_tripmind_v2_delivery",
   "main_backend_tests": {
-    "passed": 182,
+    "passed": 206,
     "failed": 0
   },
   "core_statement_coverage": {
     "package": "travel_agent.tripmind",
-    "covered": 672,
-    "total": 714,
-    "percent": 94.11764705882352
+    "covered": 749,
+    "total": 787,
+    "percent": 95.1715374841169
   },
   "tripbreeze_backend_tests": {
     "passed": 453,
@@ -29,7 +29,7 @@
     "main": "passed",
     "tripbreeze": "passed"
   },
-  "setup_rerun_in_current_workspace": "passed_before_final_V2_patch",
+  "setup_rerun_in_current_workspace": "passed_final_V2_source_and_locked_dependencies",
   "main_restart_and_auth_persistence": "passed",
   "clean_machine_installation": "not_tested",
   "docker_deployment": {
@@ -67,14 +67,17 @@
     "stage2": "passed",
     "stage3": "passed",
     "stage4": "passed",
-    "stage5": "engineering_passed_independent_quality_assessment_pending",
-    "stage6": "artifacts_ready_runtime_pending"
+    "stage5": "engineering_targets_passed_independent_human_review_pending",
+    "stage6": "configuration_ready_native_backup_passed_Docker_engine_unavailable"
   },
   "limitations": [
     "Prices, opening hours and reservations remain unverified",
-    "No controlled V1 versus V2 quality comparison",
     "In-flight jobs are in memory and do not resume after process restart",
-    "No public deployment"
+    "No public deployment",
+    "Controlled engineering comparison completed, but no independent human travel-quality review",
+    "RAG labels are developer-authored; independent label review pending",
+    "Embedded JS map not live-verified without distinct JSAPI credentials",
+    "API monetary cost tracking uses estimated prices, not the provider bill"
   ],
   "production_spa_and_api_404": "passed_after_Windows_separator_fix",
   "budget_structure_fix": {
@@ -83,5 +86,47 @@
     "default_form_live_runs": 3,
     "budget_prose_fallback": "passed_in_fault_injection_tests",
     "budget_checks_unchanged": true
-  }
+  },
+  "controlled_comparison": {
+    "protocol": "native-api-prefill-2",
+    "paired_cases": 30,
+    "v1_completed": 30,
+    "v2_completed": 30,
+    "same_snapshot_hash_per_pair": true,
+    "independent_human_quality_review": false
+  },
+  "heldout_rag": {
+    "recorded_at": "2026-10-26T09:38:32.889024+00:00",
+    "cases_sha256": "88206c0674f6c21c455c8a8994771d14771020650a9af15cdec3c262b3b94b8b",
+    "total": 60,
+    "answerable": 40,
+    "unanswerable_or_ambiguous": 20,
+    "document_recall_at_5": 1.0,
+    "answerable_policy_accuracy": 0.925,
+    "abstention_accuracy": 1.0,
+    "overall_policy_accuracy": 0.95,
+    "threshold": 0.4,
+    "threshold_frozen_before_cases": true,
+    "limitations": [
+      "Labels are agent-authored and not independently human-reviewed",
+      "Document relevance is not proof that every requested detail is answered",
+      "Live-fact cases explicitly require recent publication; unknown publication dates are excluded"
+    ]
+  },
+  "citation_support": {
+    "plans_audited": 30,
+    "factual_claims_checked": 240,
+    "supported": 240,
+    "support_rate": 1.0,
+    "negative_control_detected": true,
+    "scope": "Structured POI identity/coordinates, route fields and dated forecast mappings",
+    "limitations": [
+      "Does not prove external providers are correct",
+      "Does not grade free-form reasons, recommendations or travel experience",
+      "Costs are assumptions, not externally verified quotes"
+    ]
+  },
+  "native_backup_restore": "passed_in_isolated_copy_not_Docker",
+  "date_and_budget_adjustments": "passed_unit_and_real_natural_language_HTTP",
+  "public_http_after_setup": "passed_spa_404_and_adjustment_openapi"
 }

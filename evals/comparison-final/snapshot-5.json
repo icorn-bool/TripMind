@@ -1,0 +1,1174 @@
+{
+  "city": "成都",
+  "captured_at": "2026-10-26T09:20:09.726092+00:00",
+  "pois": [
+    {
+      "poi_id": "B0K2D9EUZC",
+      "name": "双子塔夜景打卡点",
+      "longitude": 104.060512,
+      "latitude": 30.582369,
+      "address": "交子大道与益州大道北段交叉口东40米",
+      "indoor": false,
+      "source_id": "poi:45485e94df2279dcdcbc03be"
+    },
+    {
+      "poi_id": "B0LRLHN1PH",
+      "name": "森邻奇镜自然博物馆(悠方店)",
+      "longitude": 104.055625,
+      "latitude": 30.582875,
+      "address": "悠方购物中心B1层B43号(鹿岛对面)",
+      "indoor": true,
+      "source_id": "poi:c6a3e5ce0666bd0db40a702d"
+    },
+    {
+      "poi_id": "B0FFK5Q1NR",
+      "name": "立巢航空博物馆",
+      "longitude": 104.060695,
+      "latitude": 30.569163,
+      "address": "天府大道1700号环球中心D馆",
+      "indoor": true,
+      "source_id": "poi:ab9a3862486fc63d94714577"
+    },
+    {
+      "poi_id": "B0FFHUHA9B",
+      "name": "交子公园",
+      "longitude": 104.072828,
+      "latitude": 30.582568,
+      "address": "天府大道北段",
+      "indoor": false,
+      "source_id": "poi:62fb6399c6904ee26329abfd"
+    },
+    {
+      "poi_id": "B0FFG86UMF",
+      "name": "锦城公园",
+      "longitude": 104.052308,
+      "latitude": 30.570449,
+      "address": "益州大道北段1666号",
+      "indoor": false,
+      "source_id": "poi:c4963924cfe0db74819cd552"
+    },
+    {
+      "poi_id": "B0H1YHVHFK",
+      "name": "交子金融博物馆",
+      "longitude": 104.076625,
+      "latitude": 30.582839,
+      "address": "桂溪街道桂溪街道锦云东二巷",
+      "indoor": true,
+      "source_id": "poi:bea02f74ade4390bd6be2f2d"
+    }
+  ],
+  "poi_refs": [
+    {
+      "source_id": "poi:62fb6399c6904ee26329abfd",
+      "source_type": "poi",
+      "provider": "amap",
+      "source_url": "https://restapi.amap.com/v3/place/text",
+      "retrieved_at": "2026-10-26T09:19:52.426451Z",
+      "valid_until": null,
+      "fields": {
+        "poi_id": "B0FFHUHA9B",
+        "name": "交子公园",
+        "longitude": 104.072828,
+        "latitude": 30.582568,
+        "address": "天府大道北段",
+        "indoor": false,
+        "source_id": "poi:62fb6399c6904ee26329abfd",
+        "city": "成都市武侯区"
+      }
+    },
+    {
+      "source_id": "poi:45485e94df2279dcdcbc03be",
+      "source_type": "poi",
+      "provider": "amap",
+      "source_url": "https://restapi.amap.com/v3/place/text",
+      "retrieved_at": "2026-10-26T09:19:51.709772Z",
+      "valid_until": null,
+      "fields": {
+        "poi_id": "B0K2D9EUZC",
+        "name": "双子塔夜景打卡点",
+        "longitude": 104.060512,
+        "latitude": 30.582369,
+        "address": "交子大道与益州大道北段交叉口东40米",
+        "indoor": false,
+        "source_id": "poi:45485e94df2279dcdcbc03be",
+        "city": "成都市武侯区"
+      }
+    },
+    {
+      "source_id": "poi:c4963924cfe0db74819cd552",
+      "source_type": "poi",
+      "provider": "amap",
+      "source_url": "https://restapi.amap.com/v3/place/text",
+      "retrieved_at": "2026-10-26T09:19:52.426451Z",
+      "valid_until": null,
+      "fields": {
+        "poi_id": "B0FFG86UMF",
+        "name": "锦城公园",
+        "longitude": 104.052308,
+        "latitude": 30.570449,
+        "address": "益州大道北段1666号",
+        "indoor": false,
+        "source_id": "poi:c4963924cfe0db74819cd552",
+        "city": "成都市武侯区"
+      }
+    },
+    {
+      "source_id": "poi:bea02f74ade4390bd6be2f2d",
+      "source_type": "poi",
+      "provider": "amap",
+      "source_url": "https://restapi.amap.com/v3/place/text",
+      "retrieved_at": "2026-10-26T09:19:51.658160Z",
+      "valid_until": null,
+      "fields": {
+        "poi_id": "B0H1YHVHFK",
+        "name": "交子金融博物馆",
+        "longitude": 104.076625,
+        "latitude": 30.582839,
+        "address": "桂溪街道桂溪街道锦云东二巷",
+        "indoor": true,
+        "source_id": "poi:bea02f74ade4390bd6be2f2d",
+        "city": "成都市武侯区"
+      }
+    },
+    {
+      "source_id": "poi:ab9a3862486fc63d94714577",
+      "source_type": "poi",
+      "provider": "amap",
+      "source_url": "https://restapi.amap.com/v3/place/text",
+      "retrieved_at": "2026-10-26T09:19:51.658160Z",
+      "valid_until": null,
+      "fields": {
+        "poi_id": "B0FFK5Q1NR",
+        "name": "立巢航空博物馆",
+        "longitude": 104.060695,
+        "latitude": 30.569163,
+        "address": "天府大道1700号环球中心D馆",
+        "indoor": true,
+        "source_id": "poi:ab9a3862486fc63d94714577",
+        "city": "成都市武侯区"
+      }
+    },
+    {
+      "source_id": "poi:c6a3e5ce0666bd0db40a702d",
+      "source_type": "poi",
+      "provider": "amap",
+      "source_url": "https://restapi.amap.com/v3/place/text",
+      "retrieved_at": "2026-10-26T09:19:51.658160Z",
+      "valid_until": null,
+      "fields": {
+        "poi_id": "B0LRLHN1PH",
+        "name": "森邻奇镜自然博物馆(悠方店)",
+        "longitude": 104.055625,
+        "latitude": 30.582875,
+        "address": "悠方购物中心B1层B43号(鹿岛对面)",
+        "indoor": true,
+        "source_id": "poi:c6a3e5ce0666bd0db40a702d",
+        "city": "成都市武侯区"
+      }
+    }
+  ],
+  "weather": [
+    {
+      "2026-10-26": {
+        "date": "2026-10-26",
+        "week": "1",
+        "dayweather": "阴",
+        "nightweather": "阴",
+        "daytemp": "20",
+        "nighttemp": "14",
+        "daywind": "北",
+        "nightwind": "北",
+        "daypower": "1-3",
+        "nightpower": "1-3",
+        "daytemp_float": "20.0",
+        "nighttemp_float": "14.0"
+      },
+      "2026-10-27": {
+        "date": "2026-10-27",
+        "week": "2",
+        "dayweather": "多云",
+        "nightweather": "阴",
+        "daytemp": "21",
+        "nighttemp": "13",
+        "daywind": "北",
+        "nightwind": "北",
+        "daypower": "1-3",
+        "nightpower": "1-3",
+        "daytemp_float": "21.0",
+        "nighttemp_float": "13.0"
+      },
+      "2026-10-28": {
+        "date": "2026-10-28",
+        "week": "3",
+        "dayweather": "多云",
+        "nightweather": "阴",
+        "daytemp": "17",
+        "nighttemp": "13",
+        "daywind": "北",
+        "nightwind": "北",
+        "daypower": "1-3",
+        "nightpower": "1-3",
+        "daytemp_float": "17.0",
+        "nighttemp_float": "13.0"
+      },
+      "2026-10-29": {
+        "date": "2026-10-29",
+        "week": "4",
+        "dayweather": "多云",
+        "nightweather": "多云",
+        "daytemp": "24",
+        "nighttemp": "14",
+        "daywind": "北",
+        "nightwind": "北",
+        "daypower": "1-3",
+        "nightpower": "1-3",
+        "daytemp_float": "24.0",
+        "nighttemp_float": "14.0"
+      }
+    },
+    [
+      {
+        "source_id": "weather:a283f5b26fcf19a30e715688",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:19:52.718028Z",
+        "valid_until": null,
+        "fields": {
+          "city": "成都",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "阴",
+              "nightweather": "阴",
+              "daytemp": "20",
+              "nighttemp": "14",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "14.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "多云",
+              "nightweather": "阴",
+              "daytemp": "21",
+              "nighttemp": "13",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "21.0",
+              "nighttemp_float": "13.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "多云",
+              "nightweather": "阴",
+              "daytemp": "17",
+              "nighttemp": "13",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "17.0",
+              "nighttemp_float": "13.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "多云",
+              "nightweather": "多云",
+              "daytemp": "24",
+              "nighttemp": "14",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "24.0",
+              "nighttemp_float": "14.0"
+            }
+          }
+        }
+      }
+    ],
+    []
+  ],
+  "guides": [
+    {
+      "source_id": "guide:cb18b19c36664fe3ae07c487",
+      "source_type": "local_guide",
+      "provider": "local_rag",
+      "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/04_%E6%88%90%E9%83%BD%E5%A4%A7%E7%86%8A%E7%8C%AB%E5%9F%BA%E5%9C%B0%E6%94%BB%E7%95%A5.md",
+      "retrieved_at": "2026-10-26T09:19:52.722039Z",
+      "valid_until": null,
+      "fields": {
+        "city": "成都",
+        "title": "04_成都大熊猫基地攻略.md",
+        "text": "# 成都大熊猫繁育研究基地攻略\n\n## 景点介绍\n成都大熊猫繁育研究基地是世界著名的大熊猫迁地保护基地，占地面积1000亩，现养有大熊猫、小熊猫等珍稀动物。是来成都必去的景点之一。\n\n## 门票信息\n- 全票：55元/人（需提前在官方公众号预约）\n- 半票：27元/人（60-65岁老人、6-18岁学生）\n- 免票：6岁以下或1.3米以下儿童、65岁以上老人\n- 开放时间：7:30-18:00（17:00停止入园）\n\n## 游览建议\n- **最佳时间**：早上7:30-10:00，熊猫最活跃的时段（喂食时间）\n- 建议游览时长：3-4小时\n- 入园后建议先坐观光车到山顶月亮产房（20元/人），再步行下山游览\n- 太阳产房和月亮产房是看幼年熊猫的最佳地点\n\n## 交通\n- 地铁3号线熊猫大道站A口出，换乘熊猫基地直通车\n- 打车从市区约30-40元\n- 景区内有观光车（往返20元）\n\n## 周边美食\n- 基地内有餐厅，但价格偏高\n- 建议返回市区就餐：春熙路、宽窄巷子、锦里等地美食众多\n- 成都特色：火锅、串串香、担担面、钟水饺、龙抄手",
+        "freshness": "未核实发布日期，价格和开放时间待确认"
+      }
+    },
+    {
+      "source_id": "guide:7c3a22d1833ecff1e790cd9f",
+      "source_type": "local_guide",
+      "provider": "local_rag",
+      "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/04_%E6%88%90%E9%83%BD%E5%A4%A7%E7%86%8A%E7%8C%AB%E5%9F%BA%E5%9C%B0%E6%94%BB%E7%95%A5.md",
+      "retrieved_at": "2026-10-26T09:19:52.722039Z",
+      "valid_until": null,
+      "fields": {
+        "city": "成都",
+        "title": "04_成都大熊猫基地攻略.md",
+        "text": "## 注意事项\n- 禁止投喂动物\n- 禁止使用闪光灯拍照\n- 周末和节假日人流量大，建议工作日前往\n- 夏季炎热，建议早上去",
+        "freshness": "未核实发布日期，价格和开放时间待确认"
+      }
+    }
+  ],
+  "routes": {
+    "B0K2D9EUZC:B0LRLHN1PH": [
+      {
+        "from_poi_id": "B0K2D9EUZC",
+        "to_poi_id": "B0LRLHN1PH",
+        "mode": "walking",
+        "duration_minutes": 11,
+        "distance_meters": 776,
+        "source_id": "route:69ac79f5da08003f68606535",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:69ac79f5da08003f68606535",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:53.320710Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0K2D9EUZC",
+          "to_poi_id": "B0LRLHN1PH",
+          "mode": "walking",
+          "duration_minutes": 11,
+          "distance_meters": 776,
+          "source_id": "route:69ac79f5da08003f68606535",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0K2D9EUZC:B0FFK5Q1NR": [
+      {
+        "from_poi_id": "B0K2D9EUZC",
+        "to_poi_id": "B0FFK5Q1NR",
+        "mode": "walking",
+        "duration_minutes": 26,
+        "distance_meters": 1876,
+        "source_id": "route:202675cecd03239ff5b27fea",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:202675cecd03239ff5b27fea",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:53.921354Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0K2D9EUZC",
+          "to_poi_id": "B0FFK5Q1NR",
+          "mode": "walking",
+          "duration_minutes": 26,
+          "distance_meters": 1876,
+          "source_id": "route:202675cecd03239ff5b27fea",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0K2D9EUZC:B0FFHUHA9B": [
+      {
+        "from_poi_id": "B0K2D9EUZC",
+        "to_poi_id": "B0FFHUHA9B",
+        "mode": "walking",
+        "duration_minutes": 25,
+        "distance_meters": 1856,
+        "source_id": "route:d7e84fa1b6b0e74aecf4da14",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:d7e84fa1b6b0e74aecf4da14",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:54.512986Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0K2D9EUZC",
+          "to_poi_id": "B0FFHUHA9B",
+          "mode": "walking",
+          "duration_minutes": 25,
+          "distance_meters": 1856,
+          "source_id": "route:d7e84fa1b6b0e74aecf4da14",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0K2D9EUZC:B0FFG86UMF": [
+      {
+        "from_poi_id": "B0K2D9EUZC",
+        "to_poi_id": "B0FFG86UMF",
+        "mode": "walking",
+        "duration_minutes": 33,
+        "distance_meters": 2425,
+        "source_id": "route:b3f3b8e1035f050c3af14401",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:b3f3b8e1035f050c3af14401",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:55.061609Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0K2D9EUZC",
+          "to_poi_id": "B0FFG86UMF",
+          "mode": "walking",
+          "duration_minutes": 33,
+          "distance_meters": 2425,
+          "source_id": "route:b3f3b8e1035f050c3af14401",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0K2D9EUZC:B0H1YHVHFK": [
+      {
+        "from_poi_id": "B0K2D9EUZC",
+        "to_poi_id": "B0H1YHVHFK",
+        "mode": "walking",
+        "duration_minutes": 31,
+        "distance_meters": 2271,
+        "source_id": "route:3ef6b6de69c8974fbe47ad21",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:3ef6b6de69c8974fbe47ad21",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:55.609768Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0K2D9EUZC",
+          "to_poi_id": "B0H1YHVHFK",
+          "mode": "walking",
+          "duration_minutes": 31,
+          "distance_meters": 2271,
+          "source_id": "route:3ef6b6de69c8974fbe47ad21",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0LRLHN1PH:B0K2D9EUZC": [
+      {
+        "from_poi_id": "B0LRLHN1PH",
+        "to_poi_id": "B0K2D9EUZC",
+        "mode": "walking",
+        "duration_minutes": 11,
+        "distance_meters": 776,
+        "source_id": "route:b91993ba0e96dc7ecb4689e2",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:b91993ba0e96dc7ecb4689e2",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:56.148527Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0LRLHN1PH",
+          "to_poi_id": "B0K2D9EUZC",
+          "mode": "walking",
+          "duration_minutes": 11,
+          "distance_meters": 776,
+          "source_id": "route:b91993ba0e96dc7ecb4689e2",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0LRLHN1PH:B0FFK5Q1NR": [
+      {
+        "from_poi_id": "B0LRLHN1PH",
+        "to_poi_id": "B0FFK5Q1NR",
+        "mode": "walking",
+        "duration_minutes": 33,
+        "distance_meters": 2407,
+        "source_id": "route:864b8758f3cb0e0b07bc96a1",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:864b8758f3cb0e0b07bc96a1",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:56.672133Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0LRLHN1PH",
+          "to_poi_id": "B0FFK5Q1NR",
+          "mode": "walking",
+          "duration_minutes": 33,
+          "distance_meters": 2407,
+          "source_id": "route:864b8758f3cb0e0b07bc96a1",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0LRLHN1PH:B0FFHUHA9B": [
+      {
+        "from_poi_id": "B0LRLHN1PH",
+        "to_poi_id": "B0FFHUHA9B",
+        "mode": "walking",
+        "duration_minutes": 33,
+        "distance_meters": 2416,
+        "source_id": "route:4cde3c6ed8e95a8f7db1b20e",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:4cde3c6ed8e95a8f7db1b20e",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:57.276102Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0LRLHN1PH",
+          "to_poi_id": "B0FFHUHA9B",
+          "mode": "walking",
+          "duration_minutes": 33,
+          "distance_meters": 2416,
+          "source_id": "route:4cde3c6ed8e95a8f7db1b20e",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0LRLHN1PH:B0FFG86UMF": [
+      {
+        "from_poi_id": "B0LRLHN1PH",
+        "to_poi_id": "B0FFG86UMF",
+        "mode": "walking",
+        "duration_minutes": 29,
+        "distance_meters": 2146,
+        "source_id": "route:65359ba8c731caf6071161b1",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:65359ba8c731caf6071161b1",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:57.810305Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0LRLHN1PH",
+          "to_poi_id": "B0FFG86UMF",
+          "mode": "walking",
+          "duration_minutes": 29,
+          "distance_meters": 2146,
+          "source_id": "route:65359ba8c731caf6071161b1",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0LRLHN1PH:B0H1YHVHFK": [
+      {
+        "from_poi_id": "B0LRLHN1PH",
+        "to_poi_id": "B0H1YHVHFK",
+        "mode": "walking",
+        "duration_minutes": 38,
+        "distance_meters": 2831,
+        "source_id": "route:d1bda977dea6bc695307c8fd",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:d1bda977dea6bc695307c8fd",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:58.356901Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0LRLHN1PH",
+          "to_poi_id": "B0H1YHVHFK",
+          "mode": "walking",
+          "duration_minutes": 38,
+          "distance_meters": 2831,
+          "source_id": "route:d1bda977dea6bc695307c8fd",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFK5Q1NR:B0K2D9EUZC": [
+      {
+        "from_poi_id": "B0FFK5Q1NR",
+        "to_poi_id": "B0K2D9EUZC",
+        "mode": "walking",
+        "duration_minutes": 26,
+        "distance_meters": 1876,
+        "source_id": "route:f1d6994cf4db6fec808b53b0",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:f1d6994cf4db6fec808b53b0",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:58.904593Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFK5Q1NR",
+          "to_poi_id": "B0K2D9EUZC",
+          "mode": "walking",
+          "duration_minutes": 26,
+          "distance_meters": 1876,
+          "source_id": "route:f1d6994cf4db6fec808b53b0",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFK5Q1NR:B0LRLHN1PH": [
+      {
+        "from_poi_id": "B0FFK5Q1NR",
+        "to_poi_id": "B0LRLHN1PH",
+        "mode": "walking",
+        "duration_minutes": 33,
+        "distance_meters": 2407,
+        "source_id": "route:e944af9470124dd5c051e6b7",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:e944af9470124dd5c051e6b7",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:19:59.506570Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFK5Q1NR",
+          "to_poi_id": "B0LRLHN1PH",
+          "mode": "walking",
+          "duration_minutes": 33,
+          "distance_meters": 2407,
+          "source_id": "route:e944af9470124dd5c051e6b7",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFK5Q1NR:B0FFHUHA9B": [
+      {
+        "from_poi_id": "B0FFK5Q1NR",
+        "to_poi_id": "B0FFHUHA9B",
+        "mode": "walking",
+        "duration_minutes": 36,
+        "distance_meters": 2627,
+        "source_id": "route:e5dc2b36652eed4a17fc3a94",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:e5dc2b36652eed4a17fc3a94",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:00.100540Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFK5Q1NR",
+          "to_poi_id": "B0FFHUHA9B",
+          "mode": "walking",
+          "duration_minutes": 36,
+          "distance_meters": 2627,
+          "source_id": "route:e5dc2b36652eed4a17fc3a94",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFK5Q1NR:B0FFG86UMF": [
+      {
+        "from_poi_id": "B0FFK5Q1NR",
+        "to_poi_id": "B0FFG86UMF",
+        "mode": "walking",
+        "duration_minutes": 25,
+        "distance_meters": 1857,
+        "source_id": "route:7e515aaf92a1602436efbf30",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:7e515aaf92a1602436efbf30",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:00.712931Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFK5Q1NR",
+          "to_poi_id": "B0FFG86UMF",
+          "mode": "walking",
+          "duration_minutes": 25,
+          "distance_meters": 1857,
+          "source_id": "route:7e515aaf92a1602436efbf30",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFK5Q1NR:B0H1YHVHFK": [
+      {
+        "from_poi_id": "B0FFK5Q1NR",
+        "to_poi_id": "B0H1YHVHFK",
+        "mode": "walking",
+        "duration_minutes": 40,
+        "distance_meters": 2931,
+        "source_id": "route:c997fa33f31bcbd2fa6fec32",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:c997fa33f31bcbd2fa6fec32",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:01.309792Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFK5Q1NR",
+          "to_poi_id": "B0H1YHVHFK",
+          "mode": "walking",
+          "duration_minutes": 40,
+          "distance_meters": 2931,
+          "source_id": "route:c997fa33f31bcbd2fa6fec32",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFHUHA9B:B0K2D9EUZC": [
+      {
+        "from_poi_id": "B0FFHUHA9B",
+        "to_poi_id": "B0K2D9EUZC",
+        "mode": "walking",
+        "duration_minutes": 25,
+        "distance_meters": 1856,
+        "source_id": "route:839a3c42a8fce33eeac0329e",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:839a3c42a8fce33eeac0329e",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:01.842201Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFHUHA9B",
+          "to_poi_id": "B0K2D9EUZC",
+          "mode": "walking",
+          "duration_minutes": 25,
+          "distance_meters": 1856,
+          "source_id": "route:839a3c42a8fce33eeac0329e",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFHUHA9B:B0LRLHN1PH": [
+      {
+        "from_poi_id": "B0FFHUHA9B",
+        "to_poi_id": "B0LRLHN1PH",
+        "mode": "walking",
+        "duration_minutes": 33,
+        "distance_meters": 2416,
+        "source_id": "route:c915b609dda67d66ea923a1c",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:c915b609dda67d66ea923a1c",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:02.376052Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFHUHA9B",
+          "to_poi_id": "B0LRLHN1PH",
+          "mode": "walking",
+          "duration_minutes": 33,
+          "distance_meters": 2416,
+          "source_id": "route:c915b609dda67d66ea923a1c",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFHUHA9B:B0FFK5Q1NR": [
+      {
+        "from_poi_id": "B0FFHUHA9B",
+        "to_poi_id": "B0FFK5Q1NR",
+        "mode": "walking",
+        "duration_minutes": 34,
+        "distance_meters": 2547,
+        "source_id": "route:ec908a02e2c3051eb4f33bc5",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:ec908a02e2c3051eb4f33bc5",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:02.999040Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFHUHA9B",
+          "to_poi_id": "B0FFK5Q1NR",
+          "mode": "walking",
+          "duration_minutes": 34,
+          "distance_meters": 2547,
+          "source_id": "route:ec908a02e2c3051eb4f33bc5",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFHUHA9B:B0FFG86UMF": [
+      {
+        "from_poi_id": "B0FFHUHA9B",
+        "to_poi_id": "B0FFG86UMF",
+        "mode": "walking",
+        "duration_minutes": 47,
+        "distance_meters": 3507,
+        "source_id": "route:761757201bdce6a5038e5b3d",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:761757201bdce6a5038e5b3d",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:03.557400Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFHUHA9B",
+          "to_poi_id": "B0FFG86UMF",
+          "mode": "walking",
+          "duration_minutes": 47,
+          "distance_meters": 3507,
+          "source_id": "route:761757201bdce6a5038e5b3d",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFHUHA9B:B0H1YHVHFK": [
+      {
+        "from_poi_id": "B0FFHUHA9B",
+        "to_poi_id": "B0H1YHVHFK",
+        "mode": "walking",
+        "duration_minutes": 7,
+        "distance_meters": 497,
+        "source_id": "route:a6990d52965b6a3bf31a787d",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:a6990d52965b6a3bf31a787d",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:04.112398Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFHUHA9B",
+          "to_poi_id": "B0H1YHVHFK",
+          "mode": "walking",
+          "duration_minutes": 7,
+          "distance_meters": 497,
+          "source_id": "route:a6990d52965b6a3bf31a787d",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFG86UMF:B0K2D9EUZC": [
+      {
+        "from_poi_id": "B0FFG86UMF",
+        "to_poi_id": "B0K2D9EUZC",
+        "mode": "walking",
+        "duration_minutes": 32,
+        "distance_meters": 2399,
+        "source_id": "route:e434d51ac6ae14b5c5066203",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:e434d51ac6ae14b5c5066203",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:04.724502Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFG86UMF",
+          "to_poi_id": "B0K2D9EUZC",
+          "mode": "walking",
+          "duration_minutes": 32,
+          "distance_meters": 2399,
+          "source_id": "route:e434d51ac6ae14b5c5066203",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFG86UMF:B0LRLHN1PH": [
+      {
+        "from_poi_id": "B0FFG86UMF",
+        "to_poi_id": "B0LRLHN1PH",
+        "mode": "walking",
+        "duration_minutes": 29,
+        "distance_meters": 2146,
+        "source_id": "route:431be137f68ee07d5625b90f",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:431be137f68ee07d5625b90f",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:05.324285Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFG86UMF",
+          "to_poi_id": "B0LRLHN1PH",
+          "mode": "walking",
+          "duration_minutes": 29,
+          "distance_meters": 2146,
+          "source_id": "route:431be137f68ee07d5625b90f",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFG86UMF:B0FFK5Q1NR": [
+      {
+        "from_poi_id": "B0FFG86UMF",
+        "to_poi_id": "B0FFK5Q1NR",
+        "mode": "walking",
+        "duration_minutes": 25,
+        "distance_meters": 1857,
+        "source_id": "route:0c4d0d1b85468b5f321d6160",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:0c4d0d1b85468b5f321d6160",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:05.856489Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFG86UMF",
+          "to_poi_id": "B0FFK5Q1NR",
+          "mode": "walking",
+          "duration_minutes": 25,
+          "distance_meters": 1857,
+          "source_id": "route:0c4d0d1b85468b5f321d6160",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFG86UMF:B0FFHUHA9B": [
+      {
+        "from_poi_id": "B0FFG86UMF",
+        "to_poi_id": "B0FFHUHA9B",
+        "mode": "walking",
+        "duration_minutes": 47,
+        "distance_meters": 3507,
+        "source_id": "route:fa71aa4a9f0c9d3dd852028c",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:fa71aa4a9f0c9d3dd852028c",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:06.384755Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFG86UMF",
+          "to_poi_id": "B0FFHUHA9B",
+          "mode": "walking",
+          "duration_minutes": 47,
+          "distance_meters": 3507,
+          "source_id": "route:fa71aa4a9f0c9d3dd852028c",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0FFG86UMF:B0H1YHVHFK": [
+      {
+        "from_poi_id": "B0FFG86UMF",
+        "to_poi_id": "B0H1YHVHFK",
+        "mode": "walking",
+        "duration_minutes": 53,
+        "distance_meters": 3925,
+        "source_id": "route:925a988943eb24b6413367ed",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:925a988943eb24b6413367ed",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:06.931531Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFG86UMF",
+          "to_poi_id": "B0H1YHVHFK",
+          "mode": "walking",
+          "duration_minutes": 53,
+          "distance_meters": 3925,
+          "source_id": "route:925a988943eb24b6413367ed",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0H1YHVHFK:B0K2D9EUZC": [
+      {
+        "from_poi_id": "B0H1YHVHFK",
+        "to_poi_id": "B0K2D9EUZC",
+        "mode": "walking",
+        "duration_minutes": 31,
+        "distance_meters": 2271,
+        "source_id": "route:e65d37f220dc7c9a4183752d",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:e65d37f220dc7c9a4183752d",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:07.469100Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0H1YHVHFK",
+          "to_poi_id": "B0K2D9EUZC",
+          "mode": "walking",
+          "duration_minutes": 31,
+          "distance_meters": 2271,
+          "source_id": "route:e65d37f220dc7c9a4183752d",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0H1YHVHFK:B0LRLHN1PH": [
+      {
+        "from_poi_id": "B0H1YHVHFK",
+        "to_poi_id": "B0LRLHN1PH",
+        "mode": "walking",
+        "duration_minutes": 38,
+        "distance_meters": 2831,
+        "source_id": "route:aa4d967618047ac5e2cce70c",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:aa4d967618047ac5e2cce70c",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:08.011988Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0H1YHVHFK",
+          "to_poi_id": "B0LRLHN1PH",
+          "mode": "walking",
+          "duration_minutes": 38,
+          "distance_meters": 2831,
+          "source_id": "route:aa4d967618047ac5e2cce70c",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0H1YHVHFK:B0FFK5Q1NR": [
+      {
+        "from_poi_id": "B0H1YHVHFK",
+        "to_poi_id": "B0FFK5Q1NR",
+        "mode": "walking",
+        "duration_minutes": 39,
+        "distance_meters": 2916,
+        "source_id": "route:4c41ae7802d30a18aba71529",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:4c41ae7802d30a18aba71529",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:08.644268Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0H1YHVHFK",
+          "to_poi_id": "B0FFK5Q1NR",
+          "mode": "walking",
+          "duration_minutes": 39,
+          "distance_meters": 2916,
+          "source_id": "route:4c41ae7802d30a18aba71529",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0H1YHVHFK:B0FFHUHA9B": [
+      {
+        "from_poi_id": "B0H1YHVHFK",
+        "to_poi_id": "B0FFHUHA9B",
+        "mode": "walking",
+        "duration_minutes": 7,
+        "distance_meters": 497,
+        "source_id": "route:ab726d90420f3e07d8fd4f7b",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:ab726d90420f3e07d8fd4f7b",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:09.183837Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0H1YHVHFK",
+          "to_poi_id": "B0FFHUHA9B",
+          "mode": "walking",
+          "duration_minutes": 7,
+          "distance_meters": 497,
+          "source_id": "route:ab726d90420f3e07d8fd4f7b",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "B0H1YHVHFK:B0FFG86UMF": [
+      {
+        "from_poi_id": "B0H1YHVHFK",
+        "to_poi_id": "B0FFG86UMF",
+        "mode": "walking",
+        "duration_minutes": 53,
+        "distance_meters": 3911,
+        "source_id": "route:49fd9512b658e628c0d6bcb7",
+        "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+      },
+      {
+        "source_id": "route:49fd9512b658e628c0d6bcb7",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:20:09.726092Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0H1YHVHFK",
+          "to_poi_id": "B0FFG86UMF",
+          "mode": "walking",
+          "duration_minutes": 53,
+          "distance_meters": 3911,
+          "source_id": "route:49fd9512b658e628c0d6bcb7",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ]
+  }
+}

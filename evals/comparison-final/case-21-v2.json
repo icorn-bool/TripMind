@@ -1,0 +1,695 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 6,
+  "usage": [
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.913,
+      "input_tokens": 1884,
+      "output_tokens": 385,
+      "structured_valid": true
+    },
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 3.479,
+      "input_tokens": 930,
+      "output_tokens": 371,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 3.205,
+      "input_tokens": 796,
+      "output_tokens": 320,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 2.84,
+      "input_tokens": 2873,
+      "output_tokens": 484,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "1d0cb679-1f53-4451-8652-60299fec5fd1",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "西安",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-29",
+      "travelers": 3,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 2
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "5ae41d3a-c8b9-5113-87f8-f95d40728da1",
+            "poi_id": "B0MA5ZNQ8E",
+            "name": "西安市青少年活动中心航空博物馆",
+            "longitude": 108.948825,
+            "latitude": 34.319825,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": true,
+            "reason": "阴天上午气温偏低，先安排室内航空博物馆，保暖且内容集中；开馆时间与预约需出行前核实。",
+            "references": [
+              "poi:d347d0b0446dd9c0a441e347"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "40644c64-cc65-5d78-a0e4-77cf294d3c6b",
+            "poi_id": "B0FFM9N1UX",
+            "name": "街心公园",
+            "longitude": 108.945202,
+            "latitude": 34.32174,
+            "start_time": "11:00:00",
+            "end_time": "12:30:00",
+            "indoor": false,
+            "reason": "步行约8分钟并留15分钟缓冲，11:00起游园至中午较暖时段；户外活动避开早晚低温。",
+            "references": [
+              "poi:7801c747145a39a8dedfe403"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0MA5ZNQ8E",
+            "to_poi_id": "B0FFM9N1UX",
+            "mode": "walking",
+            "duration_minutes": 8,
+            "distance_meters": 576,
+            "source_id": "route:bb1508487d369cc818ef25db",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "阴",
+            "nightweather": "阴",
+            "daytemp": "16",
+            "nighttemp": "9",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "16.0",
+            "nighttemp_float": "9.0"
+          },
+          "source_id": "weather:a9425c8ad76ed2aefe47c62d"
+        },
+        "notes": [
+          "行程三天（10/27–10/29）均有实际预报：27日阴16/9℃、28日阴13/9℃、29日晴22/5℃，风力均为北风1-3级，无降水，适合以步行为主的历史文化参观；10/26及10/29之后的日期无预报数据，属未知，不宜据此安排。",
+          "10/27–10/28阴天且白天仅13–16℃，建议把户外为主的城墙、大雁塔广场等安排在午后较暖时段，早晚（9℃左右）加外套；室内博物馆类（如陕西历史博物馆，需提前预约）可放在阴天上午，兼顾保暖与内容深度。",
+          "10/29白天22℃、夜间骤降至5℃，昼夜温差17℃，且全天晴朗，最适合安排户外步行线路（如城墙骑行/环城步道、大唐不夜城白天段）；采用分层穿衣，中午可减衣、傍晚务必加厚外套。",
+          "步行出行建议按“同片区串联”规划，每天2个活动点控制在相邻街区（如钟楼—鼓楼—回民街、大雁塔—大唐不夜城），减少长距离转场；阴天光线弱，拍照与观景尽量安排在10:00–15:00。",
+          "三人同行、预算1万元（约3300元/人，含住宿两晚），历史类景点门票与讲解可提前线上预约以避开排队；因全程步行，建议住宿选在钟楼或南门附近，缩短每日步行距离并便于早晚回撤避寒。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "c25cb347-3e55-54bf-aabb-1766a6edbfd4",
+            "poi_id": "B001D087A9",
+            "name": "文景公园",
+            "longitude": 108.935711,
+            "latitude": 34.321528,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "上午先游文景公园，步行强度低、便于按体力调整；阴天9℃需加外套，开放情况需核实。",
+            "references": [
+              "poi:1a9dca8dcb5aa1f3a21336ff"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "a8fb3f3d-04b2-50c6-84be-0cc2c781e016",
+            "poi_id": "B0M6R931YN",
+            "name": "情绪博物馆",
+            "longitude": 108.94786,
+            "latitude": 34.334885,
+            "start_time": "11:45:00",
+            "end_time": "13:15:00",
+            "indoor": true,
+            "reason": "步行约35分钟并留15分钟缓冲，11:45抵达室内情绪博物馆，午后避寒且内容互补；营业与预约需核实。",
+            "references": [
+              "poi:af09af5ee89a4c6eb3c49ffa"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B001D087A9",
+            "to_poi_id": "B0M6R931YN",
+            "mode": "walking",
+            "duration_minutes": 35,
+            "distance_meters": 2569,
+            "source_id": "route:fcecc3e209c5c956cc34132b",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "阴",
+            "nightweather": "阴",
+            "daytemp": "13",
+            "nighttemp": "9",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "13.0",
+            "nighttemp_float": "9.0"
+          },
+          "source_id": "weather:a9425c8ad76ed2aefe47c62d"
+        },
+        "notes": [
+          "行程三天（10/27–10/29）均有实际预报：27日阴16/9℃、28日阴13/9℃、29日晴22/5℃，风力均为北风1-3级，无降水，适合以步行为主的历史文化参观；10/26及10/29之后的日期无预报数据，属未知，不宜据此安排。",
+          "10/27–10/28阴天且白天仅13–16℃，建议把户外为主的城墙、大雁塔广场等安排在午后较暖时段，早晚（9℃左右）加外套；室内博物馆类（如陕西历史博物馆，需提前预约）可放在阴天上午，兼顾保暖与内容深度。",
+          "10/29白天22℃、夜间骤降至5℃，昼夜温差17℃，且全天晴朗，最适合安排户外步行线路（如城墙骑行/环城步道、大唐不夜城白天段）；采用分层穿衣，中午可减衣、傍晚务必加厚外套。",
+          "步行出行建议按“同片区串联”规划，每天2个活动点控制在相邻街区（如钟楼—鼓楼—回民街、大雁塔—大唐不夜城），减少长距离转场；阴天光线弱，拍照与观景尽量安排在10:00–15:00。",
+          "三人同行、预算1万元（约3300元/人，含住宿两晚），历史类景点门票与讲解可提前线上预约以避开排队；因全程步行，建议住宿选在钟楼或南门附近，缩短每日步行距离并便于早晚回撤避寒。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "activities": [
+          {
+            "activity_id": "9bd67521-21de-5845-9826-7bf7c86d760e",
+            "poi_id": "B001D0ZN0H",
+            "name": "未央城市广场",
+            "longitude": 108.947278,
+            "latitude": 34.340996,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "晴天上午先逛未央城市广场，光线好、适合步行观景；早晚仅5℃左右，需厚外套。",
+            "references": [
+              "poi:2f74a0240b12e9574bf534eb"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "38e2de15-5ae7-55a9-8c80-ae33a35fc974",
+            "poi_id": "B0FFH1DKSV",
+            "name": "西安城市运动公园-康乐园",
+            "longitude": 108.942125,
+            "latitude": 34.342325,
+            "start_time": "11:00:00",
+            "end_time": "12:30:00",
+            "indoor": false,
+            "reason": "步行约11分钟并留15分钟缓冲，11:00进入康乐园，中午前后22℃最舒适；园内开放情况需核实。",
+            "references": [
+              "poi:f358fb1c5158a5d17a355663"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B001D0ZN0H",
+            "to_poi_id": "B0FFH1DKSV",
+            "mode": "walking",
+            "duration_minutes": 11,
+            "distance_meters": 760,
+            "source_id": "route:e4c63bf9798a439ca3811b43",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-29",
+            "week": "4",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "22",
+            "nighttemp": "5",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "22.0",
+            "nighttemp_float": "5.0"
+          },
+          "source_id": "weather:a9425c8ad76ed2aefe47c62d"
+        },
+        "notes": [
+          "行程三天（10/27–10/29）均有实际预报：27日阴16/9℃、28日阴13/9℃、29日晴22/5℃，风力均为北风1-3级，无降水，适合以步行为主的历史文化参观；10/26及10/29之后的日期无预报数据，属未知，不宜据此安排。",
+          "10/27–10/28阴天且白天仅13–16℃，建议把户外为主的城墙、大雁塔广场等安排在午后较暖时段，早晚（9℃左右）加外套；室内博物馆类（如陕西历史博物馆，需提前预约）可放在阴天上午，兼顾保暖与内容深度。",
+          "10/29白天22℃、夜间骤降至5℃，昼夜温差17℃，且全天晴朗，最适合安排户外步行线路（如城墙骑行/环城步道、大唐不夜城白天段）；采用分层穿衣，中午可减衣、傍晚务必加厚外套。",
+          "步行出行建议按“同片区串联”规划，每天2个活动点控制在相邻街区（如钟楼—鼓楼—回民街、大雁塔—大唐不夜城），减少长距离转场；阴天光线弱，拍照与观景尽量安排在10:00–15:00。",
+          "三人同行、预算1万元（约3300元/人，含住宿两晚），历史类景点门票与讲解可提前线上预约以避开排队；因全程步行，建议住宿选在钟楼或南门附近，缩短每日步行距离并便于早晚回撤避寒。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "315",
+          "estimated_max": "540",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "400",
+          "estimated_max": "720",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "135",
+          "estimated_max": "270",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "1440",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "850",
+      "estimated_max": "2970",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "总估算区间850–2970元（3人、3天2晚）远低于10000元预算，无需压缩项目；建议把余量优先用于提升住宿位置（靠近钟鼓楼/南门，减少步行与市内交通耗时）和增加1–2处历史文化景点的讲解或预约类体验。",
+        "门票区间0–1440元跨度最大，是唯一可能显著变动的项：历史文化类景点票价差异大，建议出行前逐个核实票价与预约要求（部分场馆需实名预约、周一闭馆），核实后再决定是否保留全部景点。",
+        "3人2人一间会有一人拼房或需加床/单间，住宿估算基于2人一间，实际房型与是否加价未核实；建议提前确认房型与人数政策，并预留200–400元房型调整空间。",
+        "行程以步行为主，每日9:00–18:00、每天2个活动，建议把景点按片区集中（如城墙—碑林—钟鼓楼一线），减少步行距离；同时预留每日50–100元打车备用金应对天气或体力不支。",
+        "估算不含往返西安的大交通和购物，若这部分需从10000元中支出，请单独列出并核实票价；建议另留10%–15%总额作为未核实费用的应急预留。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:2f74a0240b12e9574bf534eb",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:21:25.943642Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B001D0ZN0H",
+          "name": "未央城市广场",
+          "longitude": 108.947278,
+          "latitude": 34.340996,
+          "address": "张家堡环岛赛高城市广场东北侧约190米",
+          "indoor": false,
+          "source_id": "poi:2f74a0240b12e9574bf534eb",
+          "city": "西安市未央区"
+        }
+      },
+      {
+        "source_id": "poi:1a9dca8dcb5aa1f3a21336ff",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:21:25.899684Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B001D087A9",
+          "name": "文景公园",
+          "longitude": 108.935711,
+          "latitude": 34.321528,
+          "address": "张家堡街道凤城三路与文景路交汇处向南100米",
+          "indoor": false,
+          "source_id": "poi:1a9dca8dcb5aa1f3a21336ff",
+          "city": "西安市未央区"
+        }
+      },
+      {
+        "source_id": "poi:f358fb1c5158a5d17a355663",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:21:25.899684Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFH1DKSV",
+          "name": "西安城市运动公园-康乐园",
+          "longitude": 108.942125,
+          "latitude": 34.342325,
+          "address": "未央路168号西安城市运动公园(西南角)",
+          "indoor": false,
+          "source_id": "poi:f358fb1c5158a5d17a355663",
+          "city": "西安市未央区"
+        }
+      },
+      {
+        "source_id": "poi:7801c747145a39a8dedfe403",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:21:25.899684Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFM9N1UX",
+          "name": "街心公园",
+          "longitude": 108.945202,
+          "latitude": 34.32174,
+          "address": "凤城路派出所东",
+          "indoor": false,
+          "source_id": "poi:7801c747145a39a8dedfe403",
+          "city": "西安市未央区"
+        }
+      },
+      {
+        "source_id": "poi:af09af5ee89a4c6eb3c49ffa",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:21:25.897476Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0M6R931YN",
+          "name": "情绪博物馆",
+          "longitude": 108.94786,
+          "latitude": 34.334885,
+          "address": "张家堡街道未央路177号旺景国际大厦1601室",
+          "indoor": true,
+          "source_id": "poi:af09af5ee89a4c6eb3c49ffa",
+          "city": "西安市未央区"
+        }
+      },
+      {
+        "source_id": "poi:d347d0b0446dd9c0a441e347",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:21:25.897476Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0MA5ZNQ8E",
+          "name": "西安市青少年活动中心航空博物馆",
+          "longitude": 108.948825,
+          "latitude": 34.319825,
+          "address": "连心路与凤城二路交叉口北220米",
+          "indoor": true,
+          "source_id": "poi:d347d0b0446dd9c0a441e347",
+          "city": "西安市未央区"
+        }
+      },
+      {
+        "source_id": "guide:466bc2a56553810adeebf565",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/05_%E8%A5%BF%E5%AE%89%E5%85%B5%E9%A9%AC%E4%BF%91%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:21:26.415675Z",
+        "valid_until": null,
+        "fields": {
+          "city": "西安",
+          "title": "05_西安兵马俑攻略.md",
+          "text": "# 西安兵马俑旅游攻略\n\n## 景点介绍\n秦始皇兵马俑博物馆是世界第八大奇迹，位于西安市临潼区。目前已发掘三个俑坑，共出土陶俑、陶马约8000件。一号坑最大，面积14260平方米，约有6000个兵马俑。\n\n## 门票信息\n- 全票：120元/人（包含兵马俑+秦始皇陵）\n- 学生票：60元/人\n- 讲解器：30元/台（强烈推荐租用）\n- 讲解员：150-300元/次（5人以内）\n- 全年开放，无闭馆日\n\n## 开放时间\n- 旺季（3月-11月）：8:30-17:00\n- 淡季（12月-2月）：8:30-16:30\n\n## 游览路线\n推荐路线（约3小时）：一号坑（最大最壮观）→三号坑（指挥部）→二号坑（精品展厅）→铜车马展厅→秦始皇陵\n\n## 交通\n- 西安火车站乘游5路（306路）公交，约1小时到达\n- 打车从市区约80-100元\n- 建议包车一日游：兵马俑+华清池+回民街，约300-400元\n\n## 美食推荐\n- 临潼当地：火晶柿子、石榴\n- 返回西安市区：回民街（肉夹馍、羊肉泡馍、凉皮、biangbiang面）\n- 永兴坊：摔碗酒、各种陕西小吃",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "guide:8f4bde173da1fce1a24c511c",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/05_%E8%A5%BF%E5%AE%89%E5%85%B5%E9%A9%AC%E4%BF%91%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:21:26.415675Z",
+        "valid_until": null,
+        "fields": {
+          "city": "西安",
+          "title": "05_西安兵马俑攻略.md",
+          "text": "## 注意事项\n- 一定要请讲解员或租讲解器，否则看不懂\n- 建议先看纪录片《复活的军团》再去，体验更佳\n- 旺季建议早上8:30到，避开旅游团高峰\n- 景区内禁止使用闪光灯",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:a9425c8ad76ed2aefe47c62d",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:21:26.412169Z",
+        "valid_until": null,
+        "fields": {
+          "city": "西安",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "小雨",
+              "nightweather": "阴",
+              "daytemp": "14",
+              "nighttemp": "11",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "14.0",
+              "nighttemp_float": "11.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "阴",
+              "nightweather": "阴",
+              "daytemp": "16",
+              "nighttemp": "9",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "16.0",
+              "nighttemp_float": "9.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "阴",
+              "nightweather": "阴",
+              "daytemp": "13",
+              "nighttemp": "9",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "13.0",
+              "nighttemp_float": "9.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "22",
+              "nighttemp": "5",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "22.0",
+              "nighttemp_float": "5.0"
+            }
+          }
+        }
+      },
+      {
+        "source_id": "route:bb1508487d369cc818ef25db",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:21:27.033896Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0MA5ZNQ8E",
+          "to_poi_id": "B0FFM9N1UX",
+          "mode": "walking",
+          "duration_minutes": 8,
+          "distance_meters": 576,
+          "source_id": "route:bb1508487d369cc818ef25db",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:fcecc3e209c5c956cc34132b",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:21:33.915203Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B001D087A9",
+          "to_poi_id": "B0M6R931YN",
+          "mode": "walking",
+          "duration_minutes": 35,
+          "distance_meters": 2569,
+          "source_id": "route:fcecc3e209c5c956cc34132b",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:e4c63bf9798a439ca3811b43",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:21:40.722723Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B001D0ZN0H",
+          "to_poi_id": "B0FFH1DKSV",
+          "mode": "walking",
+          "duration_minutes": 11,
+          "distance_meters": 760,
+          "source_id": "route:e4c63bf9798a439ca3811b43",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:22:55.008826Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.915
+      },
+      {
+        "node": "weather",
+        "seconds": 3.48
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 3.207,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.001
+      },
+      {
+        "node": "planner",
+        "seconds": 2.843
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 6,
+        "model_usage": [
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.913,
+            "input_tokens": 1884,
+            "output_tokens": 385,
+            "structured_valid": true
+          },
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 3.479,
+            "input_tokens": 930,
+            "output_tokens": 371,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 3.205,
+            "input_tokens": 796,
+            "output_tokens": 320,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 2.84,
+            "input_tokens": 2873,
+            "output_tokens": 484,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 21,
+  "version": "v2",
+  "request": {
+    "destination": "西安",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-29",
+    "travelers": 3,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 2
+  },
+  "snapshot_sha256": "79659a6d2a853abf4449db72ef849f42be85a7137142a3822924781f657a45fe",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "seconds": 9.541
+}

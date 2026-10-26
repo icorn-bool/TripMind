@@ -1,0 +1,669 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 6,
+  "usage": [
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.007,
+      "input_tokens": 1025,
+      "output_tokens": 292,
+      "structured_valid": true
+    },
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 3.519,
+      "input_tokens": 930,
+      "output_tokens": 361,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 2.912,
+      "input_tokens": 796,
+      "output_tokens": 304,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 3.209,
+      "input_tokens": 2808,
+      "output_tokens": 510,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "4d9d142d-1946-4aed-a5c4-f3a37b862720",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "南京",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-29",
+      "travelers": 3,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 2
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "e5ac7237-51f0-5d68-ab97-a8bf8f0d5b12",
+            "poi_id": "B0FFH62KNA",
+            "name": "古鸡鸣寺",
+            "longitude": 118.795246,
+            "latitude": 32.061061,
+            "start_time": "09:00:00",
+            "end_time": "10:40:00",
+            "indoor": false,
+            "reason": "首站从鸡鸣寺开始，清晨人少、光线好，适合慢慢看古寺建筑与钟山脚下的历史环境；留足时间避免赶场。",
+            "references": [
+              "poi:edb65ed2cafdc6feff80e76f"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "b554d914-f22f-53d6-9c31-d0308aef5ab2",
+            "poi_id": "B001909FV4",
+            "name": "南京城墙景区(神策门至太平门)",
+            "longitude": 118.79626,
+            "latitude": 32.062723,
+            "start_time": "11:01:00",
+            "end_time": "13:01:00",
+            "indoor": false,
+            "reason": "步行约6分钟、留15分钟缓冲后接续登城墙（神策门至太平门段），城墙是南京历史文化的核心体验，天气多云转晴适合步行观景；午前完成两站，午后可休息就餐。",
+            "references": [
+              "poi:589053ca3d6b97ff271885bb"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0FFH62KNA",
+            "to_poi_id": "B001909FV4",
+            "mode": "walking",
+            "duration_minutes": 6,
+            "distance_meters": 445,
+            "source_id": "route:216fbb9da771ef1142de4325",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "多云",
+            "nightweather": "晴",
+            "daytemp": "21",
+            "nighttemp": "10",
+            "daywind": "东北",
+            "nightwind": "东北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "21.0",
+            "nighttemp_float": "10.0"
+          },
+          "source_id": "weather:01b119576482673f6bde12c6"
+        },
+        "notes": [
+          "行程三天（10/27–10/29）均有实际预报：10/27多云转晴21/10℃，10/28多云转阴19/13℃，10/29阴转晴20/12℃，全天风力1-3级，无降水提示，整体适合步行游览历史文化景点；10/26不在行程内，其数据仅作参考。",
+          "10/27早晚温差达11℃（21℃→10℃），是三天中最冷的一夜，建议白天薄外套、随身加一件抓绒或薄羽绒，18:00结束步行返程时及时添衣，老人小孩尤其注意。",
+          "10/28为阴天、气温最低（19℃），且为行程中唯一全天无晴时段，建议把户外步行较长的历史街区/城墙类安排在此日并控制节奏，或与10/27、10/29的晴天日互换，把室内博物馆类放在10/28更稳妥。",
+          "三天均无降雨信号但预报时效仍可能有变化，出发前一晚复核；建议随身带折叠伞与防滑步行鞋，南京10月末午后紫外线仍偏强，晴天日（10/27、10/29）备帽子和防晒。",
+          "每天9:00–18:00共9小时、每日2个景点，步行交通下建议每个景点预留约2.5–3小时含步行与休息，中午安排室内就餐暖身；住宿选在历史景点集中区域（如老城核心区）可减少步行距离，三人预算1万元较宽裕。",
+          "第2项活动已按实际路线时长、每日时段与15分钟缓冲调整时间",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "ea0c6447-1a5a-59dc-a158-a29452f1c143",
+            "poi_id": "B001909J4F",
+            "name": "和平公园",
+            "longitude": 118.797177,
+            "latitude": 32.057506,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "阴天、气温最低，先游和平公园这类开放绿地，节奏轻松，作为当天起点便于调整状态。",
+            "references": [
+              "poi:45eb9bc29abba56a9cd8a57f"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "5afa98b0-b9a8-5ae2-8143-ee6df699ba9f",
+            "poi_id": "B00190BBVD",
+            "name": "北极阁公园",
+            "longitude": 118.790688,
+            "latitude": 32.059699,
+            "start_time": "11:00:00",
+            "end_time": "12:50:00",
+            "indoor": false,
+            "reason": "步行约11分钟加15分钟缓冲后到北极阁公园，登高看城景，整体步行强度可控，适合阴天；午餐安排在午后。",
+            "references": [
+              "poi:24cede236d83d98498283302"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B001909J4F",
+            "to_poi_id": "B00190BBVD",
+            "mode": "walking",
+            "duration_minutes": 11,
+            "distance_meters": 754,
+            "source_id": "route:7a0f7c808e0bdc05d9dbd660",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "多云",
+            "nightweather": "阴",
+            "daytemp": "19",
+            "nighttemp": "13",
+            "daywind": "东",
+            "nightwind": "东",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "19.0",
+            "nighttemp_float": "13.0"
+          },
+          "source_id": "weather:01b119576482673f6bde12c6"
+        },
+        "notes": [
+          "行程三天（10/27–10/29）均有实际预报：10/27多云转晴21/10℃，10/28多云转阴19/13℃，10/29阴转晴20/12℃，全天风力1-3级，无降水提示，整体适合步行游览历史文化景点；10/26不在行程内，其数据仅作参考。",
+          "10/27早晚温差达11℃（21℃→10℃），是三天中最冷的一夜，建议白天薄外套、随身加一件抓绒或薄羽绒，18:00结束步行返程时及时添衣，老人小孩尤其注意。",
+          "10/28为阴天、气温最低（19℃），且为行程中唯一全天无晴时段，建议把户外步行较长的历史街区/城墙类安排在此日并控制节奏，或与10/27、10/29的晴天日互换，把室内博物馆类放在10/28更稳妥。",
+          "三天均无降雨信号但预报时效仍可能有变化，出发前一晚复核；建议随身带折叠伞与防滑步行鞋，南京10月末午后紫外线仍偏强，晴天日（10/27、10/29）备帽子和防晒。",
+          "每天9:00–18:00共9小时、每日2个景点，步行交通下建议每个景点预留约2.5–3小时含步行与休息，中午安排室内就餐暖身；住宿选在历史景点集中区域（如老城核心区）可减少步行距离，三人预算1万元较宽裕。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "activities": [
+          {
+            "activity_id": "667728fd-d212-52f0-8ed4-df293889947e",
+            "poi_id": "B0FFHB821F",
+            "name": "南京城墙台城景区",
+            "longitude": 118.803085,
+            "latitude": 32.061269,
+            "start_time": "09:00:00",
+            "end_time": "10:40:00",
+            "indoor": false,
+            "reason": "晴日先从台城景区上城墙，视野与光线最佳，适合拍玄武湖与城景；早到可避开人流。",
+            "references": [
+              "poi:7997d94dbbdeb5fb2c1e9c37"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "b607f437-59b1-56b2-b8f5-ab7f942040a4",
+            "poi_id": "B00190BMRC",
+            "name": "总统府",
+            "longitude": 118.797398,
+            "latitude": 32.044228,
+            "start_time": "11:35:00",
+            "end_time": "14:05:00",
+            "indoor": false,
+            "reason": "步行约39分钟，加15分钟缓冲后约11:35到总统府，午后在园内及展厅从容参观，历史文化内容丰富；18:00前结束返程。",
+            "references": [
+              "poi:0e0340aaeebedb51ab0a1f27"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0FFHB821F",
+            "to_poi_id": "B00190BMRC",
+            "mode": "walking",
+            "duration_minutes": 39,
+            "distance_meters": 2892,
+            "source_id": "route:6c76ad8ed63e0f1df4804292",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-29",
+            "week": "4",
+            "dayweather": "阴",
+            "nightweather": "晴",
+            "daytemp": "20",
+            "nighttemp": "12",
+            "daywind": "西",
+            "nightwind": "西",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "12.0"
+          },
+          "source_id": "weather:01b119576482673f6bde12c6"
+        },
+        "notes": [
+          "行程三天（10/27–10/29）均有实际预报：10/27多云转晴21/10℃，10/28多云转阴19/13℃，10/29阴转晴20/12℃，全天风力1-3级，无降水提示，整体适合步行游览历史文化景点；10/26不在行程内，其数据仅作参考。",
+          "10/27早晚温差达11℃（21℃→10℃），是三天中最冷的一夜，建议白天薄外套、随身加一件抓绒或薄羽绒，18:00结束步行返程时及时添衣，老人小孩尤其注意。",
+          "10/28为阴天、气温最低（19℃），且为行程中唯一全天无晴时段，建议把户外步行较长的历史街区/城墙类安排在此日并控制节奏，或与10/27、10/29的晴天日互换，把室内博物馆类放在10/28更稳妥。",
+          "三天均无降雨信号但预报时效仍可能有变化，出发前一晚复核；建议随身带折叠伞与防滑步行鞋，南京10月末午后紫外线仍偏强，晴天日（10/27、10/29）备帽子和防晒。",
+          "每天9:00–18:00共9小时、每日2个景点，步行交通下建议每个景点预留约2.5–3小时含步行与休息，中午安排室内就餐暖身；住宿选在历史景点集中区域（如老城核心区）可减少步行距离，三人预算1万元较宽裕。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "315",
+          "estimated_max": "540",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "400",
+          "estimated_max": "720",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "135",
+          "estimated_max": "270",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "1440",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "850",
+      "estimated_max": "2970",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "预算10000元对3人3天2晚明显宽裕：程序估算区间仅850–2970元（不含往返南京的大交通与购物），建议先把往返大交通和购物单独列出，剩余部分作为弹性缓冲，而非提高住宿或门票标准。",
+        "住宿是本次最大不确定项：估算按每间每晚100–180元、2人一间计，3人需注意房型（加床或两间）会显著改变成本，务必在预订前核实真实房价与是否含早餐，再决定是否用预算余量升级。",
+        "偏好历史文化且以步行为主，建议把行程集中在步行可达的历史街区与博物馆类景点，减少市内交通支出；门票估算上限达1440元且并非确认真实票价，出行前逐项核实票价与是否需要预约。",
+        "餐饮按每人每天35–60元预留偏保守，若3人同行偏好当地特色餐饮，建议在预算余量中单列一笔餐饮上浮空间，并保留约10%–15%的应急预留应对价格波动。",
+        "由于估算未含往返大交通，且所有数字均为规划假设而非真实报价，建议在确定车票/机票后再最终确认总预算是否仍有余量，避免把估算区间当作实际花费上限。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:edb65ed2cafdc6feff80e76f",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:16:50.331782Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFH62KNA",
+          "name": "古鸡鸣寺",
+          "longitude": 118.795246,
+          "latitude": 32.061061,
+          "address": "鸡鸣寺路1号钟山风景名胜区玄武湖景区内西南侧",
+          "indoor": false,
+          "source_id": "poi:edb65ed2cafdc6feff80e76f",
+          "city": "南京市玄武区"
+        }
+      },
+      {
+        "source_id": "poi:0e0340aaeebedb51ab0a1f27",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:16:50.331782Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00190BMRC",
+          "name": "总统府",
+          "longitude": 118.797398,
+          "latitude": 32.044228,
+          "address": "长江路292号",
+          "indoor": false,
+          "source_id": "poi:0e0340aaeebedb51ab0a1f27",
+          "city": "南京市玄武区"
+        }
+      },
+      {
+        "source_id": "poi:7997d94dbbdeb5fb2c1e9c37",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:16:50.319276Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFHB821F",
+          "name": "南京城墙台城景区",
+          "longitude": 118.803085,
+          "latitude": 32.061269,
+          "address": "玄武湖公园",
+          "indoor": false,
+          "source_id": "poi:7997d94dbbdeb5fb2c1e9c37",
+          "city": "南京市玄武区"
+        }
+      },
+      {
+        "source_id": "poi:589053ca3d6b97ff271885bb",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:16:50.319276Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B001909FV4",
+          "name": "南京城墙景区(神策门至太平门)",
+          "longitude": 118.79626,
+          "latitude": 32.062723,
+          "address": "解放门8号",
+          "indoor": false,
+          "source_id": "poi:589053ca3d6b97ff271885bb",
+          "city": "南京市玄武区"
+        }
+      },
+      {
+        "source_id": "poi:24cede236d83d98498283302",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:16:50.235153Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00190BBVD",
+          "name": "北极阁公园",
+          "longitude": 118.790688,
+          "latitude": 32.059699,
+          "address": "鸡鸣寺路1号钟山风景名胜区玄武湖景区内西南侧",
+          "indoor": false,
+          "source_id": "poi:24cede236d83d98498283302",
+          "city": "南京市玄武区"
+        }
+      },
+      {
+        "source_id": "poi:45eb9bc29abba56a9cd8a57f",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:16:50.235153Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B001909J4F",
+          "name": "和平公园",
+          "longitude": 118.797177,
+          "latitude": 32.057506,
+          "address": "北京东路43号(鸡鸣寺地铁站5号口旁)",
+          "indoor": false,
+          "source_id": "poi:45eb9bc29abba56a9cd8a57f",
+          "city": "南京市玄武区"
+        }
+      },
+      {
+        "source_id": "weather:01b119576482673f6bde12c6",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:16:50.657233Z",
+        "valid_until": null,
+        "fields": {
+          "city": "南京",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "多云",
+              "nightweather": "阴",
+              "daytemp": "23",
+              "nighttemp": "16",
+              "daywind": "东北",
+              "nightwind": "东北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "23.0",
+              "nighttemp_float": "16.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "多云",
+              "nightweather": "晴",
+              "daytemp": "21",
+              "nighttemp": "10",
+              "daywind": "东北",
+              "nightwind": "东北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "21.0",
+              "nighttemp_float": "10.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "多云",
+              "nightweather": "阴",
+              "daytemp": "19",
+              "nighttemp": "13",
+              "daywind": "东",
+              "nightwind": "东",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "19.0",
+              "nighttemp_float": "13.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "阴",
+              "nightweather": "晴",
+              "daytemp": "20",
+              "nighttemp": "12",
+              "daywind": "西",
+              "nightwind": "西",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "12.0"
+            }
+          }
+        }
+      },
+      {
+        "source_id": "route:216fbb9da771ef1142de4325",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:16:55.095265Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFH62KNA",
+          "to_poi_id": "B001909FV4",
+          "mode": "walking",
+          "duration_minutes": 6,
+          "distance_meters": 445,
+          "source_id": "route:216fbb9da771ef1142de4325",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:7a0f7c808e0bdc05d9dbd660",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:16:51.736895Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B001909J4F",
+          "to_poi_id": "B00190BBVD",
+          "mode": "walking",
+          "duration_minutes": 11,
+          "distance_meters": 754,
+          "source_id": "route:7a0f7c808e0bdc05d9dbd660",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:6c76ad8ed63e0f1df4804292",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:17:04.786304Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFHB821F",
+          "to_poi_id": "B00190BMRC",
+          "mode": "walking",
+          "duration_minutes": 39,
+          "distance_meters": 2892,
+          "source_id": "route:6c76ad8ed63e0f1df4804292",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:33:52.797906Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.009
+      },
+      {
+        "node": "weather",
+        "seconds": 3.52
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 2.915,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.0
+      },
+      {
+        "node": "planner",
+        "seconds": 3.211
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 6,
+        "model_usage": [
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.007,
+            "input_tokens": 1025,
+            "output_tokens": 292,
+            "structured_valid": true
+          },
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 3.519,
+            "input_tokens": 930,
+            "output_tokens": 361,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 2.912,
+            "input_tokens": 796,
+            "output_tokens": 304,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 3.209,
+            "input_tokens": 2808,
+            "output_tokens": 510,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 12,
+  "version": "v2",
+  "request": {
+    "destination": "南京",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-29",
+    "travelers": 3,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 2
+  },
+  "snapshot_sha256": "da1758dc3b65efc584bca05de5d30bdaf401edce622f7b5ce4396f51714bc717",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "protocol": "native-api-prefill-2",
+  "seconds": 9.654
+}

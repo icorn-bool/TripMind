@@ -1,0 +1,682 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 6,
+  "usage": [
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.722,
+      "input_tokens": 1583,
+      "output_tokens": 331,
+      "structured_valid": true
+    },
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 2.733,
+      "input_tokens": 930,
+      "output_tokens": 278,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 2.652,
+      "input_tokens": 796,
+      "output_tokens": 269,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 3.717,
+      "input_tokens": 2707,
+      "output_tokens": 576,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "5ebc88b0-5378-49b4-ac52-ac333bdd26c2",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "北京",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-29",
+      "travelers": 3,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 2
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "413f9e87-ad89-5ac8-8cd9-3429ee172f0e",
+            "poi_id": "B000A60DA1",
+            "name": "天安门",
+            "longitude": 116.397463,
+            "latitude": 39.909187,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "首站天安门广场区域，清晨人流相对少、光线柔和，适合开场感受中轴线历史氛围；9点后气温回升，避免清晨长时间静止受冷。",
+            "references": [
+              "poi:f51f47aed4b35fe5ab1a5686"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "685ac02b-2228-5ecd-ab99-8e977e03c1ab",
+            "poi_id": "B000A840SB",
+            "name": "中山公园",
+            "longitude": 116.394407,
+            "latitude": 39.910707,
+            "start_time": "10:57:00",
+            "end_time": "12:27:00",
+            "indoor": false,
+            "reason": "步行约12分钟并留15分钟缓冲，10:57开始；中山公园紧邻天安门西侧，同片区衔接顺畅，园内古柏与社稷坛延续历史文化主题，中午前后气温较高适合户外漫步。",
+            "references": [
+              "poi:462e0fae4c04a4883426ceb4"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B000A60DA1",
+            "to_poi_id": "B000A840SB",
+            "mode": "walking",
+            "duration_minutes": 12,
+            "distance_meters": 848,
+            "source_id": "route:445f79c21eac92b1d7a4a601",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "16",
+            "nighttemp": "1",
+            "daywind": "西北",
+            "nightwind": "西北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "16.0",
+            "nighttemp_float": "1.0"
+          },
+          "source_id": "weather:b2cab35e3f341156df7a6a6f"
+        },
+        "notes": [
+          "三天（10/27–10/29）预报均为晴天，白天最高15–16℃、夜间最低1–5℃，风力1–3级，户外步行游览条件良好；但昼夜温差达12–15℃，需备抓绒/薄羽绒等可穿脱的保暖层，10/27夜间仅1℃最冷。",
+          "按09:00–18:00步行节奏，每日安排2处历史文化景点即可（如故宫—景山、天坛—前门胡同等），景点间步行距离控制在同一片区，避免一天跨区多跑。",
+          "10/27清晨最冷，建议9点后气温回升再出发，把户外停留较长的宫苑类景点放在中午前后；早晨与傍晚减少长时间静止站立。",
+          "晴天紫外线与干燥需注意：带防晒、润唇膏和保温水杯；穿舒适防滑步行鞋，三人同行可分工备药与充电设备。",
+          "10/26及10/30之后的天气不在本次预报范围内，未知，请在出行前重新确认；住宿建议选地铁/步行可达老城景点区域，便于按需回房加衣休息。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "1a13e8ce-f3bf-50af-870c-262bb611b80d",
+            "poi_id": "B000A83C1S",
+            "name": "天安门广场",
+            "longitude": 116.397755,
+            "latitude": 39.903182,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "天安门广场空间开阔，上午先游览可避开正午强光；广场参观需安检与实名，建议提前到达留出排队余量。",
+            "references": [
+              "poi:37f4f468252e3601e682d3eb"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "28b5907d-c569-5dc7-b74e-df850f09f18a",
+            "poi_id": "B000A7I99C",
+            "name": "毛主席纪念堂",
+            "longitude": 116.397815,
+            "latitude": 39.902517,
+            "start_time": "10:51:00",
+            "end_time": "12:21:00",
+            "indoor": false,
+            "reason": "广场内步行约1分钟，另留15分钟缓冲与安检时间，10:51开始；纪念堂位于广场南侧，与前一站同片区衔接，参观需保持肃静并注意开放与预约要求需提前核实。",
+            "references": [
+              "poi:718cb6e7a73dbf9d9c60512b"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B000A83C1S",
+            "to_poi_id": "B000A7I99C",
+            "mode": "walking",
+            "duration_minutes": 1,
+            "distance_meters": 39,
+            "source_id": "route:9aa80cefaf0a3c2acc9cd6f6",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "15",
+            "nighttemp": "3",
+            "daywind": "南",
+            "nightwind": "南",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "15.0",
+            "nighttemp_float": "3.0"
+          },
+          "source_id": "weather:b2cab35e3f341156df7a6a6f"
+        },
+        "notes": [
+          "三天（10/27–10/29）预报均为晴天，白天最高15–16℃、夜间最低1–5℃，风力1–3级，户外步行游览条件良好；但昼夜温差达12–15℃，需备抓绒/薄羽绒等可穿脱的保暖层，10/27夜间仅1℃最冷。",
+          "按09:00–18:00步行节奏，每日安排2处历史文化景点即可（如故宫—景山、天坛—前门胡同等），景点间步行距离控制在同一片区，避免一天跨区多跑。",
+          "10/27清晨最冷，建议9点后气温回升再出发，把户外停留较长的宫苑类景点放在中午前后；早晨与傍晚减少长时间静止站立。",
+          "晴天紫外线与干燥需注意：带防晒、润唇膏和保温水杯；穿舒适防滑步行鞋，三人同行可分工备药与充电设备。",
+          "10/26及10/30之后的天气不在本次预报范围内，未知，请在出行前重新确认；住宿建议选地铁/步行可达老城景点区域，便于按需回房加衣休息。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "activities": [
+          {
+            "activity_id": "b0638b1c-703a-5695-b98b-7863ec7be901",
+            "poi_id": "B000A83U0P",
+            "name": "中国国家博物馆",
+            "longitude": 116.401304,
+            "latitude": 39.905374,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00",
+            "indoor": true,
+            "reason": "国家博物馆为室内场馆，安排上午开场可避开早晚低温，且馆藏历史文物与本次历史文化主题高度契合；馆内展陈丰富，建议预留2小时，入馆预约与开放时间需以官方渠道核实。",
+            "references": [
+              "poi:7564e9bb7f245954bb101b97"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "4e718cd0-bcfd-5448-99d2-1f9449bc3946",
+            "poi_id": "B0FFFLJW2Q",
+            "name": "菖蒲河公园",
+            "longitude": 116.403456,
+            "latitude": 39.908566,
+            "start_time": "11:29:00",
+            "end_time": "12:59:00",
+            "indoor": false,
+            "reason": "步行约14分钟并留15分钟缓冲，11:29开始；菖蒲河公园紧邻天安门东侧，同片区步行可达，午后在红墙水岸间收尾，节奏轻松，便于按需回房加衣休息。",
+            "references": [
+              "poi:1b363ea5b46ed50b51ae94e9"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B000A83U0P",
+            "to_poi_id": "B0FFFLJW2Q",
+            "mode": "walking",
+            "duration_minutes": 14,
+            "distance_meters": 1047,
+            "source_id": "route:d05c4180ebc1d3c8c7de1178",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-29",
+            "week": "4",
+            "dayweather": "晴",
+            "nightweather": "晴",
+            "daytemp": "16",
+            "nighttemp": "5",
+            "daywind": "西南",
+            "nightwind": "西南",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "16.0",
+            "nighttemp_float": "5.0"
+          },
+          "source_id": "weather:b2cab35e3f341156df7a6a6f"
+        },
+        "notes": [
+          "三天（10/27–10/29）预报均为晴天，白天最高15–16℃、夜间最低1–5℃，风力1–3级，户外步行游览条件良好；但昼夜温差达12–15℃，需备抓绒/薄羽绒等可穿脱的保暖层，10/27夜间仅1℃最冷。",
+          "按09:00–18:00步行节奏，每日安排2处历史文化景点即可（如故宫—景山、天坛—前门胡同等），景点间步行距离控制在同一片区，避免一天跨区多跑。",
+          "10/27清晨最冷，建议9点后气温回升再出发，把户外停留较长的宫苑类景点放在中午前后；早晨与傍晚减少长时间静止站立。",
+          "晴天紫外线与干燥需注意：带防晒、润唇膏和保温水杯；穿舒适防滑步行鞋，三人同行可分工备药与充电设备。",
+          "10/26及10/30之后的天气不在本次预报范围内，未知，请在出行前重新确认；住宿建议选地铁/步行可达老城景点区域，便于按需回房加衣休息。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "315",
+          "estimated_max": "540",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "400",
+          "estimated_max": "720",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "135",
+          "estimated_max": "270",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "1440",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "850",
+      "estimated_max": "2970",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "总估算区间850–2970元（仅餐饮、住宿、市内交通、门票），相对1万元预算有较大余量；建议将余量优先留给往返北京的大交通和购物，这两项不在当前估算范围内。",
+        "3人2晚住宿是最大不确定项：估算按2人一间、每间每晚100–180元计，3人需1–2间，实际房型与房价未核实；建议按上限另留500–1000元弹性，并尽早确认房源。",
+        "门票区间0–1440元跨度极大，说明未核实票价；历史类景点常有预约限流与实名要求，请以官方渠道核实票价与预约规则后再定行程。",
+        "全程步行且每日9:00–18:00、每天2个活动，建议按片区集中安排以减少体力消耗；若景点相距较远，宁可减少一个活动，也不要压缩用餐与休息时间。",
+        "建议设置约1000–1500元的应急预留（价格波动、临时打车、加餐等），并保留全部票据，便于事后核对实际支出与估算的差异。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:37f4f468252e3601e682d3eb",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:13:43.032684Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B000A83C1S",
+          "name": "天安门广场",
+          "longitude": 116.397755,
+          "latitude": 39.903182,
+          "address": "东长安街",
+          "indoor": false,
+          "source_id": "poi:37f4f468252e3601e682d3eb",
+          "city": "北京市东城区"
+        }
+      },
+      {
+        "source_id": "poi:f51f47aed4b35fe5ab1a5686",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:13:43.032684Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B000A60DA1",
+          "name": "天安门",
+          "longitude": 116.397463,
+          "latitude": 39.909187,
+          "address": "长安街北侧",
+          "indoor": false,
+          "source_id": "poi:f51f47aed4b35fe5ab1a5686",
+          "city": "北京市东城区"
+        }
+      },
+      {
+        "source_id": "poi:7564e9bb7f245954bb101b97",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:13:43.816847Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B000A83U0P",
+          "name": "中国国家博物馆",
+          "longitude": 116.401304,
+          "latitude": 39.905374,
+          "address": "东长安街16号天安门广场东侧",
+          "indoor": true,
+          "source_id": "poi:7564e9bb7f245954bb101b97",
+          "city": "北京市东城区"
+        }
+      },
+      {
+        "source_id": "poi:718cb6e7a73dbf9d9c60512b",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:13:43.032684Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B000A7I99C",
+          "name": "毛主席纪念堂",
+          "longitude": 116.397815,
+          "latitude": 39.902517,
+          "address": "前门东大街11号(天安门广场人民英雄纪念碑南面)",
+          "indoor": false,
+          "source_id": "poi:718cb6e7a73dbf9d9c60512b",
+          "city": "北京市东城区"
+        }
+      },
+      {
+        "source_id": "poi:462e0fae4c04a4883426ceb4",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:13:42.989688Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B000A840SB",
+          "name": "中山公园",
+          "longitude": 116.394407,
+          "latitude": 39.910707,
+          "address": "中华路4号(天安门西侧)",
+          "indoor": false,
+          "source_id": "poi:462e0fae4c04a4883426ceb4",
+          "city": "北京市东城区"
+        }
+      },
+      {
+        "source_id": "poi:1b363ea5b46ed50b51ae94e9",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:13:42.989688Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFFLJW2Q",
+          "name": "菖蒲河公园",
+          "longitude": 116.403456,
+          "latitude": 39.908566,
+          "address": "菖蒲河沿9号(天安门东地铁站B东北口步行200米)",
+          "indoor": false,
+          "source_id": "poi:1b363ea5b46ed50b51ae94e9",
+          "city": "北京市东城区"
+        }
+      },
+      {
+        "source_id": "guide:c830f3db2bcf69e752df13f9",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/01_%E5%8C%97%E4%BA%AC%E6%95%85%E5%AE%AB%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:13:44.187704Z",
+        "valid_until": null,
+        "fields": {
+          "city": "北京",
+          "title": "01_北京故宫攻略.md",
+          "text": "# 北京故宫旅游攻略\n\n## 景点介绍\n故宫博物院（紫禁城）是明清两代皇宫，世界上现存规模最大的宫殿型建筑群。占地面积72万平方米，建筑面积约15万平方米，有大小宫殿七十多座，房屋九千余间。\n\n## 门票信息\n- 旺季（4月-10月）：60元/人\n- 淡季（11月-3月）：40元/人\n- 珍宝馆：10元/人\n- 钟表馆：10元/人\n- 需提前在\"故宫博物院\"微信公众号实名预约\n\n## 开放时间\n- 旺季：8:30-17:00（16:10停止入院）\n- 淡季：8:30-16:30（15:40停止入院）\n- 周一闭馆（法定节假日除外）\n\n## 游览路线推荐\n经典两小时路线：午门→太和殿→中和殿→保和殿→乾清宫→坤宁宫→御花园→神武门\n深度半日游：加上珍宝馆、钟表馆、东六宫\n\n## 交通\n- 地铁1号线天安门东站B口出，步行约10分钟\n- 地铁1号线天安门西站B口出，步行约10分钟\n- 公交1路、52路、120路等至天安门东站\n\n## 注意事项\n- 必须携带身份证\n- 不允许携带自拍杆、三脚架\n- 建议穿舒适的步行鞋\n- 旺季建议早上8:30前到达排队",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:b2cab35e3f341156df7a6a6f",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:13:44.183706Z",
+        "valid_until": null,
+        "fields": {
+          "city": "北京",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "18",
+              "nighttemp": "6",
+              "daywind": "西",
+              "nightwind": "西",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "18.0",
+              "nighttemp_float": "6.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "16",
+              "nighttemp": "1",
+              "daywind": "西北",
+              "nightwind": "西北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "16.0",
+              "nighttemp_float": "1.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "15",
+              "nighttemp": "3",
+              "daywind": "南",
+              "nightwind": "南",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "15.0",
+              "nighttemp_float": "3.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "晴",
+              "nightweather": "晴",
+              "daytemp": "16",
+              "nighttemp": "5",
+              "daywind": "西南",
+              "nightwind": "西南",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "16.0",
+              "nighttemp_float": "5.0"
+            }
+          }
+        }
+      },
+      {
+        "source_id": "route:445f79c21eac92b1d7a4a601",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:13:45.947234Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B000A60DA1",
+          "to_poi_id": "B000A840SB",
+          "mode": "walking",
+          "duration_minutes": 12,
+          "distance_meters": 848,
+          "source_id": "route:445f79c21eac92b1d7a4a601",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:9aa80cefaf0a3c2acc9cd6f6",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:13:58.438618Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B000A83C1S",
+          "to_poi_id": "B000A7I99C",
+          "mode": "walking",
+          "duration_minutes": 1,
+          "distance_meters": 39,
+          "source_id": "route:9aa80cefaf0a3c2acc9cd6f6",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:d05c4180ebc1d3c8c7de1178",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:13:51.014507Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B000A83U0P",
+          "to_poi_id": "B0FFFLJW2Q",
+          "mode": "walking",
+          "duration_minutes": 14,
+          "distance_meters": 1047,
+          "source_id": "route:d05c4180ebc1d3c8c7de1178",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:31:28.841362Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.724
+      },
+      {
+        "node": "weather",
+        "seconds": 2.734
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 2.654,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.0
+      },
+      {
+        "node": "planner",
+        "seconds": 3.72
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 6,
+        "model_usage": [
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.722,
+            "input_tokens": 1583,
+            "output_tokens": 331,
+            "structured_valid": true
+          },
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 2.733,
+            "input_tokens": 930,
+            "output_tokens": 278,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 2.652,
+            "input_tokens": 796,
+            "output_tokens": 269,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 3.717,
+            "input_tokens": 2707,
+            "output_tokens": 576,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 6,
+  "version": "v2",
+  "request": {
+    "destination": "北京",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-29",
+    "travelers": 3,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 2
+  },
+  "snapshot_sha256": "9594e0aec86e1037768c52ea36eff7b4b65327e311738ea0a4e078b8609b5735",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "protocol": "native-api-prefill-2",
+  "seconds": 9.116
+}

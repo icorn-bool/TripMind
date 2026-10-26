@@ -1,0 +1,507 @@
+[
+  {
+    "id": "R01",
+    "city": "北京",
+    "query": "带长辈参观故宫，该怎样安排参观顺序？",
+    "expected_document": "01_北京故宫攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R02",
+    "city": "北京",
+    "query": "第一次进故宫，预约和证件需要准备什么？",
+    "expected_document": "01_北京故宫攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R03",
+    "city": "北京",
+    "query": "去故宫参观，公共交通怎么选？",
+    "expected_document": "01_北京故宫攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R04",
+    "city": "北京",
+    "query": "游览故宫应预留多久、怎样休息？",
+    "expected_document": "01_北京故宫攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R05",
+    "city": "上海",
+    "query": "晚上去外滩拍夜景，怎样安排比较合适？",
+    "expected_document": "02_上海外滩攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R06",
+    "city": "上海",
+    "query": "到外滩散步有哪些交通建议？",
+    "expected_document": "02_上海外滩攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R07",
+    "city": "上海",
+    "query": "外滩附近有什么值得顺路逛的地方？",
+    "expected_document": "02_上海外滩攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R08",
+    "city": "上海",
+    "query": "在外滩附近吃饭和住宿有哪些选择方向？",
+    "expected_document": "02_上海外滩攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R09",
+    "city": "杭州",
+    "query": "想沿西湖看主要风景，应该怎样串联？",
+    "expected_document": "03_杭州西湖攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R10",
+    "city": "杭州",
+    "query": "西湖坐船和步行怎么结合？",
+    "expected_document": "03_杭州西湖攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R11",
+    "city": "杭州",
+    "query": "第一次游西湖，哪些景点值得安排？",
+    "expected_document": "03_杭州西湖攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R12",
+    "city": "杭州",
+    "query": "去西湖游玩时吃饭和交通怎么准备？",
+    "expected_document": "03_杭州西湖攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R13",
+    "city": "成都",
+    "query": "想看活跃的大熊猫，什么时候到比较好？",
+    "expected_document": "04_成都大熊猫基地攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R14",
+    "city": "成都",
+    "query": "去熊猫基地需要怎样准备门票？",
+    "expected_document": "04_成都大熊猫基地攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R15",
+    "city": "成都",
+    "query": "公共交通去熊猫基地有什么方法？",
+    "expected_document": "04_成都大熊猫基地攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R16",
+    "city": "成都",
+    "query": "熊猫基地里面怎样安排游览路线？",
+    "expected_document": "04_成都大熊猫基地攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R17",
+    "city": "西安",
+    "query": "兵马俑几个展馆的参观可以怎样安排？",
+    "expected_document": "05_西安兵马俑攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R18",
+    "city": "西安",
+    "query": "从西安市区去兵马俑怎么走？",
+    "expected_document": "05_西安兵马俑攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R19",
+    "city": "西安",
+    "query": "第一次看兵马俑，讲解和门票怎么准备？",
+    "expected_document": "05_西安兵马俑攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R20",
+    "city": "西安",
+    "query": "参观兵马俑需要注意哪些事情？",
+    "expected_document": "05_西安兵马俑攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R21",
+    "city": "三亚",
+    "query": "三亚几个海湾怎么选择？",
+    "expected_document": "06_三亚旅游攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R22",
+    "city": "三亚",
+    "query": "带家人去三亚，住哪里和吃什么要怎么考虑？",
+    "expected_document": "06_三亚旅游攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R23",
+    "city": "三亚",
+    "query": "去三亚自由行，交通方式怎么安排？",
+    "expected_document": "06_三亚旅游攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R24",
+    "city": "三亚",
+    "query": "什么季节去三亚比较合适？",
+    "expected_document": "06_三亚旅游攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R25",
+    "city": "苏州",
+    "query": "第一次去苏州，园林怎么选择？",
+    "expected_document": "07_苏州园林攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R26",
+    "city": "苏州",
+    "query": "参观苏州园林时有什么需要准备的？",
+    "expected_document": "07_苏州园林攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R27",
+    "city": "苏州",
+    "query": "苏州园林之间的交通怎样考虑？",
+    "expected_document": "07_苏州园林攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R28",
+    "city": "苏州",
+    "query": "去苏州逛园林，有什么当地美食可以顺路体验？",
+    "expected_document": "07_苏州园林攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R29",
+    "city": "丽江",
+    "query": "第一次住丽江古城，选住宿要考虑什么？",
+    "expected_document": "08_丽江古城攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R30",
+    "city": "丽江",
+    "query": "到丽江有哪些高原适应的注意事项？",
+    "expected_document": "08_丽江古城攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R31",
+    "city": "丽江",
+    "query": "丽江古城散步时值得看哪些地方？",
+    "expected_document": "08_丽江古城攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R32",
+    "city": "丽江",
+    "query": "丽江有什么当地美食和交通建议？",
+    "expected_document": "08_丽江古城攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R33",
+    "city": "重庆",
+    "query": "怎样安排洪崖洞的夜景观赏？",
+    "expected_document": "09_重庆旅游攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R34",
+    "city": "重庆",
+    "query": "重庆自由行坐轨道交通需要了解什么？",
+    "expected_document": "09_重庆旅游攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R35",
+    "city": "重庆",
+    "query": "重庆吃火锅和当地小吃有什么建议？",
+    "expected_document": "09_重庆旅游攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R36",
+    "city": "重庆",
+    "query": "重庆地形特殊，住宿和游览路线怎么考虑？",
+    "expected_document": "09_重庆旅游攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R37",
+    "city": "桂林",
+    "query": "漓江游船和阳朔游览怎么结合？",
+    "expected_document": "10_桂林漓江攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R38",
+    "city": "桂林",
+    "query": "桂林到漓江游览的交通怎样安排？",
+    "expected_document": "10_桂林漓江攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R39",
+    "city": "桂林",
+    "query": "什么季节适合去漓江看风景？",
+    "expected_document": "10_桂林漓江攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "id": "R40",
+    "city": "桂林",
+    "query": "桂林和阳朔有哪些吃饭游玩的准备建议？",
+    "expected_document": "10_桂林漓江攻略.md",
+    "answerable": true,
+    "kind": "paraphrased_travel",
+    "label_origin": "agent_authored_before_evaluation_not_human_reviewed"
+  },
+  {
+    "city": "",
+    "query": "那里值得去吗？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R41"
+  },
+  {
+    "city": "",
+    "query": "这个景点怎么预约？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R42"
+  },
+  {
+    "city": "",
+    "query": "附近可以看什么？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R43"
+  },
+  {
+    "city": "",
+    "query": "想找室内活动，有什么建议？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R44"
+  },
+  {
+    "city": "",
+    "query": "老人适合去哪逛？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R45"
+  },
+  {
+    "city": "",
+    "query": "那里怎么坐车？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R46"
+  },
+  {
+    "city": "",
+    "query": "哪个古城更适合拍照？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R47"
+  },
+  {
+    "city": "",
+    "query": "周末去哪个公园？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R48"
+  },
+  {
+    "city": "",
+    "query": "那里的餐饮贵吗？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R49"
+  },
+  {
+    "city": "",
+    "query": "它的游览顺序是什么？",
+    "answerable": false,
+    "kind": "ambiguous_city",
+    "id": "R50"
+  },
+  {
+    "city": "杭州",
+    "query": "杭州酒店现在每间客房的实时空房数量",
+    "answerable": false,
+    "kind": "unavailable_live_fact",
+    "max_age_days": 1,
+    "id": "R51"
+  },
+  {
+    "city": "北京",
+    "query": "故宫此刻的实际排队分钟数",
+    "answerable": false,
+    "kind": "unavailable_live_fact",
+    "max_age_days": 1,
+    "id": "R52"
+  },
+  {
+    "city": "上海",
+    "query": "外滩今晚每分钟的人流数量",
+    "answerable": false,
+    "kind": "unavailable_live_fact",
+    "max_age_days": 1,
+    "id": "R53"
+  },
+  {
+    "city": "成都",
+    "query": "今天熊猫基地某只熊猫的实时位置",
+    "answerable": false,
+    "kind": "unavailable_live_fact",
+    "max_age_days": 1,
+    "id": "R54"
+  },
+  {
+    "city": "西安",
+    "query": "兵马俑明天每个时段的剩余可售票数",
+    "answerable": false,
+    "kind": "unavailable_live_fact",
+    "max_age_days": 1,
+    "id": "R55"
+  },
+  {
+    "city": "杭州",
+    "query": "量子纠错码的严格数学证明",
+    "answerable": false,
+    "kind": "out_of_corpus",
+    "id": "R56"
+  },
+  {
+    "city": "北京",
+    "query": "某家公司的未公开财务报表全文",
+    "answerable": false,
+    "kind": "out_of_corpus",
+    "id": "R57"
+  },
+  {
+    "city": "上海",
+    "query": "海王星地表探险基地的准确路线",
+    "answerable": false,
+    "kind": "out_of_corpus",
+    "id": "R58"
+  },
+  {
+    "city": "成都",
+    "query": "数据库事务隔离实现的源代码",
+    "answerable": false,
+    "kind": "out_of_corpus",
+    "id": "R59"
+  },
+  {
+    "city": "桂林",
+    "query": "未知编号ZXQ991景点的开放时间",
+    "answerable": false,
+    "kind": "out_of_corpus",
+    "id": "R60"
+  }
+]

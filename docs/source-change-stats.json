@@ -1,0 +1,316 @@
+{
+  "base_revision": "73240af9e768f923aecb0c710d118d7333c0cb6a",
+  "changed_files": 51,
+  "new_files": 25,
+  "added_lines": 2631,
+  "deleted_lines": 76,
+  "scope": "Cumulative main patch including tests; not a reuse-percentage measurement",
+  "files": [
+    {
+      "file": ".gitignore",
+      "added_lines": 3,
+      "deleted_lines": 1,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/app/main.py",
+      "added_lines": 19,
+      "deleted_lines": 1,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/app/routers/config.py",
+      "added_lines": 6,
+      "deleted_lines": 2,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/app/routers/health.py",
+      "added_lines": 4,
+      "deleted_lines": 2,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/app/routers/modify.py",
+      "added_lines": 2,
+      "deleted_lines": 2,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/app/services/cost_tracker.py",
+      "added_lines": 8,
+      "deleted_lines": 5,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/app/services/knowledge_service.py",
+      "added_lines": 5,
+      "deleted_lines": 0,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/app/services/model_config_service.py",
+      "added_lines": 24,
+      "deleted_lines": 7,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/app/services/user_knowledge_service.py",
+      "added_lines": 2,
+      "deleted_lines": 5,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/conftest.py",
+      "added_lines": 7,
+      "deleted_lines": 2,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_auth.py",
+      "added_lines": 1,
+      "deleted_lines": 1,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_model_config.py",
+      "added_lines": 10,
+      "deleted_lines": 4,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/frontend/index.html",
+      "added_lines": 2,
+      "deleted_lines": 1,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/frontend/src/App.vue",
+      "added_lines": 1,
+      "deleted_lines": 1,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/frontend/src/components/AppHeader.vue",
+      "added_lines": 8,
+      "deleted_lines": 4,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/frontend/src/components/TravelMap.vue",
+      "added_lines": 1,
+      "deleted_lines": 1,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/frontend/src/router/index.js",
+      "added_lines": 1,
+      "deleted_lines": 0,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/frontend/src/views/ConfigView.vue",
+      "added_lines": 5,
+      "deleted_lines": 1,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/frontend/src/views/SessionsView.vue",
+      "added_lines": 9,
+      "deleted_lines": 5,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/config/prompts.py",
+      "added_lines": 7,
+      "deleted_lines": 2,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/config/settings.py",
+      "added_lines": 27,
+      "deleted_lines": 11,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/graph/nodes.py",
+      "added_lines": 7,
+      "deleted_lines": 2,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tools/deep_analysis_tool.py",
+      "added_lines": 11,
+      "deleted_lines": 5,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tools/mcp_tools.py",
+      "added_lines": 10,
+      "deleted_lines": 5,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tools/rag_tool.py",
+      "added_lines": 5,
+      "deleted_lines": 5,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tools/resilient.py",
+      "added_lines": 1,
+      "deleted_lines": 1,
+      "new_file": false
+    },
+    {
+      "file": "aggentic_RAG/backend/app/routers/tripmind.py",
+      "added_lines": 202,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_amap_adapter.py",
+      "added_lines": 48,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_amap_retry.py",
+      "added_lines": 43,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_deepseek_provider.py",
+      "added_lines": 74,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_tripmind_adjustments.py",
+      "added_lines": 83,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_tripmind_contracts.py",
+      "added_lines": 77,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_tripmind_failure_scenarios.py",
+      "added_lines": 55,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_tripmind_llm.py",
+      "added_lines": 92,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_tripmind_providers.py",
+      "added_lines": 107,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_tripmind_rag_policy.py",
+      "added_lines": 39,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_tripmind_static.py",
+      "added_lines": 27,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_tripmind_storage_api.py",
+      "added_lines": 111,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/backend/tests/test_tripmind_workflow.py",
+      "added_lines": 147,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/frontend/src/views/TripMindView.vue",
+      "added_lines": 206,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tools/amap_adapter.py",
+      "added_lines": 109,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tools/embeddings.py",
+      "added_lines": 20,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tripmind/__init__.py",
+      "added_lines": 1,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tripmind/adjustments.py",
+      "added_lines": 43,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tripmind/editing.py",
+      "added_lines": 95,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tripmind/models.py",
+      "added_lines": 194,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tripmind/providers.py",
+      "added_lines": 155,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tripmind/rag_metadata.py",
+      "added_lines": 22,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tripmind/storage.py",
+      "added_lines": 118,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tripmind/validation.py",
+      "added_lines": 81,
+      "deleted_lines": 0,
+      "new_file": true
+    },
+    {
+      "file": "aggentic_RAG/travel_agent/tripmind/workflow.py",
+      "added_lines": 296,
+      "deleted_lines": 0,
+      "new_file": true
+    }
+  ]
+}

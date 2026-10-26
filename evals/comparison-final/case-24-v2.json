@@ -1,0 +1,695 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 6,
+  "usage": [
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 3.346,
+      "input_tokens": 930,
+      "output_tokens": 330,
+      "structured_valid": true
+    },
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 3.842,
+      "input_tokens": 1977,
+      "output_tokens": 422,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 2.808,
+      "input_tokens": 796,
+      "output_tokens": 244,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 3.355,
+      "input_tokens": 2744,
+      "output_tokens": 511,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "d2626861-edf4-4c30-ba04-dfc4fc1c3b88",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "重庆",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-29",
+      "travelers": 3,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 2
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "7ca4189f-00bd-5fe9-82ce-2d664aa7b6d2",
+            "poi_id": "B00178763W",
+            "name": "通远门城墙遗址公园",
+            "longitude": 106.567734,
+            "latitude": 29.555908,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "首站从通远门城墙遗址公园开始，契合历史文化主题；上午小雨中登城墙视野尚可，90分钟足够慢走一段城墙与门洞",
+            "references": [
+              "poi:57d83504ba8d32eb5b915e4e"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "35017b9e-0fa4-56ef-b20f-411441e9605f",
+            "poi_id": "B0LBYHIO08",
+            "name": "滨江公园",
+            "longitude": 106.568174,
+            "latitude": 29.549223,
+            "start_time": "11:04:00",
+            "end_time": "12:34:00",
+            "indoor": false,
+            "reason": "步行约14分钟并留15分钟缓冲后抵达滨江公园，沿江散步收尾，午后雨势变化时可随时缩短停留返回酒店",
+            "references": [
+              "poi:b9196e2af0c1076cf6b2df99"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B00178763W",
+            "to_poi_id": "B0LBYHIO08",
+            "mode": "walking",
+            "duration_minutes": 14,
+            "distance_meters": 995,
+            "source_id": "route:c753b653964314dee7f289e4",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "小雨",
+            "nightweather": "小雨",
+            "daytemp": "20",
+            "nighttemp": "16",
+            "daywind": "西南",
+            "nightwind": "西南",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "16.0"
+          },
+          "source_id": "weather:3a194c4b837624c7f0b81565"
+        },
+        "notes": [
+          "10月27-29日三天重庆均为小雨，白天20/18/20℃、夜间16℃左右，风力1-3级很小；行程全在预报覆盖范围内，无未知日期。三日持续小雨，历史文化景点多为室外步行（如古镇、老街、石刻类），建议优先安排有室内展馆/陈列馆可躲雨的点位，并随身带伞、防滑鞋，石板路湿滑需注意。",
+          "按每天2个活动、9:00-18:00步行节奏，建议把室外历史街区放在雨势相对弱的时段，中午安排室内博物馆或展馆避雨；三天雨型相近，不必刻意重排日期，但10月28日最凉（18℃），当天多安排室内停留。",
+          "步行交通遇连续小雨，单日步行距离建议控制在6-8公里以内，穿防水外套、备干袜子；三人体力与行李注意防潮，随身带塑料袋保护手机证件。",
+          "住宿建议选在历史文化片区附近、靠近轨道交通站点的位置，便于雨天缩短步行接驳、随时回酒店换衣休息；预订时确认可免费取消，以便按当天雨势灵活调整。",
+          "预算1万元（3人3天）含住宿与餐饮较宽裕，可留出一部分用于雨天打车短驳、室内展馆门票或讲解服务，提升体验而不必硬撑全程步行。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "970b005c-67db-5cad-93aa-d2efc1922f74",
+            "poi_id": "B0G1XDI8P4",
+            "name": "重庆十八梯传统风貌区",
+            "longitude": 106.573042,
+            "latitude": 29.551015,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00",
+            "indoor": false,
+            "reason": "当天最凉（约18℃）且持续小雨，把十八梯传统风貌区放在上午体力最好的时段，石板路湿滑需放慢脚步，多留30分钟",
+            "references": [
+              "poi:ecb95c408184e3e38ae05636"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "b5de4c0a-e2ed-52dd-9717-c87a621a0791",
+            "poi_id": "B00170L5D4",
+            "name": "人民解放纪念碑",
+            "longitude": 106.577034,
+            "latitude": 29.557204,
+            "start_time": "11:29:00",
+            "end_time": "12:59:00",
+            "indoor": false,
+            "reason": "步行约14分钟加15分钟缓冲后到解放碑，商圈室内店铺多，可边逛边避雨，午后结束后便于就近用餐与回酒店换衣",
+            "references": [
+              "poi:fc72c672707d28b7557b90d2"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0G1XDI8P4",
+            "to_poi_id": "B00170L5D4",
+            "mode": "walking",
+            "duration_minutes": 14,
+            "distance_meters": 997,
+            "source_id": "route:8b968ba465aa8235c43fa85e",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "小雨",
+            "nightweather": "小雨",
+            "daytemp": "18",
+            "nighttemp": "16",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "18.0",
+            "nighttemp_float": "16.0"
+          },
+          "source_id": "weather:3a194c4b837624c7f0b81565"
+        },
+        "notes": [
+          "10月27-29日三天重庆均为小雨，白天20/18/20℃、夜间16℃左右，风力1-3级很小；行程全在预报覆盖范围内，无未知日期。三日持续小雨，历史文化景点多为室外步行（如古镇、老街、石刻类），建议优先安排有室内展馆/陈列馆可躲雨的点位，并随身带伞、防滑鞋，石板路湿滑需注意。",
+          "按每天2个活动、9:00-18:00步行节奏，建议把室外历史街区放在雨势相对弱的时段，中午安排室内博物馆或展馆避雨；三天雨型相近，不必刻意重排日期，但10月28日最凉（18℃），当天多安排室内停留。",
+          "步行交通遇连续小雨，单日步行距离建议控制在6-8公里以内，穿防水外套、备干袜子；三人体力与行李注意防潮，随身带塑料袋保护手机证件。",
+          "住宿建议选在历史文化片区附近、靠近轨道交通站点的位置，便于雨天缩短步行接驳、随时回酒店换衣休息；预订时确认可免费取消，以便按当天雨势灵活调整。",
+          "预算1万元（3人3天）含住宿与餐饮较宽裕，可留出一部分用于雨天打车短驳、室内展馆门票或讲解服务，提升体验而不必硬撑全程步行。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "activities": [
+          {
+            "activity_id": "678be072-16ae-5e2f-a747-9675b6c50473",
+            "poi_id": "B00170COA9",
+            "name": "魁星楼",
+            "longitude": 106.573618,
+            "latitude": 29.560258,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "先到魁星楼感受山城立体街巷，上午人流较少，雨天台阶湿滑注意慢行，90分钟含拍照与短休",
+            "references": [
+              "poi:03ec555cd4163fb29d9b66e9"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "bbdb93aa-a1ee-5aa9-9e40-3bc0279f7a57",
+            "poi_id": "B0IU1S0WOT",
+            "name": "江北嘴江滩公园",
+            "longitude": 106.57564,
+            "latitude": 29.567497,
+            "start_time": "11:21:00",
+            "end_time": "13:21:00",
+            "indoor": false,
+            "reason": "步行约36分钟加15分钟缓冲后到江北嘴江滩公园，作为三日收尾留足2小时；江边风大且小雨，需防水外套，若雨势加大可提前结束",
+            "references": [
+              "poi:e1833f88fee157137c34a97e"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B00170COA9",
+            "to_poi_id": "B0IU1S0WOT",
+            "mode": "walking",
+            "duration_minutes": 36,
+            "distance_meters": 2673,
+            "source_id": "route:e1085d5adee30e4454e806bc",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-29",
+            "week": "4",
+            "dayweather": "小雨",
+            "nightweather": "多云",
+            "daytemp": "20",
+            "nighttemp": "16",
+            "daywind": "西",
+            "nightwind": "西",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "16.0"
+          },
+          "source_id": "weather:3a194c4b837624c7f0b81565"
+        },
+        "notes": [
+          "10月27-29日三天重庆均为小雨，白天20/18/20℃、夜间16℃左右，风力1-3级很小；行程全在预报覆盖范围内，无未知日期。三日持续小雨，历史文化景点多为室外步行（如古镇、老街、石刻类），建议优先安排有室内展馆/陈列馆可躲雨的点位，并随身带伞、防滑鞋，石板路湿滑需注意。",
+          "按每天2个活动、9:00-18:00步行节奏，建议把室外历史街区放在雨势相对弱的时段，中午安排室内博物馆或展馆避雨；三天雨型相近，不必刻意重排日期，但10月28日最凉（18℃），当天多安排室内停留。",
+          "步行交通遇连续小雨，单日步行距离建议控制在6-8公里以内，穿防水外套、备干袜子；三人体力与行李注意防潮，随身带塑料袋保护手机证件。",
+          "住宿建议选在历史文化片区附近、靠近轨道交通站点的位置，便于雨天缩短步行接驳、随时回酒店换衣休息；预订时确认可免费取消，以便按当天雨势灵活调整。",
+          "预算1万元（3人3天）含住宿与餐饮较宽裕，可留出一部分用于雨天打车短驳、室内展馆门票或讲解服务，提升体验而不必硬撑全程步行。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "315",
+          "estimated_max": "540",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "400",
+          "estimated_max": "720",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "135",
+          "estimated_max": "270",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "1440",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "850",
+      "estimated_max": "2970",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "总估算850–2970元远低于1万元预算，余量充足，可优先把弹性放在门票与住宿升级上，而非压缩餐饮。",
+        "门票区间0–1440元跨度最大且未核实真实票价，历史文化类景点常有联票或免费开放日，建议出行前逐个核实票价与预约要求，并单独预留约1500元缓冲。",
+        "3人住宿按2人一间估算需1间房加1人，实际可能需加床或开两间，房价未查询，建议按每晚上浮30%–50%预留并提前确认加床政策。",
+        "行程以步行为主，市内交通预留135–270元可保留作为打车/轨道交通兜底，重庆地形起伏大、坡道台阶多，建议安排时减少景点间长距离步行。",
+        "往返重庆的大交通与购物不在估算范围内，请另行预算；整体建议在估算上限2970元之外再留20%–30%不可预见费。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:ecb95c408184e3e38ae05636",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:22:55.299884Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0G1XDI8P4",
+          "name": "重庆十八梯传统风貌区",
+          "longitude": 106.573042,
+          "latitude": 29.551015,
+          "address": "中兴路1号(较场口地铁站出入口旁)",
+          "indoor": false,
+          "source_id": "poi:ecb95c408184e3e38ae05636",
+          "city": "重庆市渝中区"
+        }
+      },
+      {
+        "source_id": "poi:03ec555cd4163fb29d9b66e9",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:22:55.299884Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00170COA9",
+          "name": "魁星楼",
+          "longitude": 106.573618,
+          "latitude": 29.560258,
+          "address": "临江门大唐广场17号(临江门地铁站2号口步行220米)",
+          "indoor": false,
+          "source_id": "poi:03ec555cd4163fb29d9b66e9",
+          "city": "重庆市渝中区"
+        }
+      },
+      {
+        "source_id": "poi:fc72c672707d28b7557b90d2",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:22:55.357939Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00170L5D4",
+          "name": "人民解放纪念碑",
+          "longitude": 106.577034,
+          "latitude": 29.557204,
+          "address": "邹容路133号",
+          "indoor": false,
+          "source_id": "poi:fc72c672707d28b7557b90d2",
+          "city": "重庆市渝中区"
+        }
+      },
+      {
+        "source_id": "poi:e1833f88fee157137c34a97e",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:22:57.083439Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0IU1S0WOT",
+          "name": "江北嘴江滩公园",
+          "longitude": 106.57564,
+          "latitude": 29.567497,
+          "address": "金沙门路与桂花街交叉口东南120米",
+          "indoor": false,
+          "source_id": "poi:e1833f88fee157137c34a97e",
+          "city": "重庆市两江新区"
+        }
+      },
+      {
+        "source_id": "poi:57d83504ba8d32eb5b915e4e",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:22:57.083439Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00178763W",
+          "name": "通远门城墙遗址公园",
+          "longitude": 106.567734,
+          "latitude": 29.555908,
+          "address": "金汤街53号(七星岗地铁站1号口步行430米)",
+          "indoor": false,
+          "source_id": "poi:57d83504ba8d32eb5b915e4e",
+          "city": "重庆市渝中区"
+        }
+      },
+      {
+        "source_id": "poi:b9196e2af0c1076cf6b2df99",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:22:57.083439Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0LBYHIO08",
+          "name": "滨江公园",
+          "longitude": 106.568174,
+          "latitude": 29.549223,
+          "address": "长江滨江路230号",
+          "indoor": false,
+          "source_id": "poi:b9196e2af0c1076cf6b2df99",
+          "city": "重庆市渝中区"
+        }
+      },
+      {
+        "source_id": "guide:b827d6857db2542987bf703c",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/09_%E9%87%8D%E5%BA%86%E6%97%85%E6%B8%B8%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:22:57.452372Z",
+        "valid_until": null,
+        "fields": {
+          "city": "重庆",
+          "title": "09_重庆旅游攻略.md",
+          "text": "# 重庆旅游攻略\n\n## 景点介绍\n重庆是著名的山城、雾都、火锅之都。独特的地形造就了\"轻轨穿楼\"、\"洪崖洞吊脚楼\"等网红景观。夜景与香港维多利亚港、上海外滩并称中国三大夜景。\n\n## 主要景点\n- 洪崖洞：免费（夜景最美，晚上7-10点）\n- 解放碑步行街：免费（重庆地标）\n- 磁器口古镇：免费（千年古镇，小吃街）\n- 长江索道：单程20元，往返30元\n- 李子坝轻轨穿楼：免费（2号线李子坝站）\n- 武隆天生三桥：95元/人（世界自然遗产，车程约3小时）\n- 大足石刻：115元/人（世界文化遗产，车程约2小时）\n\n## 推荐路线\n三日游：\n- Day1：解放碑→洪崖洞→长江索道→南滨路夜景\n- Day2：磁器口→李子坝→鹅岭二厂→观音桥\n- Day3：武隆天生三桥一日游\n\n## 交通\n- 重庆江北机场→市区：地铁3号线/10号线，约40分钟\n- 市内交通：地铁+步行为主，重庆地形复杂导航可能不准\n- 建议用高德地图而非百度地图（重庆定位更准）",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "guide:9b7816ceeb29db083bdf5186",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/09_%E9%87%8D%E5%BA%86%E6%97%85%E6%B8%B8%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:22:57.452372Z",
+        "valid_until": null,
+        "fields": {
+          "city": "重庆",
+          "title": "09_重庆旅游攻略.md",
+          "text": "## 美食推荐（重点！）\n- 火锅：佩姐老火锅、周师兄大刀腰片、赵二火锅\n- 小面：花市豌杂面、板凳面庄\n- 酸辣粉：好又来酸辣粉\n- 烤鱼：万州烤鱼\n- 江湖菜：辣子鸡、毛血旺、水煮鱼\n- 特色：山城小汤圆、糍粑、凉虾\n\n## 住宿建议\n- 解放碑/洪崖洞附近：交通方便，夜景好\n- 南岸区南滨路：对看渝中半岛夜景\n- 价格：150-500元/晚\n\n## 注意事项\n- 重庆地形复杂，问路比导航更靠谱\n- 夏季极热（40℃+），建议春秋季前往\n- 火锅很辣，不能吃辣请提前说明要鸳鸯锅",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:3a194c4b837624c7f0b81565",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:22:57.448368Z",
+        "valid_until": null,
+        "fields": {
+          "city": "重庆",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "小雨",
+              "nightweather": "小雨",
+              "daytemp": "22",
+              "nighttemp": "17",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "22.0",
+              "nighttemp_float": "17.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "小雨",
+              "nightweather": "小雨",
+              "daytemp": "20",
+              "nighttemp": "16",
+              "daywind": "西南",
+              "nightwind": "西南",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "16.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "小雨",
+              "nightweather": "小雨",
+              "daytemp": "18",
+              "nighttemp": "16",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "18.0",
+              "nighttemp_float": "16.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "小雨",
+              "nightweather": "多云",
+              "daytemp": "20",
+              "nighttemp": "16",
+              "daywind": "西",
+              "nightwind": "西",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "16.0"
+            }
+          }
+        }
+      },
+      {
+        "source_id": "route:c753b653964314dee7f289e4",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:23:00.295391Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B00178763W",
+          "to_poi_id": "B0LBYHIO08",
+          "mode": "walking",
+          "duration_minutes": 14,
+          "distance_meters": 995,
+          "source_id": "route:c753b653964314dee7f289e4",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:8b968ba465aa8235c43fa85e",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:23:07.860439Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0G1XDI8P4",
+          "to_poi_id": "B00170L5D4",
+          "mode": "walking",
+          "duration_minutes": 14,
+          "distance_meters": 997,
+          "source_id": "route:8b968ba465aa8235c43fa85e",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:e1085d5adee30e4454e806bc",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:23:02.569942Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B00170COA9",
+          "to_poi_id": "B0IU1S0WOT",
+          "mode": "walking",
+          "duration_minutes": 36,
+          "distance_meters": 2673,
+          "source_id": "route:e1085d5adee30e4454e806bc",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:24:13.329752Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 3.844
+      },
+      {
+        "node": "weather",
+        "seconds": 3.346
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 2.81,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.001
+      },
+      {
+        "node": "planner",
+        "seconds": 3.358
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 6,
+        "model_usage": [
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 3.346,
+            "input_tokens": 930,
+            "output_tokens": 330,
+            "structured_valid": true
+          },
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 3.842,
+            "input_tokens": 1977,
+            "output_tokens": 422,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 2.808,
+            "input_tokens": 796,
+            "output_tokens": 244,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 3.355,
+            "input_tokens": 2744,
+            "output_tokens": 511,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 24,
+  "version": "v2",
+  "request": {
+    "destination": "重庆",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-29",
+    "travelers": 3,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 2
+  },
+  "snapshot_sha256": "c1d3ec268f2529329dcde330ba4cbc6517f41f97a04a465cb8cef2590b48ffef",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "seconds": 10.018
+}

@@ -1,0 +1,683 @@
+{
+  "completed": true,
+  "native_structured": true,
+  "hard_rules": true,
+  "tool_requests": 6,
+  "usage": [
+    {
+      "role": "weather",
+      "attempt": 1,
+      "seconds": 2.76,
+      "input_tokens": 930,
+      "output_tokens": 297,
+      "structured_valid": true
+    },
+    {
+      "role": "attraction",
+      "attempt": 1,
+      "seconds": 2.786,
+      "input_tokens": 1591,
+      "output_tokens": 330,
+      "structured_valid": true
+    },
+    {
+      "role": "budget",
+      "attempt": 1,
+      "seconds": 3.249,
+      "input_tokens": 796,
+      "output_tokens": 363,
+      "structured_valid": true
+    },
+    {
+      "role": "planner",
+      "attempt": 1,
+      "seconds": 2.949,
+      "input_tokens": 2801,
+      "output_tokens": 463,
+      "structured_valid": true
+    }
+  ],
+  "plan": {
+    "plan_id": "577d2be0-0731-4e7d-aa72-f00d68332b6b",
+    "version": 1,
+    "workflow_version": "v2",
+    "request": {
+      "destination": "上海",
+      "origin": "",
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-29",
+      "travelers": 3,
+      "budget": "10000",
+      "currency": "CNY",
+      "preferences": [
+        "历史文化"
+      ],
+      "transport": "walking",
+      "needs_lodging": true,
+      "indoor_only": false,
+      "daily_start": "09:00:00",
+      "daily_end": "18:00:00",
+      "activities_per_day": 2
+    },
+    "days": [
+      {
+        "date": "2026-10-27",
+        "activities": [
+          {
+            "activity_id": "678bb66b-0eb0-5659-98fb-e47624c1b818",
+            "poi_id": "B001535BBC",
+            "name": "上海博物馆(人民广场馆)",
+            "longitude": 121.47548,
+            "latitude": 31.228231,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00",
+            "indoor": true,
+            "reason": "上午精力最集中时段深度参观上海博物馆历史文化常设展，室内不受天气影响；结束留出步行与缓冲时间",
+            "references": [
+              "poi:38b56e436ca5f5c885d6f356"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "1d983cec-fc89-5a1b-aa22-c84322726441",
+            "poi_id": "B00157917M",
+            "name": "上海人民广场",
+            "longitude": 121.475213,
+            "latitude": 31.228827,
+            "start_time": "11:20:00",
+            "end_time": "12:50:00",
+            "indoor": false,
+            "reason": "从博物馆步行约5分钟即达，加15分钟缓冲；午后在人民广场周边缓步游览，与历史文化主题呼应",
+            "references": [
+              "poi:f5d4220f23c5188607f97dd9"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B001535BBC",
+            "to_poi_id": "B00157917M",
+            "mode": "walking",
+            "duration_minutes": 5,
+            "distance_meters": 336,
+            "source_id": "route:4245b35fdc0455c076a2cd73",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-27",
+            "week": "2",
+            "dayweather": "阴",
+            "nightweather": "晴",
+            "daytemp": "20",
+            "nighttemp": "13",
+            "daywind": "北",
+            "nightwind": "北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "13.0"
+          },
+          "source_id": "weather:a7f78b69ec18efa033379afd"
+        },
+        "notes": [
+          "行程三天（10/27–10/29）均有实际预报：27日阴转晴、20/13℃；28日阴、20/16℃；29日小雨、20/16℃，风力均1-3级、无强风风险。10/26及10/30以后天气未知，请勿据此安排。",
+          "10/27–10/28为阴天无雨，适合步行串联历史文化景点（如外滩、豫园老城厢、武康路一带），每日9:00–18:00安排2处，午后偏暖、早晚13–16℃需加薄外套。",
+          "10/29小雨且全天20/16℃，建议把当天改为室内为主的博物馆/纪念馆类历史文化场馆，并备雨伞、防滑鞋；步行距离控制在室内或短程接驳，避免长时间露天排队。",
+          "三天温差不大但夜间13–16℃，住宿建议选市中心地铁/步行可达区域，便于雨天缩短通勤；三人预算1万元较宽松，可优先保证位置而非星级。",
+          "出发前一日再核对最新预报，尤其29日降雨强度与10/26、10/30等未覆盖日期，若预报变化需重新调整户外/室内安排。",
+          "第2项活动已按实际路线时长、每日时段与15分钟缓冲调整时间",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "activities": [
+          {
+            "activity_id": "d31172ee-b688-54ce-a7f1-7be9d01f08c5",
+            "poi_id": "B0FFG188OL",
+            "name": "延中广场公园",
+            "longitude": 121.475074,
+            "latitude": 31.225564,
+            "start_time": "09:00:00",
+            "end_time": "10:30:00",
+            "indoor": false,
+            "reason": "上午先在延中广场公园步行游览，感受一大会址周边街区氛围，为随后参观历史博物馆做背景铺垫",
+            "references": [
+              "poi:510967f898583e0babc00549"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "c0a5990d-c99f-564a-b4db-5c83abf042e5",
+            "poi_id": "B0FFI2885X",
+            "name": "上海市历史博物馆",
+            "longitude": 121.470891,
+            "latitude": 31.230594,
+            "start_time": "11:00:00",
+            "end_time": "13:00:00",
+            "indoor": true,
+            "reason": "步行约13分钟并预留15分钟缓冲后抵达；午后在室内系统了解上海城市历史，阴天步行衔接舒适",
+            "references": [
+              "poi:e382012b60677c94fc867a49"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B0FFG188OL",
+            "to_poi_id": "B0FFI2885X",
+            "mode": "walking",
+            "duration_minutes": 13,
+            "distance_meters": 908,
+            "source_id": "route:24df02014b304bcf11051a64",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-28",
+            "week": "3",
+            "dayweather": "阴",
+            "nightweather": "阴",
+            "daytemp": "20",
+            "nighttemp": "16",
+            "daywind": "东北",
+            "nightwind": "东北",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "16.0"
+          },
+          "source_id": "weather:a7f78b69ec18efa033379afd"
+        },
+        "notes": [
+          "行程三天（10/27–10/29）均有实际预报：27日阴转晴、20/13℃；28日阴、20/16℃；29日小雨、20/16℃，风力均1-3级、无强风风险。10/26及10/30以后天气未知，请勿据此安排。",
+          "10/27–10/28为阴天无雨，适合步行串联历史文化景点（如外滩、豫园老城厢、武康路一带），每日9:00–18:00安排2处，午后偏暖、早晚13–16℃需加薄外套。",
+          "10/29小雨且全天20/16℃，建议把当天改为室内为主的博物馆/纪念馆类历史文化场馆，并备雨伞、防滑鞋；步行距离控制在室内或短程接驳，避免长时间露天排队。",
+          "三天温差不大但夜间13–16℃，住宿建议选市中心地铁/步行可达区域，便于雨天缩短通勤；三人预算1万元较宽松，可优先保证位置而非星级。",
+          "出发前一日再核对最新预报，尤其29日降雨强度与10/26、10/30等未覆盖日期，若预报变化需重新调整户外/室内安排。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "activities": [
+          {
+            "activity_id": "d79fb0b6-6195-57cf-84e9-3657016853ff",
+            "poi_id": "B00155MCE5",
+            "name": "人民公园-相亲角",
+            "longitude": 121.472643,
+            "latitude": 31.232249,
+            "start_time": "09:00:00",
+            "end_time": "10:00:00",
+            "indoor": false,
+            "reason": "小雨天缩短露天停留，仅上午安排1小时轻量游览人民公园相亲角，体验本地市井文化，随后转入室内避雨",
+            "references": [
+              "poi:345e46d5668e8d9bf02aa511"
+            ],
+            "opening_hours_status": "unverified"
+          },
+          {
+            "activity_id": "c0e11764-2dfa-5674-9632-a7d8965c5174",
+            "poi_id": "B0HRMZI3IU",
+            "name": "上海体育博物馆",
+            "longitude": 121.471965,
+            "latitude": 31.233853,
+            "start_time": "10:20:00",
+            "end_time": "12:20:00",
+            "indoor": true,
+            "reason": "步行约5分钟加15分钟缓冲后进入室内场馆，雨天以室内参观为主，了解上海体育历史脉络",
+            "references": [
+              "poi:e1f6fc9411f55cbd313df6da"
+            ],
+            "opening_hours_status": "unverified"
+          }
+        ],
+        "transfers": [
+          {
+            "from_poi_id": "B00155MCE5",
+            "to_poi_id": "B0HRMZI3IU",
+            "mode": "walking",
+            "duration_minutes": 5,
+            "distance_meters": 332,
+            "source_id": "route:6fd4d80c0c481f43bde50190",
+            "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+          }
+        ],
+        "weather": {
+          "status": "forecast",
+          "data": {
+            "date": "2026-10-29",
+            "week": "4",
+            "dayweather": "小雨",
+            "nightweather": "小雨",
+            "daytemp": "20",
+            "nighttemp": "16",
+            "daywind": "西南",
+            "nightwind": "西南",
+            "daypower": "1-3",
+            "nightpower": "1-3",
+            "daytemp_float": "20.0",
+            "nighttemp_float": "16.0"
+          },
+          "source_id": "weather:a7f78b69ec18efa033379afd"
+        },
+        "notes": [
+          "行程三天（10/27–10/29）均有实际预报：27日阴转晴、20/13℃；28日阴、20/16℃；29日小雨、20/16℃，风力均1-3级、无强风风险。10/26及10/30以后天气未知，请勿据此安排。",
+          "10/27–10/28为阴天无雨，适合步行串联历史文化景点（如外滩、豫园老城厢、武康路一带），每日9:00–18:00安排2处，午后偏暖、早晚13–16℃需加薄外套。",
+          "10/29小雨且全天20/16℃，建议把当天改为室内为主的博物馆/纪念馆类历史文化场馆，并备雨伞、防滑鞋；步行距离控制在室内或短程接驳，避免长时间露天排队。",
+          "三天温差不大但夜间13–16℃，住宿建议选市中心地铁/步行可达区域，便于雨天缩短通勤；三人预算1万元较宽松，可优先保证位置而非星级。",
+          "出发前一日再核对最新预报，尤其29日降雨强度与10/26、10/30等未覆盖日期，若预报变化需重新调整户外/室内安排。",
+          "营业时间与预约规则尚未核实；餐饮和休息时间请保留弹性"
+        ]
+      }
+    ],
+    "costs": {
+      "items": [
+        {
+          "category": "food",
+          "estimated_min": "315",
+          "estimated_max": "540",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每人每天35–60元预留餐饮，未查询真实餐价"
+        },
+        {
+          "category": "lodging",
+          "estimated_min": "400",
+          "estimated_max": "720",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "按每间每晚100–180元估算，2人一间；真实房价未查询"
+        },
+        {
+          "category": "local_transport",
+          "estimated_min": "135",
+          "estimated_max": "270",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "市内交通预留，非实时报价；驾车按每人每天最高60元预留"
+        },
+        {
+          "category": "tickets",
+          "estimated_min": "0",
+          "estimated_max": "1440",
+          "currency": "CNY",
+          "basis": "planning_assumption",
+          "assumptions": "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"
+        }
+      ],
+      "estimated_min": "850",
+      "estimated_max": "2970",
+      "currency": "CNY",
+      "scope": "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物",
+      "recommendations": [
+        "预算10000元对3人3天2晚的历史文化行程相当宽裕：程序估算区间为850–2970元（仅含餐饮、住宿、市内交通、门票），剩余额度可优先用于提升住宿位置（靠近外滩、豫园等历史片区以减少步行距离）和增加1–2处付费深度讲解或展馆。",
+        "住宿是本次最大不确定项：估算按每间每晚100–180元、2人一间计（3人需1–2间），上海该价位多对应青旅或远郊经济型；若希望住在市中心历史街区，建议把住宿预算上限提高到每晚300–500元区间，并提前核实真实房价与是否含早。",
+        "门票估算区间0–1440元跨度极大，历史文化类景点（如博物馆、豫园、历史建筑）常有免费预约制或分时票，务必在出发前逐项核实是否需预约、是否收费及是否有优惠票，避免按上限或下限做刚性假设。",
+        "全程步行方案下，3天2晚建议把景点集中在同一片区（如外滩—南京东路—豫园一带），每天2个活动、9:00–18:00的时间窗较宽松；同时预留100–200元市内交通作为雨天或疲劳时的地铁/打车备用，不视为已确认费用。",
+        "建议额外预留总预算的10%–15%（约1000–1500元）作为未核实费用与突发支出缓冲，并注意上述估算不含往返上海的大交通和购物，需另行单独核算。"
+      ]
+    },
+    "references": [
+      {
+        "source_id": "poi:f5d4220f23c5188607f97dd9",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:15:20.602145Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00157917M",
+          "name": "上海人民广场",
+          "longitude": 121.475213,
+          "latitude": 31.228827,
+          "address": "人民大道185号",
+          "indoor": false,
+          "source_id": "poi:f5d4220f23c5188607f97dd9",
+          "city": "上海市黄浦区"
+        }
+      },
+      {
+        "source_id": "poi:38b56e436ca5f5c885d6f356",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:15:19.810219Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B001535BBC",
+          "name": "上海博物馆(人民广场馆)",
+          "longitude": 121.47548,
+          "latitude": 31.228231,
+          "address": "人民大道201号",
+          "indoor": true,
+          "source_id": "poi:38b56e436ca5f5c885d6f356",
+          "city": "上海市黄浦区"
+        }
+      },
+      {
+        "source_id": "poi:510967f898583e0babc00549",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:15:19.801208Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFG188OL",
+          "name": "延中广场公园",
+          "longitude": 121.475074,
+          "latitude": 31.225564,
+          "address": "一大会址·黄陂南路地铁站5号口步行130米",
+          "indoor": false,
+          "source_id": "poi:510967f898583e0babc00549",
+          "city": "上海市黄浦区"
+        }
+      },
+      {
+        "source_id": "poi:345e46d5668e8d9bf02aa511",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:15:19.801208Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B00155MCE5",
+          "name": "人民公园-相亲角",
+          "longitude": 121.472643,
+          "latitude": 31.232249,
+          "address": "南京西路75号人民公园内(近黄陂北路)",
+          "indoor": false,
+          "source_id": "poi:345e46d5668e8d9bf02aa511",
+          "city": "上海市黄浦区"
+        }
+      },
+      {
+        "source_id": "poi:e382012b60677c94fc867a49",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:15:19.810219Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0FFI2885X",
+          "name": "上海市历史博物馆",
+          "longitude": 121.470891,
+          "latitude": 31.230594,
+          "address": "南京西路325号(人民广场地铁站11号口步行200米)",
+          "indoor": true,
+          "source_id": "poi:e382012b60677c94fc867a49",
+          "city": "上海市黄浦区"
+        }
+      },
+      {
+        "source_id": "poi:e1f6fc9411f55cbd313df6da",
+        "source_type": "poi",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/place/text",
+        "retrieved_at": "2026-10-26T09:15:19.810219Z",
+        "valid_until": null,
+        "fields": {
+          "poi_id": "B0HRMZI3IU",
+          "name": "上海体育博物馆",
+          "longitude": 121.471965,
+          "latitude": 31.233853,
+          "address": "南京西路150号(人民广场地铁站10号口步行170米)",
+          "indoor": true,
+          "source_id": "poi:e1f6fc9411f55cbd313df6da",
+          "city": "上海市黄浦区"
+        }
+      },
+      {
+        "source_id": "guide:6dcafb1d16f88b4e5d136407",
+        "source_type": "local_guide",
+        "provider": "local_rag",
+        "source_url": "https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/02_%E4%B8%8A%E6%B5%B7%E5%A4%96%E6%BB%A9%E6%94%BB%E7%95%A5.md",
+        "retrieved_at": "2026-10-26T09:15:20.972267Z",
+        "valid_until": null,
+        "fields": {
+          "city": "上海",
+          "title": "02_上海外滩攻略.md",
+          "text": "# 上海外滩旅游攻略\n\n## 景点介绍\n外滩是上海最具标志性的景点，全长1.5公里，西侧是52栋风格各异的古典复兴大楼，东侧是浦东陆家嘴天际线。夜晚灯光璀璨，是观赏上海夜景的最佳地点。\n\n## 最佳游览时间\n- 傍晚17:00-19:00：日落时分，可同时欣赏日景和夜景\n- 夜间19:00-21:00：灯光全开，浦东天际线最为壮观\n- 建议游览时长：1-2小时\n\n## 周边景点\n- 南京路步行街（步行5分钟）\n- 豫园/城隍庙（步行15分钟）\n- 东方明珠塔（过江步行或地铁2号线）\n- 上海中心大厦观光厅（118层，门票180元）\n\n## 交通\n- 地铁2号线、10号线南京东路站出，步行约10分钟\n- 地铁10号线豫园站出，步行约15分钟\n\n## 美食推荐\n- 南京路步行街：沈大成（糕点）、真老大房（鲜肉月饼）\n- 外滩附近：老正兴（本帮菜）、和平饭店下午茶\n- 城隍庙：南翔馒头店（小笼包）、绿波廊（本帮点心）\n\n## 注意事项\n- 节假日人流量极大，建议错峰出行\n- 外滩风大，秋冬季节注意保暖\n- 可乘坐黄浦江游船（100-150元/人）从水上欣赏两岸风光",
+          "freshness": "未核实发布日期，价格和开放时间待确认"
+        }
+      },
+      {
+        "source_id": "weather:a7f78b69ec18efa033379afd",
+        "source_type": "weather",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/weather/weatherInfo",
+        "retrieved_at": "2026-10-26T09:15:20.968763Z",
+        "valid_until": null,
+        "fields": {
+          "city": "上海",
+          "forecasts": {
+            "2026-10-26": {
+              "date": "2026-10-26",
+              "week": "1",
+              "dayweather": "多云",
+              "nightweather": "多云",
+              "daytemp": "23",
+              "nighttemp": "15",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "23.0",
+              "nighttemp_float": "15.0"
+            },
+            "2026-10-27": {
+              "date": "2026-10-27",
+              "week": "2",
+              "dayweather": "阴",
+              "nightweather": "晴",
+              "daytemp": "20",
+              "nighttemp": "13",
+              "daywind": "北",
+              "nightwind": "北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "13.0"
+            },
+            "2026-10-28": {
+              "date": "2026-10-28",
+              "week": "3",
+              "dayweather": "阴",
+              "nightweather": "阴",
+              "daytemp": "20",
+              "nighttemp": "16",
+              "daywind": "东北",
+              "nightwind": "东北",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "16.0"
+            },
+            "2026-10-29": {
+              "date": "2026-10-29",
+              "week": "4",
+              "dayweather": "小雨",
+              "nightweather": "小雨",
+              "daytemp": "20",
+              "nighttemp": "16",
+              "daywind": "西南",
+              "nightwind": "西南",
+              "daypower": "1-3",
+              "nightpower": "1-3",
+              "daytemp_float": "20.0",
+              "nighttemp_float": "16.0"
+            }
+          }
+        }
+      },
+      {
+        "source_id": "route:4245b35fdc0455c076a2cd73",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:15:24.443806Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B001535BBC",
+          "to_poi_id": "B00157917M",
+          "mode": "walking",
+          "duration_minutes": 5,
+          "distance_meters": 336,
+          "source_id": "route:4245b35fdc0455c076a2cd73",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:24df02014b304bcf11051a64",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:15:31.767680Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B0FFG188OL",
+          "to_poi_id": "B0FFI2885X",
+          "mode": "walking",
+          "duration_minutes": 13,
+          "distance_meters": 908,
+          "source_id": "route:24df02014b304bcf11051a64",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      },
+      {
+        "source_id": "route:6fd4d80c0c481f43bde50190",
+        "source_type": "route",
+        "provider": "amap",
+        "source_url": "https://restapi.amap.com/v3/direction/walking",
+        "retrieved_at": "2026-10-26T09:15:29.471380Z",
+        "valid_until": null,
+        "fields": {
+          "from_poi_id": "B00155MCE5",
+          "to_poi_id": "B0HRMZI3IU",
+          "mode": "walking",
+          "duration_minutes": 5,
+          "distance_meters": 332,
+          "source_id": "route:6fd4d80c0c481f43bde50190",
+          "note": "地图服务时长为查询时估计，实际出行请预留缓冲"
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "issues": [],
+      "warnings": [
+        "所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实",
+        "预算范围不含往返目的地的大交通和购物"
+      ]
+    },
+    "created_at": "2026-10-26T09:32:58.236992Z",
+    "change_summary": "首次生成",
+    "trace": [
+      {
+        "node": "coordinator",
+        "seconds": 0.0
+      },
+      {
+        "node": "attraction",
+        "seconds": 2.787
+      },
+      {
+        "node": "weather",
+        "seconds": 2.761
+      },
+      {
+        "node": "collector",
+        "seconds": 0.0
+      },
+      {
+        "node": "budget",
+        "seconds": 3.251,
+        "advice_status": "model"
+      },
+      {
+        "node": "route",
+        "seconds": 0.001
+      },
+      {
+        "node": "planner",
+        "seconds": 2.952
+      },
+      {
+        "node": "validator",
+        "seconds": 0.0,
+        "passed": true,
+        "issue_codes": []
+      },
+      {
+        "model_calls": 4,
+        "tool_calls": 6,
+        "model_usage": [
+          {
+            "role": "weather",
+            "attempt": 1,
+            "seconds": 2.76,
+            "input_tokens": 930,
+            "output_tokens": 297,
+            "structured_valid": true
+          },
+          {
+            "role": "attraction",
+            "attempt": 1,
+            "seconds": 2.786,
+            "input_tokens": 1591,
+            "output_tokens": 330,
+            "structured_valid": true
+          },
+          {
+            "role": "budget",
+            "attempt": 1,
+            "seconds": 3.249,
+            "input_tokens": 796,
+            "output_tokens": 363,
+            "structured_valid": true
+          },
+          {
+            "role": "planner",
+            "attempt": 1,
+            "seconds": 2.949,
+            "input_tokens": 2801,
+            "output_tokens": 463,
+            "structured_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "case": 9,
+  "version": "v2",
+  "request": {
+    "destination": "上海",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-29",
+    "travelers": 3,
+    "budget": "10000",
+    "currency": "CNY",
+    "preferences": [
+      "历史文化"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "daily_start": "09:00:00",
+    "daily_end": "18:00:00",
+    "activities_per_day": 2
+  },
+  "snapshot_sha256": "8132dd5d973fbe2feae8fd064f3e8255cb7701cf6bfd851a3becc31c53f3161a",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "protocol": "native-api-prefill-2",
+  "seconds": 8.996
+}

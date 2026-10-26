@@ -8,3 +8,5 @@ __pycache__/
 .playwright-cli/
 output/
 
+
+.coverage

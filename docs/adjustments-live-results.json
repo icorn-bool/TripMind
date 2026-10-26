@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-10-26T09:35:54.034753+00:00",
+  "passed": true,
+  "natural_budget_and_lodging_adjustment": true,
+  "days_preserved_on_cost_change": true,
+  "natural_date_shift": true,
+  "activities_and_routes_preserved": true,
+  "weather_refreshed_without_fabrication": true,
+  "insufficient_budget_rejected_without_new_version": true,
+  "restore_to_original_request_and_days": true,
+  "final_version": 4,
+  "model_and_maps": "real"
+}
