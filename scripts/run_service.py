@@ -19,6 +19,9 @@ else:
 os.chdir(project)
 from dotenv import load_dotenv
 load_dotenv(project / ("backend/.env" if name.startswith("travel-agent-") else ".env"), override=True)
+if name.startswith("main-"):
+    load_dotenv(ROOT / ".env", override=True)
+    os.environ.setdefault("EMBEDDING_CACHE_DIR", str(ROOT / "runtime/embedding-models"))
 
 if name == "main-api":
     sys.path[:0] = [str(project / "backend"), str(project)]

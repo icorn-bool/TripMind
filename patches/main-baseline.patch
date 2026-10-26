@@ -1,3 +1,193 @@
+diff --git a/.gitignore b/.gitignore
+index 30e9c03..7b0fcc1 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -201,10 +201,12 @@ Thumbs.db
+ **/app.db
+ **/travel_vectordb/
+ **/data/travel_vectordb/
++**/travel_vectordb_local_*/
++**/embedding_models/
+ 
+ # Node modules
+ **/node_modules/
+ 
+ # Test cache
+ .pytest_cache/
+-**/.pytest_cache/
+\ No newline at end of file
++**/.pytest_cache/
+diff --git a/aggentic_RAG/backend/app/routers/config.py b/aggentic_RAG/backend/app/routers/config.py
+index 14d082e..d3569c0 100644
+--- a/aggentic_RAG/backend/app/routers/config.py
++++ b/aggentic_RAG/backend/app/routers/config.py
+@@ -48,6 +48,8 @@ async def get_config():
+ # ========== 模型配置 API ==========
+ 
+ AVAILABLE_MODELS = [
++    "deepseek-flash",
++    "deepseek-v4-pro",
+     "glm-5.1",
+     "deepseek-v3",
+     "deepseek-r1",
+diff --git a/aggentic_RAG/backend/app/routers/health.py b/aggentic_RAG/backend/app/routers/health.py
+index 7b3104d..b002197 100644
+--- a/aggentic_RAG/backend/app/routers/health.py
++++ b/aggentic_RAG/backend/app/routers/health.py
+@@ -31,8 +31,10 @@ async def health():
+ 
+     # API Key 配置
+     try:
+-        from travel_agent.config.settings import DASHSCOPE_API_KEY
+-        checks["api_key"] = "configured" if DASHSCOPE_API_KEY else "missing"
++        from travel_agent.config.settings import LLM_API_KEY, LLM_PROVIDER, EMBEDDING_PROVIDER
++        checks["api_key"] = "configured" if LLM_API_KEY else "missing"
++        checks["llm_provider"] = LLM_PROVIDER
++        checks["embedding_provider"] = EMBEDDING_PROVIDER
+     except Exception:
+         checks["api_key"] = "unknown"
+ 
+diff --git a/aggentic_RAG/backend/app/routers/modify.py b/aggentic_RAG/backend/app/routers/modify.py
+index 1100555..567f508 100644
+--- a/aggentic_RAG/backend/app/routers/modify.py
++++ b/aggentic_RAG/backend/app/routers/modify.py
+@@ -362,7 +362,7 @@ async def geo_enrich(body: GeoEnrichRequest):
+         """通过高德 REST API 直接地理编码（兜底）"""
+         try:
+             import httpx
+-            api_key = os.environ.get("GAODE_REST_KEY", "")
++            api_key = os.environ.get("AMAP_WEB_SERVICE_KEY") or os.environ.get("GAODE_REST_KEY", "")
+             if not api_key:
+                 # 尝试从 MCP 配置读取 key
+                 try:
+@@ -382,7 +382,7 @@ async def geo_enrich(body: GeoEnrichRequest):
+                     pass
+             if not api_key:
+                 return None
+-            async with httpx.AsyncClient(verify=False, timeout=5.0) as client:
++            async with httpx.AsyncClient(verify=True, timeout=5.0) as client:
+                 resp = await client.get(
+                     "https://restapi.amap.com/v3/geocode/geo",
+                     params={"address": query, "key": api_key, "output": "JSON"},
+diff --git a/aggentic_RAG/backend/app/services/cost_tracker.py b/aggentic_RAG/backend/app/services/cost_tracker.py
+index 4285ad8..6b6c74b 100644
+--- a/aggentic_RAG/backend/app/services/cost_tracker.py
++++ b/aggentic_RAG/backend/app/services/cost_tracker.py
+@@ -148,6 +148,10 @@ class BudgetController:
+ 
+     def get_cheaper_model(self, current_model: str) -> str:
+         """获取更便宜的替代模型"""
++        from travel_agent.config.settings import LLM_PROVIDER, LLM_DEFAULT_MODEL
++        if LLM_PROVIDER == "deepseek":
++            # Never switch provider behind the user's selected API key.
++            return LLM_DEFAULT_MODEL
+         downgrade_map = {
+             "deepseek-r1": "glm-5.1",
+             "qwen-max": "qwen-plus",
+diff --git a/aggentic_RAG/backend/app/services/model_config_service.py b/aggentic_RAG/backend/app/services/model_config_service.py
+index c85ac3a..3955887 100644
+--- a/aggentic_RAG/backend/app/services/model_config_service.py
++++ b/aggentic_RAG/backend/app/services/model_config_service.py
+@@ -20,6 +20,15 @@ _llm_cache: Dict[tuple, Any] = {}
+ _config_version: int = 0  # 配置变更时递增，用于使缓存失效
+ 
+ 
++def _effective_config(module: str, cfg: dict) -> dict:
++    from travel_agent.config.settings import LLM_PROVIDER, LLM_DEFAULT_MODEL, LLM_ANALYSIS_MODEL
++    result = dict(cfg)
++    # Migrate only the upstream default at read time; retain explicit user choices.
++    if LLM_PROVIDER == "deepseek" and result.get("model") == "glm-5.1":
++        result["model"] = LLM_ANALYSIS_MODEL if module in {"deep_strategy", "deep_optimization"} else LLM_DEFAULT_MODEL
++    return result
++
++
+ def get_model_config() -> Dict[str, Dict[str, Any]]:
+     """读取所有模块的模型配置"""
+     db = get_db()
+@@ -41,7 +50,7 @@ def get_model_config() -> Dict[str, Dict[str, Any]]:
+         if module not in config:
+             config[module] = default
+ 
+-    return config
++    return {module: _effective_config(module, cfg) for module, cfg in config.items()}
+ 
+ 
+ def get_module_config(module: str) -> Dict[str, Any]:
+@@ -54,10 +63,10 @@ def get_module_config(module: str) -> Dict[str, Any]:
+ 
+     if row:
+         try:
+-            return json.loads(row["value"])
++            return _effective_config(module, json.loads(row["value"]))
+         except Exception:
+             pass
+-    return _MODULE_DEFAULTS.get(module, {"model": "glm-5.1", "temperature": 0.7})
++    return _effective_config(module, _MODULE_DEFAULTS.get(module, {"model": "glm-5.1", "temperature": 0.7}))
+ 
+ 
+ def update_model_config(updates: Dict[str, Dict[str, Any]]):
+@@ -100,13 +109,17 @@ def get_llm_for_module(module: str):
+         ChatOpenAI 实例
+     """
+     from langchain_openai import ChatOpenAI
+-    from travel_agent.config.settings import DASHSCOPE_API_KEY, BAILIAN_COMPAT_BASE
++    from travel_agent.config.settings import LLM_API_KEY, LLM_BASE_URL, LLM_PROVIDER, LLM_TIMEOUT_SECONDS, LLM_MAX_RETRIES
+ 
+     cfg = get_module_config(module)
+     model_name = cfg.get("model", "glm-5.1")
+     temperature = cfg.get("temperature", 0.7)
+ 
+-    cache_key = (model_name, temperature)
++    if not LLM_API_KEY:
++        raise ValueError(f"{LLM_PROVIDER} API key is missing; configure the local .env file")
++    # Callbacks carry module attribution, so modules cannot share a cached client.
++    import hashlib
++    cache_key = (module, model_name, temperature, LLM_BASE_URL, hashlib.sha256(LLM_API_KEY.encode()).digest())
+     if cache_key in _llm_cache:
+         return _llm_cache[cache_key]
+ 
+@@ -116,10 +129,14 @@ def get_llm_for_module(module: str):
+ 
+     llm = ChatOpenAI(
+         model=model_name,
+-        api_key=DASHSCOPE_API_KEY,
+-        base_url=BAILIAN_COMPAT_BASE,
++        api_key=LLM_API_KEY,
++        base_url=LLM_BASE_URL,
+         temperature=temperature,
+         callbacks=[callback],
++        timeout=LLM_TIMEOUT_SECONDS,
++        max_retries=LLM_MAX_RETRIES,
++        use_responses_api=False,
++        extra_body={"thinking": {"type": "disabled"}} if LLM_PROVIDER == "deepseek" else {},
+     )
+     _llm_cache[cache_key] = llm
+     logger.info(f"[model_config] 创建 LLM: module={module}, model={model_name}, temp={temperature}")
+diff --git a/aggentic_RAG/backend/app/services/user_knowledge_service.py b/aggentic_RAG/backend/app/services/user_knowledge_service.py
+index a57d01f..6a7814d 100644
+--- a/aggentic_RAG/backend/app/services/user_knowledge_service.py
++++ b/aggentic_RAG/backend/app/services/user_knowledge_service.py
+@@ -11,7 +11,7 @@ from typing import Optional
+ from fastapi import UploadFile
+ 
+ from langchain_chroma import Chroma
+-from langchain_community.embeddings import DashScopeEmbeddings
++from travel_agent.tools.embeddings import create_embeddings
+ 
+ # 复用系统 embedding 配置
+ from travel_agent.config.settings import DASHSCOPE_API_KEY, CHROMA_PERSIST_DIR, RAG_CHUNK_SIZE, RAG_CHUNK_OVERLAP
+@@ -21,10 +21,7 @@ class UserKnowledgeService:
+     """按用户隔离的 ChromaDB 知识库"""
+ 
+     def __init__(self):
+-        self._embed = DashScopeEmbeddings(
+-            model="text-embedding-v4",
+-            dashscope_api_key=DASHSCOPE_API_KEY,
+-        )
++        self._embed = create_embeddings()
+         self._persist_dir = str(CHROMA_PERSIST_DIR)
+ 
+     def _collection_name(self, user_id: int) -> str:
 diff --git a/aggentic_RAG/backend/tests/conftest.py b/aggentic_RAG/backend/tests/conftest.py
 index 3ac998d..817445d 100644
 --- a/aggentic_RAG/backend/tests/conftest.py
@@ -35,8 +225,53 @@ index 08c75a9..67d213e 100644
              resp = await c.get("/api/auth/me")
 -        assert resp.status_code == 200  # 返回 None（非强制登录）
 +        assert resp.status_code == 401  # /me requires authentication.
+diff --git a/aggentic_RAG/frontend/src/components/TravelMap.vue b/aggentic_RAG/frontend/src/components/TravelMap.vue
+index c49161d..638d23d 100644
+--- a/aggentic_RAG/frontend/src/components/TravelMap.vue
++++ b/aggentic_RAG/frontend/src/components/TravelMap.vue
+@@ -47,7 +47,7 @@ function loadAMap() {
+     console.log("[TravelMap] 加载高德地图 JSAPI, key:", key.slice(0, 8) + "...");
+ 
+     // JSAPI 2.0（安全密钥可选）
+-    const securityCode = import.meta.env.VITE_AMAP_SECURITY_KEY;
++    const securityCode = import.meta.env.VITE_AMAP_SECURITY_KEY || import.meta.env.VITE_AMAP_SECURITY_CODE;
+     if (securityCode) {
+       window._AMapSecurityConfig = { securityJsCode: securityCode };
+     }
+diff --git a/aggentic_RAG/travel_agent/config/prompts.py b/aggentic_RAG/travel_agent/config/prompts.py
+index c1b9712..5f6a7f9 100644
+--- a/aggentic_RAG/travel_agent/config/prompts.py
++++ b/aggentic_RAG/travel_agent/config/prompts.py
+@@ -101,7 +101,7 @@ SYNTHESIZER_PROMPT_TEMPLATE = """你是一个专业的旅游规划助手。请
+ 用户需求：
+ {user_query}
+ 
+-参考信息（已为您查询的实时数据）：
++参考信息（本地攻略与工具结果，时效以实际来源为准）：
+ - 旅游攻略与景点：{rag_results}
+ - 酒店/民宿推荐：{hotel_info}
+ - 火车票：{train_info}
+@@ -110,6 +110,11 @@ SYNTHESIZER_PROMPT_TEMPLATE = """你是一个专业的旅游规划助手。请
+ - 黄历吉日：{lucky_day_info}
+ - 天气：{weather_info}
+ 
++数据与表达规则：
++- 本地攻略中的票价、开放时间可能过期，未经当前官方或工具核实必须标为未核实，费用计算只能作为估算。
++- 未返回有效数据的天气、路线、酒店查询应明确不可用，不得补写为查询成功；天气只使用返回日期内的预报。
++- 面向旅行者表达，不要输出变量名、None、数据库字段或调试信息。缺少住宿信息时使用“实时房价尚未核实”。
++
+ ❗️ **重要格式要求：所有章节标题必须使用 `##` 二级标题，每天行程使用 `## 第N天` 格式，这样前端才能正确解析为独立卡片。**
+ 
+ ---
+@@ -314,4 +319,4 @@ REACT_OBSERVATION_PROMPT = """你是一个智能旅行规划助手，正在评
+ - 如果工具调用失败或返回错误，is_sufficient 应该为 false，should_continue 应该为 true（可以尝试其他工具或重新调用）
+ - 如果信息已充分，is_sufficient 和 should_continue 都应该为 false
+ - 如果信息不足但工具调用成功，可以继续使用其他工具获取更多信息
+-"""
+\ No newline at end of file
++"""
 diff --git a/aggentic_RAG/travel_agent/config/settings.py b/aggentic_RAG/travel_agent/config/settings.py
-index 4af8a43..194ae5c 100644
+index 4af8a43..ce027b3 100644
 --- a/aggentic_RAG/travel_agent/config/settings.py
 +++ b/aggentic_RAG/travel_agent/config/settings.py
 @@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
@@ -48,6 +283,209 @@ index 4af8a43..194ae5c 100644
  
  # ========== 阿里云百炼 OpenAI 兼容网关 ==========
  BAILIAN_COMPAT_BASE = os.getenv(
+@@ -21,23 +21,32 @@ BAILIAN_COMPAT_BASE = os.getenv(
+ # DashScope API Key（Embedding + 对话模型，百炼控制台 API Key）
+ DASHSCOPE_API_KEY = os.getenv("DASHSCOPE_API_KEY", "")
+ 
+-# 兼容旧变量名：DEEPSEEK_* 回退到 DashScope
+-DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY") or DASHSCOPE_API_KEY
+-DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", BAILIAN_COMPAT_BASE)
++# Chat credentials are independent from embedding credentials.
++LLM_PROVIDER = os.getenv("LLM_PROVIDER", "dashscope").strip().lower()
++if LLM_PROVIDER not in {"deepseek", "dashscope"}:
++    raise ValueError("LLM_PROVIDER must be deepseek or dashscope")
++DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
++DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
++LLM_API_KEY = DEEPSEEK_API_KEY if LLM_PROVIDER == "deepseek" else DASHSCOPE_API_KEY
++LLM_BASE_URL = DEEPSEEK_BASE_URL if LLM_PROVIDER == "deepseek" else BAILIAN_COMPAT_BASE
++LLM_DEFAULT_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-flash") if LLM_PROVIDER == "deepseek" else os.getenv("QWEN3_MODEL", "glm-5.1")
++LLM_ANALYSIS_MODEL = os.getenv("DEEPSEEK_ANALYSIS_MODEL", LLM_DEFAULT_MODEL) if LLM_PROVIDER == "deepseek" else os.getenv("ANALYSIS_MODEL", "glm-5.1")
++LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "90"))
++LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "2"))
+ 
+ # ========== 主对话 LLM（百炼 GLM-5.1） ==========
+-QWEN3_API_BASE = os.getenv("QWEN3_API_BASE", BAILIAN_COMPAT_BASE)
+-QWEN3_MODEL = os.getenv("QWEN3_MODEL", "glm-5.1")
++QWEN3_API_BASE = LLM_BASE_URL
++QWEN3_MODEL = LLM_DEFAULT_MODEL
+ QWEN3_TEMPERATURE = float(os.getenv("QWEN3_TEMPERATURE", "0.7"))
+ 
+ # ========== 深度分析 LLM（低温度，用于策略规划与优化推理） ==========
+-ANALYSIS_MODEL = os.getenv("ANALYSIS_MODEL", "glm-5.1")
++ANALYSIS_MODEL = LLM_ANALYSIS_MODEL
+ ANALYSIS_TEMPERATURE = float(os.getenv("ANALYSIS_TEMPERATURE", "0.1"))
+ 
+ # ========== 轻量模型（简单查询，百炼 GLM-5.1） ==========
+-LIGHTWEIGHT_MODEL = os.getenv("LIGHTWEIGHT_MODEL", "glm-5.1")
++LIGHTWEIGHT_MODEL = os.getenv("LIGHTWEIGHT_MODEL", LLM_DEFAULT_MODEL)
+ LIGHTWEIGHT_TEMPERATURE = float(os.getenv("LIGHTWEIGHT_TEMPERATURE", "0.5"))
+-LIGHTWEIGHT_API_BASE = os.getenv("LIGHTWEIGHT_API_BASE", BAILIAN_COMPAT_BASE)
++LIGHTWEIGHT_API_BASE = os.getenv("LIGHTWEIGHT_API_BASE", LLM_BASE_URL)
+ 
+ # ========== LangSmith（可选，仅调试） ==========
+ LANGCHAIN_TRACING_V2 = os.getenv("LANGCHAIN_TRACING_V2", "false")
+@@ -49,10 +58,17 @@ LANGFUSE_SECRET_KEY = os.getenv("LANGFUSE_SECRET_KEY", "")
+ LANGFUSE_HOST = os.getenv("LANGFUSE_HOST", "https://cloud.langfuse.com")
+ 
+ # ========== Embedding 模型（DashScope） ==========
+-EMBEDDING_MODEL = "text-embedding-v4"
++EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "dashscope").strip().lower()
++EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-v4")
++EMBEDDING_LOCAL_MODEL = os.getenv("EMBEDDING_LOCAL_MODEL", "BAAI/bge-small-zh-v1.5")
++EMBEDDING_CACHE_DIR = os.getenv("EMBEDDING_CACHE_DIR", str(PROJECT_ROOT / "data" / "embedding_models"))
+ 
+ # RAG配置
+-CHROMA_PERSIST_DIR = PROJECT_ROOT / "data" / "travel_vectordb"
++# Different embedding spaces must never reuse an incompatible existing index.
++import hashlib
++_index_suffix = hashlib.sha256(EMBEDDING_LOCAL_MODEL.encode()).hexdigest()[:10]
++_default_index = "travel_vectordb" if EMBEDDING_PROVIDER == "dashscope" else f"travel_vectordb_local_{_index_suffix}"
++CHROMA_PERSIST_DIR = Path(os.getenv("CHROMA_PERSIST_DIR", str(PROJECT_ROOT / "data" / _default_index)))
+ RAG_CHUNK_SIZE = 500
+ RAG_CHUNK_OVERLAP = 50
+ RAG_SEARCH_K = 3
+diff --git a/aggentic_RAG/travel_agent/graph/nodes.py b/aggentic_RAG/travel_agent/graph/nodes.py
+index efd844a..18cab5b 100644
+--- a/aggentic_RAG/travel_agent/graph/nodes.py
++++ b/aggentic_RAG/travel_agent/graph/nodes.py
+@@ -63,7 +63,7 @@ def get_main_structured():
+     """获取带 structured output 的主模型"""
+     llm = get_main_llm()
+     try:
+-        return llm.with_structured_output(TravelPlanExtraction)
++        return llm.with_structured_output(TravelPlanExtraction, method="function_calling")
+     except Exception:
+         return None
+ 
+@@ -1433,6 +1433,11 @@ async def weather_query_node(state: TravelPlanState) -> Dict[str, Any]:
+         for params in param_combinations:
+             try:
+                 result = await manager.call_tool("Gaode Server", "maps_weather", **params)
++                import json
++                decoded = json.loads(result) if isinstance(result, str) else result
++                if isinstance(decoded, dict) and (decoded.get("error") or str(decoded.get("status")) in {"0", "error", "unavailable"}):
++                    result = None
++                    continue
+                 if result and "MCP error" not in str(result):
+                     print(f"  ✅ 天气查询成功")
+                     print(f"  📊 天气数据前300字符: {str(result)[:300]}")
+@@ -2240,7 +2245,7 @@ async def synthesizer_node(state: TravelPlanState) -> Dict[str, Any]:
+         prompt = SYNTHESIZER_PROMPT_TEMPLATE.format(
+             user_query=user_query,
+             rag_results=rag_results or "",  # 使用上面处理后的 rag_results
+-            hotel_info=state.get("hotel_info", "未查询到酒店信息"),
++            hotel_info=state.get("hotel_info") or "实时房价尚未核实，住宿费用只能作为估算",
+             train_info=train_info_text,
+             driving_info=driving_info_text,
+             flight_info=flight_info_text,
+diff --git a/aggentic_RAG/travel_agent/tools/deep_analysis_tool.py b/aggentic_RAG/travel_agent/tools/deep_analysis_tool.py
+index ce289db..fdfd5a7 100644
+--- a/aggentic_RAG/travel_agent/tools/deep_analysis_tool.py
++++ b/aggentic_RAG/travel_agent/tools/deep_analysis_tool.py
+@@ -6,8 +6,11 @@ import json
+ from typing import Dict, Any, Optional
+ 
+ from ..config.settings import (
+-    DEEPSEEK_API_KEY,
+-    DEEPSEEK_BASE_URL,
++    LLM_API_KEY,
++    LLM_BASE_URL,
++    LLM_PROVIDER,
++    LLM_TIMEOUT_SECONDS,
++    LLM_MAX_RETRIES,
+     ANALYSIS_MODEL,
+     ANALYSIS_TEMPERATURE,
+ )
+@@ -24,8 +27,10 @@ class DeepAnalysisEngine:
+         module: str = "deep_strategy",
+     ):
+         self.client = AsyncOpenAI(
+-            base_url=base_url or DEEPSEEK_BASE_URL,
+-            api_key=api_key or DEEPSEEK_API_KEY
++            base_url=base_url or LLM_BASE_URL,
++            api_key=api_key or LLM_API_KEY,
++            timeout=LLM_TIMEOUT_SECONDS,
++            max_retries=LLM_MAX_RETRIES,
+         )
+         # 从配置服务读取模型和温度（支持运行时切换）
+         try:
+@@ -62,7 +67,8 @@ class DeepAnalysisEngine:
+                 messages=[
+                     {"role": "user", "content": prompt}
+                 ],
+-                temperature=self.temperature
++                temperature=self.temperature,
++                extra_body={"thinking": {"type": "disabled"}} if LLM_PROVIDER == "deepseek" else {},
+             )
+ 
+             return response.choices[0].message.content
+diff --git a/aggentic_RAG/travel_agent/tools/mcp_tools.py b/aggentic_RAG/travel_agent/tools/mcp_tools.py
+index 78de785..5814fa9 100644
+--- a/aggentic_RAG/travel_agent/tools/mcp_tools.py
++++ b/aggentic_RAG/travel_agent/tools/mcp_tools.py
+@@ -49,11 +49,11 @@ from ..config.settings import PROJECT_ROOT, MCP_CONFIG_PATH
+ # 绕过代理直连ModelScope（避免VPN代理导致SSL问题）
+ os.environ['NO_PROXY'] = os.environ.get('NO_PROXY', '') + ',modelscope.net,api-inference.modelscope.net'
+ 
+-# 创建不验证SSL的httpx客户端（仅用于开发/测试）
++# Keep the legacy function name for import compatibility; TLS is verified.
+ def create_insecure_httpx_client():
+-    """创建禁用SSL验证的httpx客户端"""
++    """Create a TLS-verifying client."""
+     return httpx.AsyncClient(
+-        verify=False, 
++        verify=True,
+         timeout=60.0,  # 增加超时时间到60秒
+         limits=httpx.Limits(max_keepalive_connections=10, max_connections=20)  # 增加连接池
+     )
+@@ -64,8 +64,8 @@ def create_streamable_http_httpx_client(
+     timeout: httpx.Timeout | None = None,
+     auth: httpx.Auth | None = None,
+ ):
+-    """与 agents MCP Streamable HTTP 兼容的 httpx 工厂（关闭 SSL 校验以适配部分代理环境）"""
+-    kwargs: dict = {"verify": False, "follow_redirects": True}
++    """TLS-verifying factory compatible with agents MCP Streamable HTTP."""
++    kwargs: dict = {"verify": True, "follow_redirects": True}
+     if timeout is not None:
+         kwargs["timeout"] = timeout
+     if headers is not None:
+@@ -131,6 +131,11 @@ class MCPToolManager:
+                 self.mcp_servers[name] = server
+             except Exception as e:
+                 print(f"⚠️ MCP 连接失败 [{name}] {url}: {e}")
++        # Direct REST is an alternative transport behind the existing tool registry.
++        amap_key = os.getenv("AMAP_WEB_SERVICE_KEY", "")
++        if amap_key and "Gaode Server" not in self.mcp_servers:
++            from .amap_adapter import AmapRestAdapter
++            self.mcp_servers["Gaode Server"] = AmapRestAdapter(amap_key)
+     
+     async def call_tool(self, server_name: str, tool_name: str, **kwargs) -> str:
+         """
+diff --git a/aggentic_RAG/travel_agent/tools/rag_tool.py b/aggentic_RAG/travel_agent/tools/rag_tool.py
+index d09021a..c7471ce 100644
+--- a/aggentic_RAG/travel_agent/tools/rag_tool.py
++++ b/aggentic_RAG/travel_agent/tools/rag_tool.py
+@@ -2,7 +2,7 @@
+ RAG检索工具
+ """
+ from langchain_chroma import Chroma
+-from langchain_community.embeddings import DashScopeEmbeddings
++from .embeddings import create_embeddings
+ from langchain_community.document_loaders import PyPDFLoader, TextLoader, CSVLoader, DirectoryLoader
+ from langchain_core.documents import Document
+ from langchain_text_splitters import RecursiveCharacterTextSplitter
+@@ -38,10 +38,7 @@ class TravelRAG:
+         self.imported_ids = set()
+         
+         # 初始化Embeddings
+-        self.embeddings = DashScopeEmbeddings(
+-            model=EMBEDDING_MODEL,
+-            dashscope_api_key=self.embedding_api_key
+-        )
++        self.embeddings = create_embeddings(embedding_api_key)
+         
+         # 文本分割器
+         self.text_splitter = RecursiveCharacterTextSplitter(
 diff --git a/aggentic_RAG/travel_agent/tools/resilient.py b/aggentic_RAG/travel_agent/tools/resilient.py
 index 4f15844..bf243db 100644
 --- a/aggentic_RAG/travel_agent/tools/resilient.py
@@ -61,3 +499,256 @@ index 4f15844..bf243db 100644
      "gaode_poi": "高德地图 POI 搜索暂不可用。",
      "gaode_driving": "高德驾车路线查询暂不可用。",
      "gaode_geo": "地理编码暂不可用。",
+diff --git a/aggentic_RAG/backend/tests/test_amap_adapter.py b/aggentic_RAG/backend/tests/test_amap_adapter.py
+new file mode 100644
+index 0000000..8e96063
+--- /dev/null
++++ b/aggentic_RAG/backend/tests/test_amap_adapter.py
+@@ -0,0 +1,48 @@
++import httpx
++import pytest
++from travel_agent.tools.amap_adapter import AmapRestAdapter
++
++
++@pytest.mark.asyncio
++async def test_weather_uses_verified_adcode_and_retains_forecast_dates():
++    paths = []
++    def respond(request):
++        paths.append(request.url.path)
++        if request.url.path.endswith("geo"):
++            return httpx.Response(200, json={"status": "1", "geocodes": [{"adcode": "330100"}]})
++        assert request.url.params["city"] == "330100"
++        return httpx.Response(200, json={"status": "1", "forecasts": [{"casts": [{"date": "2026-10-26", "dayweather": "晴"}]}]})
++    adapter = AmapRestAdapter("secret-test-key", httpx.MockTransport(respond))
++    result = await adapter.call_tool("maps_weather", {"city": "杭州"})
++    assert result["forecasts"] == [{"date": "2026-10-26", "dayweather": "晴"}]
++    assert result["provider"] == "amap"
++    assert "key=" not in result["source_url"]
++    assert "other dates" in result["forecast_scope"]
++    assert paths == ["/v3/geocode/geo", "/v3/weather/weatherInfo"]
++
++
++@pytest.mark.asyncio
++async def test_http_error_does_not_expose_key():
++    adapter = AmapRestAdapter("secret-test-key", httpx.MockTransport(lambda req: httpx.Response(403)))
++    with pytest.raises(RuntimeError) as caught:
++        await adapter.call_tool("maps_text_search", {"keywords": "西湖"})
++    assert "secret-test-key" not in str(caught.value)
++    assert "https://" not in str(caught.value)
++
++
++@pytest.mark.asyncio
++async def test_quota_error_is_not_reported_as_success():
++    adapter = AmapRestAdapter("key", httpx.MockTransport(lambda req: httpx.Response(200, json={"status": "0", "infocode": "10003"})))
++    with pytest.raises(RuntimeError, match="10003"):
++        await adapter.call_tool("maps_text_search", {"keywords": "西湖"})
++
++
++@pytest.mark.asyncio
++async def test_route_requires_verified_coordinates():
++    def no_network(request):
++        raise AssertionError("Invalid coordinates must not reach the API")
++    adapter = AmapRestAdapter("key", httpx.MockTransport(no_network))
++    with pytest.raises(ValueError):
++        await adapter.call_tool("maps_direction_driving", {"origin": "杭州", "destination": "120.1,30.2"})
++    with pytest.raises(ValueError):
++        await adapter.call_tool("maps_direction_driving", {"origin": "999,30", "destination": "120.1,30.2"})
+diff --git a/aggentic_RAG/backend/tests/test_deepseek_provider.py b/aggentic_RAG/backend/tests/test_deepseek_provider.py
+new file mode 100644
+index 0000000..16b1de8
+--- /dev/null
++++ b/aggentic_RAG/backend/tests/test_deepseek_provider.py
+@@ -0,0 +1,74 @@
++"""Exercise actual LangChain/OpenAI serialization without outbound requests."""
++import json
++import httpx
++import pytest
++
++
++@pytest.fixture
++def deepseek(monkeypatch):
++    from travel_agent.config import settings
++    from app.services import model_config_service as service
++    for key, value in {"LLM_PROVIDER": "deepseek", "LLM_API_KEY": "unit-test-deepseek-key",
++                       "LLM_BASE_URL": "https://api.deepseek.com", "LLM_DEFAULT_MODEL": "deepseek-flash",
++                       "LLM_ANALYSIS_MODEL": "deepseek-v4-pro"}.items():
++        monkeypatch.setattr(settings, key, value)
++    service._llm_cache.clear()
++    yield service, settings
++    service._llm_cache.clear()
++
++
++def test_deepseek_request_and_structured_response(deepseek, monkeypatch):
++    service, _ = deepseek
++    import langchain_openai
++    real_class = langchain_openai.ChatOpenAI
++    requests = []
++
++    def respond(request):
++        body = json.loads(request.content)
++        requests.append((request.url, body))
++        message = {"role": "assistant", "content": "OK"}
++        if body.get("tools"):
++            message = {"role": "assistant", "content": None, "tool_calls": [{
++                "id": "call_1", "type": "function", "function": {
++                    "name": "TravelPlanExtraction", "arguments": json.dumps({"destination": "杭州", "travel_days": 3})}}]}
++        return httpx.Response(200, json={"id": "chat-test", "object": "chat.completion", "created": 1,
++                                       "model": body["model"], "choices": [{"index": 0, "message": message, "finish_reason": "stop"}],
++                                       "usage": {"prompt_tokens": 5, "completion_tokens": 2, "total_tokens": 7}})
++
++    transport = httpx.MockTransport(respond)
++    def construct(**kwargs):
++        return real_class(**kwargs, http_client=httpx.Client(transport=transport))
++    monkeypatch.setattr(langchain_openai, "ChatOpenAI", construct)
++    llm = service.get_llm_for_module("planner")
++    assert llm.invoke("Reply OK").content == "OK"
++    from travel_agent.graph.nodes import TravelPlanExtraction
++    parsed = llm.with_structured_output(TravelPlanExtraction, method="function_calling").invoke("Plan Hangzhou")
++    assert parsed.destination == "杭州" and parsed.travel_days == 3
++    assert all(str(url) == "https://api.deepseek.com/chat/completions" for url, _ in requests)
++    assert all(body["model"] == "deepseek-flash" for _, body in requests)
++    assert all(body["thinking"] == {"type": "disabled"} for _, body in requests)
++    assert "tools" in requests[-1][1]
++    assert service.get_module_config("deep_strategy")["model"] == "deepseek-v4-pro"
++
++
++def test_missing_deepseek_key_does_not_fall_back_to_other_provider(deepseek, monkeypatch):
++    service, settings = deepseek
++    monkeypatch.setattr(settings, "LLM_API_KEY", "")
++    with pytest.raises(ValueError, match="deepseek API key is missing"):
++        service.get_llm_for_module("planner")
++
++
++def test_module_clients_keep_separate_cost_attribution(deepseek):
++    service, _ = deepseek
++    planner = service.get_llm_for_module("planner")
++    synthesis = service.get_llm_for_module("synthesizer")
++    assert planner is service.get_llm_for_module("planner")
++    assert planner is not synthesis
++    assert planner.callbacks[0].module == "planner"
++    assert synthesis.callbacks[0].module == "synthesizer"
++
++
++def test_explicit_model_choice_is_preserved(deepseek):
++    service, _ = deepseek
++    service.update_model_config({"planner": {"model": "custom-deepseek-model"}})
++    assert service.get_module_config("planner")["model"] == "custom-deepseek-model"
+diff --git a/aggentic_RAG/travel_agent/tools/amap_adapter.py b/aggentic_RAG/travel_agent/tools/amap_adapter.py
+new file mode 100644
+index 0000000..e177f4e
+--- /dev/null
++++ b/aggentic_RAG/travel_agent/tools/amap_adapter.py
+@@ -0,0 +1,87 @@
++"""Amap REST adapter preserving the existing Gaode MCP tool contract."""
++from datetime import datetime, timezone
++import re
++import httpx
++
++
++class AmapRestAdapter:
++    TOOL_NAMES = ("maps_text_search", "maps_geo", "maps_weather", "maps_direction_driving", "maps_direction_walking")
++
++    def __init__(self, api_key: str, transport=None):
++        self._api_key = api_key
++        self._transport = transport
++
++    async def _get(self, path: str, params: dict) -> dict:
++        if not self._api_key:
++            raise ValueError("AMAP_WEB_SERVICE_KEY is not configured")
++        url = "https://restapi.amap.com" + path
++        try:
++            async with httpx.AsyncClient(timeout=6, transport=self._transport) as client:
++                response = await client.get(url, params={**params, "key": self._api_key, "output": "JSON"})
++                response.raise_for_status()
++                data = response.json()
++        except httpx.TimeoutException:
++            raise RuntimeError("Amap request timed out") from None
++        except (httpx.HTTPError, ValueError):
++            # HTTP exceptions contain the full URL, including the key. Never propagate it.
++            raise RuntimeError("Amap request failed; check network and service permissions") from None
++        if not isinstance(data, dict) or str(data.get("status")) != "1":
++            code = str(data.get("infocode", "unknown")) if isinstance(data, dict) else "invalid_response"
++            raise RuntimeError(f"Amap service rejected the request (code {code})")
++        data.update(provider="amap", retrieved_at=datetime.now(timezone.utc).isoformat(), source_url=url)
++        return data
++
++    @staticmethod
++    def _coordinate(value: str) -> str:
++        if not isinstance(value, str) or not re.fullmatch(r"-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?", value):
++            raise ValueError("Route endpoints must be verified longitude,latitude coordinates")
++        lng, lat = map(float, value.split(","))
++        if not (-180 <= lng <= 180 and -90 <= lat <= 90):
++            raise ValueError("Invalid route coordinate")
++        return value
++
++    async def call_tool(self, name: str, arguments: dict) -> dict:
++        if name == "maps_text_search":
++            keywords = str(arguments.get("keywords", "")).strip()
++            if not keywords:
++                raise ValueError("POI keywords are required")
++            params = {"keywords": keywords, "offset": 10, "page": 1, "extensions": "all"}
++            if arguments.get("city"):
++                params.update(city=arguments["city"], citylimit="true")
++            return await self._get("/v3/place/text", params)
++        if name == "maps_geo":
++            if not arguments.get("address"):
++                raise ValueError("Geocoding address is required")
++            params = {"address": arguments["address"]}
++            if arguments.get("city"):
++                params["city"] = arguments["city"]
++            return await self._get("/v3/geocode/geo", params)
++        if name == "maps_weather":
++            city = str(arguments.get("city", "")).strip()
++            if not city:
++                raise ValueError("Weather city is required")
++            adcode = city
++            if not city.isdigit():
++                geo = await self._get("/v3/geocode/geo", {"address": city})
++                geocodes = geo.get("geocodes") or []
++                if not geocodes or not geocodes[0].get("adcode"):
++                    raise ValueError("No verified city code was returned")
++                adcode = geocodes[0]["adcode"]
++            data = await self._get("/v3/weather/weatherInfo", {"city": adcode, "extensions": "all"})
++            regions = data.get("forecasts") or []
++            data["forecast_regions"] = regions
++            data["forecasts"] = [dict(day) for region in regions for day in (region.get("casts") or [])]
++            data["forecast_scope"] = "Only dates explicitly returned in forecasts are supported; no forecast is supplied for other dates."
++            return data
++        if name in {"maps_direction_driving", "maps_direction_walking"}:
++            origin = self._coordinate(arguments.get("origin"))
++            destination = self._coordinate(arguments.get("destination"))
++            mode = "driving" if name.endswith("driving") else "walking"
++            return await self._get(f"/v3/direction/{mode}", {"origin": origin, "destination": destination})
++        raise ValueError("Unsupported Amap tool")
++
++    async def list_tools(self):
++        return [{"name": name} for name in self.TOOL_NAMES]
++
++    async def close(self):
++        pass
+diff --git a/aggentic_RAG/travel_agent/tools/embeddings.py b/aggentic_RAG/travel_agent/tools/embeddings.py
+new file mode 100644
+index 0000000..37d2cd3
+--- /dev/null
++++ b/aggentic_RAG/travel_agent/tools/embeddings.py
+@@ -0,0 +1,20 @@
++"""Shared embedding factory for system and per-user knowledge collections."""
++from functools import lru_cache
++from ..config import settings
++
++
++@lru_cache(maxsize=4)
++def create_embeddings(api_key: str | None = None):
++    if settings.EMBEDDING_PROVIDER == "local":
++        from langchain_community.embeddings import FastEmbedEmbeddings
++        return FastEmbedEmbeddings(model_name=settings.EMBEDDING_LOCAL_MODEL,
++                                   cache_dir=settings.EMBEDDING_CACHE_DIR,
++                                   threads=4, batch_size=16,
++                                   providers=["CPUExecutionProvider"])
++    if settings.EMBEDDING_PROVIDER == "dashscope":
++        from langchain_community.embeddings import DashScopeEmbeddings
++        key = api_key or settings.DASHSCOPE_API_KEY
++        if not key:
++            raise ValueError("DashScope embedding requires DASHSCOPE_API_KEY; use EMBEDDING_PROVIDER=local for local inference")
++        return DashScopeEmbeddings(model=settings.EMBEDDING_MODEL, dashscope_api_key=key)
++    raise ValueError("EMBEDDING_PROVIDER must be local or dashscope")

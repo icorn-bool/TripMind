@@ -64,7 +64,11 @@ foreach ($Frontend in @("$Main\aggentic_RAG\frontend","$Root\repos\tripbreeze-ai
     Push-Location $Frontend
     try {
         Invoke-Checked 'npm.cmd' @('ci','--no-audit','--no-fund')
-        Invoke-Checked 'npm.cmd' @('run','build')
+        if ($Frontend -eq "$Main\aggentic_RAG\frontend") {
+            Invoke-Checked "$Root\runtime\main312\Scripts\python.exe" @("$PSScriptRoot\build_main_frontend.py")
+        } else {
+            Invoke-Checked 'npm.cmd' @('run','build')
+        }
     } finally { Pop-Location }
 }
 Write-Host 'Setup complete. Run scripts\start.ps1, then scripts\status.ps1.'

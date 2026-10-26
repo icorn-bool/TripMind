@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-10-26T03:39:23.260421+00:00",
+  "live": true,
+  "provider": "deepseek",
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "chat_key_configured": true,
+  "amap_key_configured": false,
+  "embedding_provider": "local",
+  "checks": [
+    {
+      "service": "chat",
+      "passed": true
+    },
+    {
+      "service": "amap",
+      "passed": false,
+      "state": "missing_key"
+    }
+  ]
+}

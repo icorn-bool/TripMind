@@ -2,7 +2,7 @@
   "date": "2026-10-26",
   "timezone": "Asia/Shanghai",
   "scope": "local_basic_deployment",
-  "main_backend_tests": {"passed": 105, "failed": 0},
+  "main_backend_tests": {"passed": 113, "failed": 0},
   "tripbreeze_backend_tests": {"passed": 453, "failed": 0},
   "tripbreeze_frontend_tests": {"passed": 66, "failed": 0},
   "travel_agent_persistence_tests": {"passed": 0, "failed": 2, "reason": "Redis and PostgreSQL are not installed/running"},
@@ -11,7 +11,10 @@
   "main_restart_and_auth_persistence": "passed",
   "clean_machine_installation": "not_tested",
   "docker_deployment": "not_tested_docker_not_installed",
-  "live_provider_integration": "not_tested_credentials_missing",
+  "live_provider_integration": "DeepSeek_chat_and_SSE_plan_passed_Amap_key_missing",
+  "local_chinese_rag": {"source_files": 21, "chunks": 41, "source_attributed_queries": 3},
+  "personal_rag_isolation": "passed_with_real_local_embedding",
+  "frontend_private_credential_scan": "passed",
   "gate1": "pending_live_integration",
   "workflow_version": "upstream_v1_unchanged"
 }

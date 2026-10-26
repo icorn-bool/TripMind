@@ -2,6 +2,8 @@
 
 日期：2026-10-26。各项目虚拟环境互不共享；没有修改系统 Python 或已有项目环境。
 
+后续接入更新：主项目新增 FastEmbed 0.9.1，本地中文 BGE 模型（固定版本与 SHA 见 deepseek-integration.md）；主项目依赖锁已更新，后端测试增至 113 项通过。原始矩阵保留为最初部署记录。
+
 | 项目 | Python / 环境 | 依赖来源 | 存储 | 验证 |
 |---|---|---|---|---|
 | 主项目 | 3.12.15 / runtime/main312 | 原两份 requirements + PyJWT/pytest/pytest-asyncio/httpx；冻结 requirements/main-py312.lock | 原 SQLite、本地 Chroma | 安装、105 测试、HTTP、重启、Chroma 存储探针通过 |

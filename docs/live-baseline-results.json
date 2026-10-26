@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-10-26T03:39:25.532792+00:00",
+  "scope": "real DeepSeek + local RAG + SSE + SQLite; maps/weather not verified",
+  "passed": true,
+  "event_count": 1366,
+  "plan_chars": 2177,
+  "history_saved": true,
+  "duration_seconds": 17.08,
+  "missing_live_maps_and_weather": true
+}

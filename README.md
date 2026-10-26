@@ -1,10 +1,12 @@
 # TripMind · 基础部署工作区
 
-2026-10-26 已完成三个仓库拉取、版本锁定、隔离依赖安装、前后端本机启动。当前是 Stage 0 和 Stage 1 的基础部署成果，真实模型、地图、天气与参考项目数据库联调尚未完成；尚未开始 V2 多 Agent 改造。
+2026-10-26 已完成三个仓库拉取、版本锁定、隔离依赖安装、前后端本机启动，并继续完成 DeepSeek 和本地中文 RAG 联调。地图、天气与参考项目数据库联调仍待完成；尚未开始 V2 多 Agent 改造。
+
+**后续进展：DeepSeek 已真实接通，本地中文 RAG 已入库 21 个文件、41 块，真实规划/SSE/历史保存已验证，主后端 113 项测试通过。统一配置放在本目录 `.env`，当前还需填写 `AMAP_WEB_SERVICE_KEY`。** 详见 [DeepSeek 接入记录](docs/deepseek-integration.md)。
 
 | 项目 | 页面入口 | API 文档 | 当前状态 |
 |---|---|---|---|
-| 主项目 travel-planning-agent | <http://127.0.0.1:5173> | <http://127.0.0.1:8765/docs> | Vue/FastAPI/SQLite 可用；模型和 MCP 待配置 |
+| 主项目 travel-planning-agent | <http://127.0.0.1:5173> | <http://127.0.0.1:8765/docs> | DeepSeek/本地 RAG/SSE/SQLite 可用；高德 Key 待配置 |
 | 架构参考 Travel-Agent | <http://127.0.0.1:8501> | <http://127.0.0.1:8080/docs> | Streamlit/FastAPI 可用，显式 Mock 接口通过；真实模型和持久化待配置 |
 | 工程参考 TripBreeze | <http://127.0.0.1:3000> | <http://127.0.0.1:8100/docs> | Next 生产构建/FastAPI 可用；登录、历史和规划需要数据库及 API Key |
 
@@ -20,7 +22,7 @@ cd E:\AI-Agent\TripMind
 .\scripts\status.ps1                # HTTP 可达性检查
 .\scripts\stop.ps1                  # 核对 PID、启动时间和路径后停止自己的进程树
 .\scripts\start.ps1 -Project main   # 仅主项目；还支持 travel-agent/tripbreeze
-.\scripts\test.ps1                  # 105 + 453 + 66 项离线测试
+.\scripts\test.ps1                  # 113 + 453 + 66 项离线测试
 .\runtime\main312\Scripts\python.exe .\scripts\smoke.py
 ```
 
@@ -34,7 +36,7 @@ cd E:\AI-Agent\TripMind
 
 请在本地文件中填写凭据，不要提交到 Git：
 
-- 主项目：`repos/travel-planning-agent/aggentic_RAG/.env` 中配置 `DASHSCOPE_API_KEY`；`config/mcp.local.json` 中填写 MCP 服务器。可以参照 `config/mcp.example.json`，保持原服务器名称。前端地图另在 `aggentic_RAG/frontend/.env.local` 中配置 `VITE_AMAP_KEY`，然后重启前端。
+- 主项目：本工作区根目录 `.env` 中填写 `DEEPSEEK_API_KEY` 和 `AMAP_WEB_SERVICE_KEY`，本地 Embedding 无需密钥。JS 地图另填 `VITE_AMAP_KEY`、`VITE_AMAP_SECURITY_CODE`。旧百炼凭据和 MCP 仍可选用，优先使用根配置；详见接入记录。
 - Travel-Agent：`repos/Travel-Agent/backend/.env` 中配置 OpenAI 兼容模型、QWeather 和 Chroma Cloud。它的 RAG 实际使用 Chroma Cloud。
 - TripBreeze：`repos/tripbreeze-ai/.env` 中配置 `OPENAI_API_KEY`、`SERPAPI_API_KEY`、`DATABASE_URL`。缺少数据库时仅页面和健康接口可用，认证与历史不可用。构建 RAG 使用其原始 `scripts/rebuild_rag.py`，会调用真实 Embedding 服务。
 

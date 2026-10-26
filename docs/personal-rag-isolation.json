@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "embedding": "real local Chinese model",
+  "checks": [
+    "user A query cannot retrieve user B documents",
+    "user B query cannot retrieve user A documents"
+  ],
+  "storage": "isolated test directory under runtime"
+}

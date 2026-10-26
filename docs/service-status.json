@@ -9,7 +9,9 @@
       "checks": {
         "database": "ok",
         "mcp": "not initialized",
-        "api_key": "missing"
+        "api_key": "configured",
+        "llm_provider": "deepseek",
+        "embedding_provider": "local"
       },
       "version": "0.2.0"
     }
@@ -31,7 +33,7 @@
       "message": "OPENAI_API_KEY 未配置",
       "llm_model": "gpt-4o-mini",
       "api_key_configured": false,
-      "timestamp": "2026-10-26T09:53:03.13902"
+      "timestamp": "2026-10-26T11:39:42.685036"
     }
   },
   {

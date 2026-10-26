@@ -5,6 +5,7 @@ import secrets
 
 ROOT = Path(__file__).resolve().parents[1]
 configs = {
+    ".env": (ROOT / ".env.example").read_text(encoding="utf-8"),
     "repos/travel-planning-agent/aggentic_RAG/.env": (
         "# Local baseline: real provider credentials have not been configured.\n"
         "DASHSCOPE_API_KEY=\n"
