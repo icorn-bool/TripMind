@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "days": 2,
+  "activities": 4,
+  "estimated_max": "680",
+  "budget": "2000",
+  "reference_types": [
+    "local_guide",
+    "poi",
+    "route",
+    "weather"
+  ],
+  "trace": [
+    {
+      "node": "coordinator",
+      "seconds": 0.0
+    },
+    {
+      "node": "attraction",
+      "seconds": 3.55
+    },
+    {
+      "node": "weather",
+      "seconds": 4.151
+    },
+    {
+      "node": "collector",
+      "seconds": 0.0
+    },
+    {
+      "node": "budget",
+      "seconds": 4.123
+    },
+    {
+      "node": "route",
+      "seconds": 0.262
+    },
+    {
+      "node": "planner",
+      "seconds": 2.635
+    },
+    {
+      "node": "validator",
+      "seconds": 0.0
+    },
+    {
+      "node": "planner",
+      "seconds": 2.478
+    },
+    {
+      "node": "validator",
+      "seconds": 0.0
+    },
+    {
+      "model_calls": 5,
+      "tool_calls": 7,
+      "model_usage": [
+        {
+          "role": "attraction",
+          "seconds": 2.445,
+          "input_tokens": 3455,
+          "output_tokens": 260
+        },
+        {
+          "role": "weather",
+          "seconds": 3.52,
+          "input_tokens": 900,
+          "output_tokens": 348
+        },
+        {
+          "role": "budget",
+          "seconds": 4.121,
+          "input_tokens": 764,
+          "output_tokens": 362
+        },
+        {
+          "role": "planner",
+          "seconds": 2.633,
+          "input_tokens": 2449,
+          "output_tokens": 321
+        },
+        {
+          "role": "planner",
+          "seconds": 2.476,
+          "input_tokens": 2483,
+          "output_tokens": 349
+        }
+      ]
+    }
+  ],
+  "note": "Costs and opening hours remain unverified; place IDs, coordinates, routes and in-range forecasts are from Amap"
+}
