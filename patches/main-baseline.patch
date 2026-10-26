@@ -1228,6 +1228,104 @@ index 0000000..fc3dbb5
 +    costs = estimate_budget(req, days*activities)
 +    assert costs.estimated_max == sum(item.estimated_max for item in costs.items)
 +    assert all(item.basis == "planning_assumption" for item in costs.items)
+diff --git a/aggentic_RAG/backend/tests/test_tripmind_llm.py b/aggentic_RAG/backend/tests/test_tripmind_llm.py
+new file mode 100644
+index 0000000..4d432a8
+--- /dev/null
++++ b/aggentic_RAG/backend/tests/test_tripmind_llm.py
+@@ -0,0 +1,92 @@
++from types import SimpleNamespace
++import pytest
++from pydantic import ValidationError
++from travel_agent.tripmind.workflow import LLM, Advice, StructuredOutputError
++
++
++class StructuredStub:
++    def __init__(self, outputs):
++        self.outputs = iter(outputs)
++        self.messages = []
++
++    def with_structured_output(self, schema, **kwargs):
++        self.schema = schema
++        return self
++
++    async def ainvoke(self, messages, **kwargs):
++        self.messages.append(list(messages))
++        value = next(self.outputs)
++        if isinstance(value, Exception):
++            raise value
++        raw = SimpleNamespace(usage_metadata={"input_tokens": 3, "output_tokens": 2},
++                              response_metadata={"finish_reason": "tool_calls"})
++        if value is None:
++            return {"raw": raw, "parsed": None, "parsing_error": None}
++        try:
++            return {"raw": raw, "parsed": self.schema.model_validate(value), "parsing_error": None}
++        except ValidationError as exc:
++            return {"raw": raw, "parsed": None, "parsing_error": exc}
++
++
++def install(monkeypatch, outputs):
++    from app.services import model_config_service
++    stub = StructuredStub(outputs)
++    monkeypatch.setattr(model_config_service, "get_llm_for_module", lambda name: stub)
++    return stub
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("invalid", [
++    {"recommendations": ["建议"] * 6},
++    {"recommendations": [{"text": "建议"}]},
++    {"recommendations": ["建议"], "estimated_max": "0"},
++    {"recommendations": []},
++    None,
++])
++async def test_malformed_advice_is_corrected_once_without_changing_cost_input(monkeypatch, invalid):
++    stub = install(monkeypatch, [invalid, {"recommendations": ["核实费用"]}])
++    llm = LLM()
++    payload = {"computed_estimates": {"estimated_max": "680"}}
++    result = await llm.ask("budget", Advice, payload)
++    assert result.recommendations == ["核实费用"]
++    assert llm.calls == 2 and len(llm.metrics) == 2
++    assert [m["structured_valid"] for m in llm.metrics] == [False, True]
++    assert stub.messages[0][1].content == stub.messages[1][1].content
++    assert payload["computed_estimates"]["estimated_max"] == "680"
++    assert '"maxItems": 5' in stub.messages[1][-1].content
++
++
++@pytest.mark.asyncio
++async def test_failed_repair_is_bounded_and_all_attempt_usage_is_counted(monkeypatch):
++    stub = install(monkeypatch, [None, None])
++    llm = LLM()
++    with pytest.raises(StructuredOutputError, match="预算.*自动修复"):
++        await llm.ask("budget", Advice, {})
++    assert llm.calls == len(stub.messages) == 2
++    assert sum(item["input_tokens"] for item in llm.metrics) == 6
++
++
++@pytest.mark.asyncio
++async def test_repair_cannot_exceed_total_model_call_limit(monkeypatch):
++    stub = install(monkeypatch, [None])
++    llm = LLM(); llm.calls = 7
++    with pytest.raises(ValueError, match="上限"):
++        await llm.ask("budget", Advice, {})
++    assert llm.calls == 8 and len(stub.messages) == 1
++
++
++@pytest.mark.asyncio
++async def test_network_failure_is_not_treated_as_schema_failure(monkeypatch):
++    stub = install(monkeypatch, [TimeoutError("upstream timeout")])
++    with pytest.raises(TimeoutError):
++        await LLM().ask("budget", Advice, {})
++    assert len(stub.messages) == 1
++
++
++@pytest.mark.asyncio
++async def test_diagnostics_do_not_log_model_values_or_raw_exception(monkeypatch, caplog):
++    install(monkeypatch, [{"recommendations": ["secret-private-model-output"] * 6},
++                          {"recommendations": ["核实费用"]}])
++    await LLM().ask("budget", Advice, {})
++    assert "too_long" in caplog.text
++    assert "secret-private-model-output" not in caplog.text
 diff --git a/aggentic_RAG/backend/tests/test_tripmind_providers.py b/aggentic_RAG/backend/tests/test_tripmind_providers.py
 new file mode 100644
 index 0000000..fb433b5
@@ -1493,10 +1591,10 @@ index 0000000..ce52f69
 +        assert (await c.delete(f"/api/tripmind/plans/{plan_id}", headers=headers)).status_code == 204
 diff --git a/aggentic_RAG/backend/tests/test_tripmind_workflow.py b/aggentic_RAG/backend/tests/test_tripmind_workflow.py
 new file mode 100644
-index 0000000..930e6a8
+index 0000000..5b05f98
 --- /dev/null
 +++ b/aggentic_RAG/backend/tests/test_tripmind_workflow.py
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,147 @@
 +import asyncio
 +from datetime import datetime, timezone
 +import pytest
@@ -1600,6 +1698,50 @@ index 0000000..930e6a8
 +    with pytest.raises(ValueError, match="超过预算"):
 +        await generate(req(budget="100"), FakeProviders(), llm)
 +    assert llm.calls == 0
++
++
++class BudgetFormatFailure(FakeLLM):
++    async def ask(self, role, schema, payload):
++        from travel_agent.tripmind.workflow import StructuredOutputError
++        if role == "budget":
++            self.calls += 2
++            raise StructuredOutputError("预算格式自动修复失败")
++        return await super().ask(role, schema, payload)
++
++
++@pytest.mark.asyncio
++async def test_optional_budget_prose_failure_keeps_exact_estimates_and_valid_plan():
++    from travel_agent.tripmind.validation import estimate_budget
++    request = req()
++    plan = await generate(request, FakeProviders(), BudgetFormatFailure())
++    expected = estimate_budget(request, 4)
++    assert plan.validation.passed
++    assert plan.costs.items == expected.items
++    assert plan.costs.estimated_max == expected.estimated_max == 680
++    assert plan.costs.estimated_min == expected.estimated_min
++    assert "未生成专家建议" in plan.costs.recommendations[0]
++    budget_trace = next(item for item in plan.trace if item.get("node") == "budget")
++    assert budget_trace["advice_status"] == "rule_based"
++
++
++@pytest.mark.asyncio
++async def test_budget_fallback_never_bypasses_budget_limit():
++    llm = BudgetFormatFailure()
++    with pytest.raises(ValueError, match="超过预算"):
++        await generate(req(budget="100"), FakeProviders(), llm)
++    assert llm.calls == 0
++
++
++@pytest.mark.asyncio
++async def test_non_budget_structured_failure_still_rejects_plan():
++    from travel_agent.tripmind.workflow import StructuredOutputError
++    class WeatherFormatFailure(FakeLLM):
++        async def ask(self, role, schema, payload):
++            if role == "weather":
++                raise StructuredOutputError("天气格式自动修复失败")
++            return await super().ask(role, schema, payload)
++    with pytest.raises(StructuredOutputError, match="天气"):
++        await generate(req(), FakeProviders(), WeatherFormatFailure())
 diff --git a/aggentic_RAG/frontend/src/views/TripMindView.vue b/aggentic_RAG/frontend/src/views/TripMindView.vue
 new file mode 100644
 index 0000000..6adbb9d
@@ -2597,20 +2739,21 @@ index 0000000..965deeb
 +    return ValidationReport(passed=not issues, issues=issues, warnings=warnings)
 diff --git a/aggentic_RAG/travel_agent/tripmind/workflow.py b/aggentic_RAG/travel_agent/tripmind/workflow.py
 new file mode 100644
-index 0000000..aa906a7
+index 0000000..3376fe0
 --- /dev/null
 +++ b/aggentic_RAG/travel_agent/tripmind/workflow.py
-@@ -0,0 +1,254 @@
+@@ -0,0 +1,296 @@
 +"""Independent bounded V2 StateGraph; upstream V1 is never called as a subgraph."""
 +from __future__ import annotations
 +import asyncio
 +import json
++import logging
 +import math
 +import operator
 +from datetime import date, time, timedelta
 +from typing import Annotated, TypedDict
 +from uuid import uuid4, uuid5, UUID
-+from pydantic import Field
++from pydantic import Field, ValidationError
 +from langgraph.graph import StateGraph, START, END
 +from .models import Model, TravelRequest, Poi, Evidence, Transfer, Activity, DayPlan, ItineraryPlan, ValidationIssue, ValidationReport
 +from .providers import Providers
@@ -2623,7 +2766,7 @@ index 0000000..aa906a7
 +
 +
 +class Advice(Model):
-+    recommendations: list[str] = Field(min_length=1, max_length=5)
++    recommendations: list[str] = Field(min_length=1, max_length=5, description="1至5条简明中文建议，每条必须为字符串；只返回recommendations字段，不添加费用等其他字段")
 +
 +
 +class ActivityDraft(Model):
@@ -2650,6 +2793,7 @@ index 0000000..aa906a7
 +    evidence: list[dict]
 +    route_result: list[dict]
 +    budget_result: dict
++    budget_advice_status: str
 +    plan: dict
 +    draft_errors: list[str]
 +    validation: dict
@@ -2666,28 +2810,57 @@ index 0000000..aa906a7
 +}
 +
 +
++class StructuredOutputError(ValueError):
++    """The model failed schema validation after a bounded correction attempt."""
++
++
 +class LLM:
 +    def __init__(self):
 +        self.calls = 0
 +        self.metrics = []
 +
 +    async def ask(self, role, schema, payload):
-+        if self.calls >= 8:
-+            raise ValueError("模型调用已达上限，请简化请求后重试")
-+        self.calls += 1
 +        from time import perf_counter
 +        from langchain_core.messages import SystemMessage, HumanMessage
 +        from app.services.model_config_service import get_llm_for_module
-+        model = get_llm_for_module("v2_" + role)
-+        start = perf_counter()
-+        response = await model.with_structured_output(schema, method="function_calling", include_raw=True).ainvoke([
-+            SystemMessage(content=PROMPTS[role]), HumanMessage(content=json.dumps(payload, ensure_ascii=False, default=str))], max_tokens=6000)
-+        if response.get("parsing_error") or response.get("parsed") is None:
-+            raise ValueError(f"{role}专家未返回合格结构，请重试")
-+        raw = response.get("raw")
-+        usage = getattr(raw, "usage_metadata", None) or {}
-+        self.metrics.append({"role": role, "seconds": round(perf_counter()-start, 3), "input_tokens": usage.get("input_tokens", 0), "output_tokens": usage.get("output_tokens", 0)})
-+        return response["parsed"]
++        logger = logging.getLogger("travel-api")
++        messages = [SystemMessage(content=PROMPTS[role]),
++                    HumanMessage(content=json.dumps(payload, ensure_ascii=False, default=str))]
++        structured = None
++        for attempt in range(2):
++            if self.calls >= 8:
++                raise ValueError("模型调用已达上限，请简化请求后重试")
++            self.calls += 1
++            if structured is None:
++                structured = get_llm_for_module("v2_" + role).with_structured_output(
++                    schema, method="function_calling", include_raw=True)
++            start = perf_counter()
++            response = await structured.ainvoke(messages, max_tokens=6000)
++            raw = response.get("raw")
++            usage = getattr(raw, "usage_metadata", None) or {}
++            error = response.get("parsing_error")
++            parsed = response.get("parsed")
++            valid = error is None and parsed is not None
++            # Do not log model text, tool arguments, user preferences, or exception messages.
++            codes = sorted({item["type"] for item in error.errors()}) if isinstance(error, ValidationError) else []
++            self.metrics.append({"role": role, "attempt": attempt + 1,
++                                 "seconds": round(perf_counter()-start, 3),
++                                 "input_tokens": usage.get("input_tokens", 0),
++                                 "output_tokens": usage.get("output_tokens", 0),
++                                 "structured_valid": valid})
++            if valid:
++                return parsed
++            logger.warning("[tripmind] invalid_structured_output role=%s attempt=%s error_type=%s codes=%s finish_reason=%s",
++                           role, attempt + 1, type(error).__name__ if error else "missing_tool_output",
++                           codes, (getattr(raw, "response_metadata", None) or {}).get("finish_reason", "unknown"))
++            if attempt == 0:
++                messages.append(SystemMessage(content=(
++                    "上一次工具返回未通过结构校验。请重新调用同一个工具，严格按以下JSON Schema返回参数，"
++                    "不得增加字段、返回普通文本或在数组中放入错误类型。注意数组条数、字符串长度和数值上下界。"
++                    "校验错误类型：" + json.dumps(codes) + "。Schema：" +
++                    json.dumps(schema.model_json_schema(), ensure_ascii=False))))
++        label = {"budget": "预算", "weather": "天气", "attraction": "景点", "planner": "行程", "editor": "修改解析"}.get(role, role)
++        raise StructuredOutputError(f"{label}专家返回格式不合格，自动修复后仍未通过，请重试")
 +
 +
 +def ordered_groups(pois, count):
@@ -2769,9 +2942,18 @@ index 0000000..aa906a7
 +    async def budget(state):
 +        req = TravelRequest.model_validate(state["request"])
 +        result = estimate_budget(req, len(state["attraction_result"]["pois"]))
-+        advice = await llm.ask("budget", Advice, {"request": req.model_dump(mode="json"), "computed_estimates": result.model_dump(mode="json")})
-+        result.recommendations = advice.recommendations
-+        return {"budget_result": result.model_dump(mode="json")}
++        try:
++            advice = await llm.ask("budget", Advice, {"request": req.model_dump(mode="json"), "computed_estimates": result.model_dump(mode="json")})
++            result.recommendations = advice.recommendations
++            status = "model"
++        except StructuredOutputError:
++            # Optional prose must not invalidate program-computed, validated cost estimates.
++            status = "rule_based"
++            result.recommendations = [
++                "预算专家的文字建议未通过格式校验，已使用程序计算的费用估算继续规划；未生成专家建议。",
++                f"当前费用估算为{result.estimated_min}至{result.estimated_max}元，输入预算为{req.budget}元；请按各项估算假设预留费用。",
++                "费用并非实时报价；出行前核实票价、住宿和预约，不含往返目的地的大交通及购物。"]
++        return {"budget_result": result.model_dump(mode="json"), "budget_advice_status": status}
 +
 +    async def planner(state):
 +        req = TravelRequest.model_validate(state["request"])
@@ -2830,6 +3012,8 @@ index 0000000..aa906a7
 +            result = await fn(state)
 +            elapsed = round(perf_counter()-start, 3)
 +            detail = {"passed": result["validation"]["passed"], "issue_codes": [i["code"] for i in result["validation"]["issues"]]} if "validation" in result else {}
++            if "budget_advice_status" in result:
++                detail["advice_status"] = result["budget_advice_status"]
 +            if emit: await emit({"type": "progress", "node": name, "status": "complete", "seconds": elapsed, **detail})
 +            return {**result, "trace": [{"node": name, "seconds": elapsed, **detail}]}
 +        return run

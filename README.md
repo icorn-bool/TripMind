@@ -60,7 +60,7 @@ cd E:\AI-Agent\TripMind
 
 ## 验收结果与边界
 
-- 主后端 **170 项通过**；新增 `travel_agent.tripmind` 核心语句覆盖率 **93.78%**，不代表整个仓库覆盖率。
+- 主后端 **182 项通过**；新增 `travel_agent.tripmind` 核心语句覆盖率 **94.12%**，不代表整个仓库覆盖率。
 - DeepSeek/高德真实生成、局部修改、跨用户隔离、冲突拒绝、恢复到新版本及重启持久化通过；浏览器桌面/390px 手机交互通过。
 - 中文 RAG：21 个原始资料文件、41 块；50 个回归问题文档 Recall@5=1.0。标注由开发代理编写，未经独立人工审核，不能据此声称 V2 推荐质量优于 V1。
 - 30 个明确使用离线模型和工具夹具的规则场景全部符合预期；生产前端构建和实际私密 Key 扫描通过。
@@ -81,3 +81,5 @@ cd E:\AI-Agent\TripMind
 三仓库保留独立 Git 历史及固定 SHA，详见 `repos.lock.json`。主仓库 MIT 声明保留；另两个仓库未发现许可证文件，当前独立运行研究，未将其业务代码并入主项目。变更保存在根仓库累计补丁 `patches/main-baseline.patch`，setup 可重放；配置、数据库、缓存和日志不会提交。
 
 目录：`repos/` 源码；`scripts/` 运维与验收；`requirements/` 依赖锁；`patches/` 源码差异；`evals/` 回归数据；`deploy/` 容器配置；`docs/` 方案与证据；`runtime/` 隔离运行环境；`output/playwright/` 浏览器截图。
+
+默认表单预算专家结构故障已修复；真实默认参数连续3次通过，含一次首轮异常自动修复。详见 [修复记录](docs/budget-structure-fix.md)。

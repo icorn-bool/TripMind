@@ -3,14 +3,14 @@
   "timezone": "Asia/Shanghai",
   "scope": "local_tripmind_v2_delivery",
   "main_backend_tests": {
-    "passed": 170,
+    "passed": 182,
     "failed": 0
   },
   "core_statement_coverage": {
     "package": "travel_agent.tripmind",
-    "covered": 648,
-    "total": 691,
-    "percent": 93.77713458755427
+    "covered": 672,
+    "total": 714,
+    "percent": 94.11764705882352
   },
   "tripbreeze_backend_tests": {
     "passed": 453,
@@ -76,5 +76,12 @@
     "In-flight jobs are in memory and do not resume after process restart",
     "No public deployment"
   ],
-  "production_spa_and_api_404": "passed_after_Windows_separator_fix"
+  "production_spa_and_api_404": "passed_after_Windows_separator_fix",
+  "budget_structure_fix": {
+    "automatic_schema_repair": "passed_with_real_first_attempt_failure",
+    "default_form_live_runs_passed": 3,
+    "default_form_live_runs": 3,
+    "budget_prose_fallback": "passed_in_fault_injection_tests",
+    "budget_checks_unchanged": true
+  }
 }

@@ -1,0 +1,161 @@
+{
+  "recorded_at": "2026-10-26T08:49:15.447905+00:00",
+  "request": {
+    "destination": "杭州",
+    "origin": "",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-28",
+    "travelers": 1,
+    "budget": "2000",
+    "preferences": [
+      "历史文化",
+      "自然风光"
+    ],
+    "transport": "walking",
+    "needs_lodging": true,
+    "indoor_only": false,
+    "activities_per_day": 2,
+    "daily_start": "09:00",
+    "daily_end": "18:00"
+  },
+  "runs_requested": 3,
+  "runs_passed": 3,
+  "results": [
+    {
+      "run": 1,
+      "passed": true,
+      "seconds": 10.4,
+      "budget_advice_status": "model",
+      "estimated_max": "680",
+      "budget": "2000",
+      "model_usage": [
+        {
+          "role": "attraction",
+          "attempt": 1,
+          "seconds": 2.68,
+          "input_tokens": 4130,
+          "output_tokens": 287,
+          "structured_valid": true
+        },
+        {
+          "role": "weather",
+          "attempt": 1,
+          "seconds": 3.184,
+          "input_tokens": 934,
+          "output_tokens": 302,
+          "structured_valid": true
+        },
+        {
+          "role": "budget",
+          "attempt": 1,
+          "seconds": 3.507,
+          "input_tokens": 798,
+          "output_tokens": 311,
+          "structured_valid": true
+        },
+        {
+          "role": "planner",
+          "attempt": 1,
+          "seconds": 3.007,
+          "input_tokens": 2366,
+          "output_tokens": 357,
+          "structured_valid": true
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "seconds": 12.37,
+      "budget_advice_status": "model",
+      "estimated_max": "680",
+      "budget": "2000",
+      "model_usage": [
+        {
+          "role": "weather",
+          "attempt": 1,
+          "seconds": 3.018,
+          "input_tokens": 934,
+          "output_tokens": 271,
+          "structured_valid": true
+        },
+        {
+          "role": "attraction",
+          "attempt": 1,
+          "seconds": 3.72,
+          "input_tokens": 3459,
+          "output_tokens": 414,
+          "structured_valid": true
+        },
+        {
+          "role": "budget",
+          "attempt": 1,
+          "seconds": 3.15,
+          "input_tokens": 798,
+          "output_tokens": 323,
+          "structured_valid": false
+        },
+        {
+          "role": "budget",
+          "attempt": 2,
+          "seconds": 2.341,
+          "input_tokens": 956,
+          "output_tokens": 215,
+          "structured_valid": true
+        },
+        {
+          "role": "planner",
+          "attempt": 1,
+          "seconds": 2.711,
+          "input_tokens": 2233,
+          "output_tokens": 354,
+          "structured_valid": true
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "seconds": 8.91,
+      "budget_advice_status": "model",
+      "estimated_max": "680",
+      "budget": "2000",
+      "model_usage": [
+        {
+          "role": "attraction",
+          "attempt": 1,
+          "seconds": 2.682,
+          "input_tokens": 3459,
+          "output_tokens": 285,
+          "structured_valid": true
+        },
+        {
+          "role": "weather",
+          "attempt": 1,
+          "seconds": 3.083,
+          "input_tokens": 934,
+          "output_tokens": 303,
+          "structured_valid": true
+        },
+        {
+          "role": "budget",
+          "attempt": 1,
+          "seconds": 3.211,
+          "input_tokens": 798,
+          "output_tokens": 334,
+          "structured_valid": true
+        },
+        {
+          "role": "planner",
+          "attempt": 1,
+          "seconds": 2.193,
+          "input_tokens": 2396,
+          "output_tokens": 327,
+          "structured_valid": true
+        }
+      ]
+    }
+  ],
+  "external_calls": "real DeepSeek and Amap",
+  "test_account_cleaned": true
+}
