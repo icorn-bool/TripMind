@@ -34,12 +34,30 @@ async def probe():
     if os.getenv("AMAP_WEB_SERVICE_KEY"):
         from travel_agent.tools.amap_adapter import AmapRestAdapter
         adapter = AmapRestAdapter(os.environ["AMAP_WEB_SERVICE_KEY"])
-        for name, params in [("maps_text_search", {"keywords": "西湖", "city": "杭州"}), ("maps_weather", {"city": "杭州"})]:
+        locations = []
+        for name, params in [("maps_text_search", {"keywords": "断桥残雪", "city": "杭州"}), ("maps_text_search", {"keywords": "平湖秋月", "city": "杭州"}), ("maps_weather", {"city": "杭州"})]:
             try:
                 result = await adapter.call_tool(name, params)
-                report["checks"].append({"service": name, "passed": True, "provider": result["provider"]})
+                detail = {"service": name, "passed": True, "provider": result["provider"]}
+                if name == "maps_text_search":
+                    pois = result.get("pois") or []
+                    assert pois and pois[0].get("id") and pois[0].get("location")
+                    locations.append(pois[0]["location"])
+                    detail.update(poi_id=pois[0]["id"], name=pois[0]["name"])
+                else:
+                    assert result.get("forecasts")
+                    detail["forecast_dates"] = [day["date"] for day in result["forecasts"]]
+                report["checks"].append(detail)
             except Exception as exc:
                 report["checks"].append({"service": name, "passed": False, "error_type": type(exc).__name__})
+        if len(locations) == 2:
+            try:
+                result = await adapter.call_tool("maps_direction_walking", {"origin": locations[0], "destination": locations[1]})
+                paths = result.get("route", {}).get("paths") or []
+                assert paths and int(paths[0]["duration"]) >= 0
+                report["checks"].append({"service": "maps_direction_walking", "passed": True, "distance_m": paths[0]["distance"], "duration_seconds": paths[0]["duration"]})
+            except Exception as exc:
+                report["checks"].append({"service": "maps_direction_walking", "passed": False, "error_type": type(exc).__name__})
     else:
         report["checks"].append({"service": "amap", "passed": False, "state": "missing_key"})
 

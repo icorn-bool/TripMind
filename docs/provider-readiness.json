@@ -1,11 +1,11 @@
 {
-  "recorded_at": "2026-10-26T03:39:23.260421+00:00",
+  "recorded_at": "2026-10-26T05:17:04.921559+00:00",
   "live": true,
   "provider": "deepseek",
   "base_url": "https://api.deepseek.com",
   "model": "deepseek-flash",
   "chat_key_configured": true,
-  "amap_key_configured": false,
+  "amap_key_configured": true,
   "embedding_provider": "local",
   "checks": [
     {
@@ -13,9 +13,35 @@
       "passed": true
     },
     {
-      "service": "amap",
-      "passed": false,
-      "state": "missing_key"
+      "service": "maps_text_search",
+      "passed": true,
+      "provider": "amap",
+      "poi_id": "B023B01EE6",
+      "name": "杭州西湖风景名胜区-断桥残雪"
+    },
+    {
+      "service": "maps_text_search",
+      "passed": true,
+      "provider": "amap",
+      "poi_id": "B0FFG8VHVC",
+      "name": "平湖秋月停车场"
+    },
+    {
+      "service": "maps_weather",
+      "passed": true,
+      "provider": "amap",
+      "forecast_dates": [
+        "2026-10-26",
+        "2026-10-27",
+        "2026-10-28",
+        "2026-10-29"
+      ]
+    },
+    {
+      "service": "maps_direction_walking",
+      "passed": true,
+      "distance_m": "921",
+      "duration_seconds": "737"
     }
   ]
 }

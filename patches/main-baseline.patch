@@ -633,12 +633,95 @@ index 0000000..16b1de8
 +    service, _ = deepseek
 +    service.update_model_config({"planner": {"model": "custom-deepseek-model"}})
 +    assert service.get_module_config("planner")["model"] == "custom-deepseek-model"
+diff --git a/aggentic_RAG/backend/tests/test_tripmind_contracts.py b/aggentic_RAG/backend/tests/test_tripmind_contracts.py
+new file mode 100644
+index 0000000..fc3dbb5
+--- /dev/null
++++ b/aggentic_RAG/backend/tests/test_tripmind_contracts.py
+@@ -0,0 +1,77 @@
++from datetime import date, datetime, time, timezone
++from decimal import Decimal
++import pytest
++from pydantic import ValidationError
++from travel_agent.tripmind.models import TravelRequest, ItineraryPlan, DayPlan, Activity, Evidence, Transfer, ValidationReport
++from travel_agent.tripmind.validation import estimate_budget, validate_plan
++from travel_agent.tripmind.providers import useful_poi
++
++
++def request(**overrides):
++    return TravelRequest.model_validate({"destination": "杭州", "start_date": "2030-05-01", "end_date": "2030-05-02", "budget": "1000.00", **overrides})
++
++
++def valid_plan():
++    req = request()
++    refs, days = [], []
++    now = datetime.now(timezone.utc)
++    for d in range(2):
++        activities = []
++        for n in range(2):
++            pid = f"poi-{d}-{n}"
++            fields = {"poi_id": pid, "name": pid, "longitude": 120.1+n/100, "latitude": 30.1, "indoor": True}
++            refs.append(Evidence(source_id=pid, source_type="poi", provider="amap", source_url="https://restapi.amap.com/v3/place/text", retrieved_at=now, fields=fields))
++            activities.append(Activity(activity_id=pid, poi_id=pid, name=pid, longitude=fields["longitude"], latitude=30.1,
++                                       start_time=time(9 if n == 0 else 13, 0), end_time=time(11 if n == 0 else 15, 0), indoor=True,
++                                       reason="历史文化", references=[pid]))
++        transfer = Transfer(from_poi_id=activities[0].poi_id, to_poi_id=activities[1].poi_id, mode="walking", duration_minutes=30, distance_meters=2000, source_id=f"route-{d}")
++        refs.append(Evidence(source_id=transfer.source_id, source_type="route", provider="amap", source_url="https://restapi.amap.com/v3/direction/walking", retrieved_at=now, fields=transfer.model_dump()))
++        days.append(DayPlan(date=date(2030,5,1+d), activities=activities, transfers=[transfer], weather={"status": "unavailable"}))
++    return ItineraryPlan(request=req, days=days, costs=estimate_budget(req,4), references=refs, validation=ValidationReport(passed=False))
++
++
++@pytest.mark.parametrize("overrides", [
++    {"end_date": "2030-05-01"}, {"end_date": "2030-05-08"}, {"budget": "-1"}, {"budget": "1.001"},
++    {"travelers": True}, {"travelers": "2"}, {"currency": "USD"}, {"daily_start": "18:00", "daily_end": "09:00"},
++    {"destination": "杭州、苏州"}, {"unknown": "field"}, {"preferences": [" "]},
++])
++def test_invalid_requests_are_rejected(overrides):
++    with pytest.raises(ValidationError): request(**overrides)
++
++
++def test_valid_plan_and_decimal_budget():
++    plan = valid_plan()
++    assert validate_plan(plan).passed
++    assert plan.costs.estimated_max == Decimal("680")
++    assert ItineraryPlan.model_validate_json(plan.model_dump_json()).costs == plan.costs
++
++
++@pytest.mark.parametrize("mutation,code", [
++    (lambda p: setattr(p.costs, "estimated_max", Decimal("1")), "budget_sum"),
++    (lambda p: setattr(p.request, "budget", Decimal("100")), "budget_limit"),
++    (lambda p: setattr(p.days[0].activities[1], "start_time", time(11, 5)), "time_overlap"),
++    (lambda p: setattr(p.days[0].activities[0], "name", "编造景点"), "poi_mismatch"),
++    (lambda p: p.references.pop(0), "source_missing"),
++    (lambda p: setattr(p.days[0].transfers[0], "duration_minutes", 1), "route_mismatch"),
++    (lambda p: setattr(p.days[1], "date", date(2030,5,3)), "dates"),
++    (lambda p: setattr(p.days[1].activities[0], "activity_id", p.days[0].activities[0].activity_id), "duplicate_activity"),
++    (lambda p: setattr(p.days[0], "weather", {"status": "forecast", "source_id": "missing", "data": {"date": "2030-05-01", "dayweather": "晴"}}), "weather_source"),
++])
++def test_hard_rules_catch_real_conflicts(mutation, code):
++    plan = valid_plan(); mutation(plan)
++    report = validate_plan(plan)
++    assert not report.passed
++    assert code in {issue.code for issue in report.issues}
++
++
++@pytest.mark.parametrize("name", ["西湖停车场", "西湖售票处", "博物馆出入口", "断桥公交站", "景区厕所"])
++def test_ancillary_pois_are_not_attractions(name):
++    assert not useful_poi({"name": name, "typecode": "110000"})
++
++
++@pytest.mark.parametrize("people,days,activities", [(1,2,1), (2,3,2), (5,7,3), (20,7,3)])
++def test_group_budget_sums_and_nights(people, days, activities):
++    req = request(travelers=people, end_date=f"2030-05-{days:02d}", activities_per_day=activities, budget="100000.00")
++    costs = estimate_budget(req, days*activities)
++    assert costs.estimated_max == sum(item.estimated_max for item in costs.items)
++    assert all(item.basis == "planning_assumption" for item in costs.items)
 diff --git a/aggentic_RAG/travel_agent/tools/amap_adapter.py b/aggentic_RAG/travel_agent/tools/amap_adapter.py
 new file mode 100644
-index 0000000..e177f4e
+index 0000000..581220d
 --- /dev/null
 +++ b/aggentic_RAG/travel_agent/tools/amap_adapter.py
-@@ -0,0 +1,87 @@
+@@ -0,0 +1,95 @@
 +"""Amap REST adapter preserving the existing Gaode MCP tool contract."""
 +from datetime import datetime, timezone
 +import re
@@ -646,7 +729,7 @@ index 0000000..e177f4e
 +
 +
 +class AmapRestAdapter:
-+    TOOL_NAMES = ("maps_text_search", "maps_geo", "maps_weather", "maps_direction_driving", "maps_direction_walking")
++    TOOL_NAMES = ("maps_text_search", "maps_geo", "maps_weather", "maps_direction_driving", "maps_direction_walking", "maps_direction_transit_integrated")
 +
 +    def __init__(self, api_key: str, transport=None):
 +        self._api_key = api_key
@@ -689,6 +772,8 @@ index 0000000..e177f4e
 +            params = {"keywords": keywords, "offset": 10, "page": 1, "extensions": "all"}
 +            if arguments.get("city"):
 +                params.update(city=arguments["city"], citylimit="true")
++            if arguments.get("types"):
++                params["types"] = arguments["types"]
 +            return await self._get("/v3/place/text", params)
 +        if name == "maps_geo":
 +            if not arguments.get("address"):
@@ -719,6 +804,12 @@ index 0000000..e177f4e
 +            destination = self._coordinate(arguments.get("destination"))
 +            mode = "driving" if name.endswith("driving") else "walking"
 +            return await self._get(f"/v3/direction/{mode}", {"origin": origin, "destination": destination})
++        if name == "maps_direction_transit_integrated":
++            origin = self._coordinate(arguments.get("origin"))
++            destination = self._coordinate(arguments.get("destination"))
++            if not arguments.get("city"):
++                raise ValueError("Transit city is required")
++            return await self._get("/v3/direction/transit/integrated", {"origin": origin, "destination": destination, "city": arguments["city"], "strategy": 0})
 +        raise ValueError("Unsupported Amap tool")
 +
 +    async def list_tools(self):
@@ -752,3 +843,426 @@ index 0000000..37d2cd3
 +            raise ValueError("DashScope embedding requires DASHSCOPE_API_KEY; use EMBEDDING_PROVIDER=local for local inference")
 +        return DashScopeEmbeddings(model=settings.EMBEDDING_MODEL, dashscope_api_key=key)
 +    raise ValueError("EMBEDDING_PROVIDER must be local or dashscope")
+diff --git a/aggentic_RAG/travel_agent/tripmind/__init__.py b/aggentic_RAG/travel_agent/tripmind/__init__.py
+new file mode 100644
+index 0000000..2295e08
+--- /dev/null
++++ b/aggentic_RAG/travel_agent/tripmind/__init__.py
+@@ -0,0 +1 @@
++"""TripMind V2: contracts, grounded planning, validation and versioned storage."""
+diff --git a/aggentic_RAG/travel_agent/tripmind/models.py b/aggentic_RAG/travel_agent/tripmind/models.py
+new file mode 100644
+index 0000000..609248d
+--- /dev/null
++++ b/aggentic_RAG/travel_agent/tripmind/models.py
+@@ -0,0 +1,181 @@
++from __future__ import annotations
++from datetime import date, datetime, time, timezone
++from decimal import Decimal
++from typing import Literal
++from uuid import uuid4
++from pydantic import BaseModel, ConfigDict, Field, model_validator, field_validator
++
++
++class Model(BaseModel):
++    model_config = ConfigDict(extra="forbid", validate_assignment=True)
++
++
++class TravelRequest(Model):
++    destination: str = Field(min_length=2, max_length=30)
++    origin: str = Field(default="", max_length=30)
++    start_date: date
++    end_date: date
++    travelers: int = Field(default=1, ge=1, le=20, strict=True)
++    budget: Decimal = Field(gt=0, le=1000000, decimal_places=2)
++    currency: Literal["CNY"] = "CNY"
++    preferences: list[str] = Field(default_factory=list, max_length=10)
++    transport: Literal["walking", "driving", "transit"] = "walking"
++    needs_lodging: bool = True
++    indoor_only: bool = False
++    daily_start: time = time(9, 0)
++    daily_end: time = time(18, 0)
++    activities_per_day: int = Field(default=2, ge=1, le=3, strict=True)
++
++    @field_validator("destination", "origin")
++    @classmethod
++    def one_city(cls, value):
++        value = value.strip()
++        if any(marker in value for marker in [",", "，", "、", "→", "/", ";", "；", "\n"]):
++            raise ValueError("首版只支持一个国内城市")
++        return value
++
++    @field_validator("preferences")
++    @classmethod
++    def valid_preferences(cls, value):
++        if any(not item.strip() or len(item) > 50 for item in value):
++            raise ValueError("偏好不能为空且每项不超过50字")
++        return list(dict.fromkeys(item.strip() for item in value))
++
++    @model_validator(mode="after")
++    def valid_dates(self):
++        if not 2 <= self.day_count <= 7:
++            raise ValueError("行程应为同一城市的2至7天")
++        if self.daily_end <= self.daily_start:
++            raise ValueError("每日结束时间必须晚于开始时间")
++        if self.daily_start.second or self.daily_end.second or self.daily_start.tzinfo or self.daily_end.tzinfo:
++            raise ValueError("每日时间使用本地 HH:MM 格式")
++        return self
++
++    @property
++    def day_count(self):
++        return (self.end_date - self.start_date).days + 1
++
++
++class ToolResult(Model):
++    status: Literal["ok", "partial", "unavailable", "error"]
++    provider: str
++    data: dict = Field(default_factory=dict)
++    retrieved_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
++    source_url: str = ""
++    error: str | None = None
++
++
++class Evidence(Model):
++    source_id: str
++    source_type: Literal["poi", "weather", "route", "local_guide"]
++    provider: str
++    source_url: str
++    retrieved_at: datetime
++    valid_until: datetime | None = None
++    fields: dict
++
++
++class Poi(Model):
++    poi_id: str
++    name: str
++    longitude: float = Field(ge=-180, le=180)
++    latitude: float = Field(ge=-90, le=90)
++    address: str = ""
++    indoor: bool = False
++    source_id: str
++
++
++class CostItem(Model):
++    category: Literal["food", "lodging", "local_transport", "tickets"]
++    estimated_min: Decimal = Field(ge=0, decimal_places=2)
++    estimated_max: Decimal = Field(ge=0, decimal_places=2)
++    currency: Literal["CNY"] = "CNY"
++    basis: Literal["planning_assumption"] = "planning_assumption"
++    assumptions: str = Field(min_length=1)
++
++    @model_validator(mode="after")
++    def ordered(self):
++        if self.estimated_min > self.estimated_max:
++            raise ValueError("费用下界不能大于上界")
++        return self
++
++
++class BudgetBreakdown(Model):
++    items: list[CostItem]
++    estimated_min: Decimal = Field(ge=0, decimal_places=2)
++    estimated_max: Decimal = Field(ge=0, decimal_places=2)
++    currency: Literal["CNY"] = "CNY"
++    scope: str = "仅含行程内餐饮、住宿、市内交通和门票估算；不含往返目的地的大交通和购物"
++    recommendations: list[str] = Field(default_factory=list)
++
++
++class Transfer(Model):
++    from_poi_id: str
++    to_poi_id: str
++    mode: Literal["walking", "driving", "transit"]
++    duration_minutes: int = Field(ge=0)
++    distance_meters: int = Field(ge=0)
++    source_id: str
++    note: str = "地图服务时长为查询时估计，实际出行请预留缓冲"
++
++
++class Activity(Model):
++    activity_id: str
++    poi_id: str
++    name: str
++    longitude: float
++    latitude: float
++    start_time: time
++    end_time: time
++    indoor: bool
++    reason: str
++    references: list[str]
++    opening_hours_status: Literal["unverified"] = "unverified"
++
++
++class DayPlan(Model):
++    date: date
++    activities: list[Activity] = Field(min_length=1, max_length=3)
++    transfers: list[Transfer] = Field(default_factory=list)
++    weather: dict = Field(default_factory=dict)
++    notes: list[str] = Field(default_factory=list)
++
++
++class ValidationIssue(Model):
++    code: str
++    message: str
++    day: str | None = None
++
++
++class ValidationReport(Model):
++    passed: bool
++    issues: list[ValidationIssue] = Field(default_factory=list)
++    warnings: list[str] = Field(default_factory=list)
++
++
++class ItineraryPlan(Model):
++    plan_id: str = Field(default_factory=lambda: str(uuid4()))
++    version: int = Field(default=1, ge=1)
++    workflow_version: Literal["v2"] = "v2"
++    request: TravelRequest
++    days: list[DayPlan]
++    costs: BudgetBreakdown
++    references: list[Evidence]
++    validation: ValidationReport
++    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
++    change_summary: str = "首次生成"
++    trace: list[dict] = Field(default_factory=list)
++
++
++class ModifyRequest(Model):
++    expected_version: int = Field(ge=1)
++    day_index: int = Field(ge=0, le=6)
++    activity_id: str
++    keyword: str = Field(min_length=1, max_length=50)
++    indoor_only: bool = False
++    keep_budget: bool = True
++
++
++class RestoreRequest(Model):
++    expected_version: int = Field(ge=1)
++    target_version: int = Field(ge=1)
+diff --git a/aggentic_RAG/travel_agent/tripmind/providers.py b/aggentic_RAG/travel_agent/tripmind/providers.py
+new file mode 100644
+index 0000000..f02bba1
+--- /dev/null
++++ b/aggentic_RAG/travel_agent/tripmind/providers.py
+@@ -0,0 +1,138 @@
++"""Grounded provider boundary, reusing the upstream map adapter and RAG store."""
++from __future__ import annotations
++import asyncio
++from datetime import datetime, timezone
++import hashlib
++import json
++import math
++import os
++from pathlib import Path
++from urllib.parse import quote
++from .models import Evidence, Poi, Transfer, TravelRequest, ToolResult
++from ..tools.amap_adapter import AmapRestAdapter
++
++ANCILLARY = ("停车场", "出入口", "入口", "出口", "售票", "公交", "地铁", "厕所", "卫生间", "酒店", "宾馆", "餐厅", "饭店", "商店", "服务中心", "游客中心")
++INDOOR = ("博物馆", "美术馆", "科技馆", "纪念馆", "展览馆", "艺术馆")
++
++
++def useful_poi(raw: dict) -> bool:
++    name = raw.get("name", "")
++    return (isinstance(name, str) and not any(word in name for word in ANCILLARY)
++            and (str(raw.get("typecode", "")).startswith("11") or any(word in name for word in INDOOR)))
++
++
++def evidence_id(kind, key):
++    return f"{kind}:" + hashlib.sha256(key.encode()).hexdigest()[:24]
++
++
++class Providers:
++    def __init__(self, adapter=None):
++        self.adapter = adapter or AmapRestAdapter(os.getenv("AMAP_WEB_SERVICE_KEY", ""))
++        self.calls = 0
++        self._cache = {}
++        self._limit = asyncio.Semaphore(4)
++
++    async def call(self, name, **params) -> ToolResult:
++        key = (name, json.dumps(params, sort_keys=True, ensure_ascii=False))
++        if key in self._cache:
++            return self._cache[key].model_copy(deep=True)
++        if self.calls >= 32:
++            return ToolResult(status="error", provider="amap", error="工具调用次数已达上限")
++        self.calls += 1
++        try:
++            async with self._limit:
++                raw = await self.adapter.call_tool(name, params)
++            result = ToolResult(status="ok", provider="amap", data=raw,
++                                retrieved_at=raw["retrieved_at"], source_url=raw["source_url"])
++        except Exception:
++            result = ToolResult(status="unavailable", provider="amap", error="地图服务暂不可用，请检查配额、服务权限或稍后重试")
++        self._cache[key] = result
++        return result.model_copy(deep=True)
++
++    async def search(self, city: str, keyword: str, indoor_only=False):
++        result = await self.call("maps_text_search", city=city, keywords=keyword)
++        if result.status != "ok":
++            raise ValueError(result.error)
++        pois, refs = [], []
++        for raw in result.data.get("pois") or []:
++            if not useful_poi(raw) or not raw.get("id"):
++                continue
++            indoor = any(word in raw["name"] for word in INDOOR)
++            if indoor_only and not indoor:
++                continue
++            try:
++                lng, lat = map(float, raw["location"].split(","))
++                source = evidence_id("poi", raw["id"])
++                poi = Poi(poi_id=raw["id"], name=raw["name"], longitude=lng, latitude=lat,
++                          address=raw.get("address") if isinstance(raw.get("address"), str) else "",
++                          indoor=indoor, source_id=source)
++            except (ValueError, KeyError, TypeError):
++                continue
++            pois.append(poi)
++            refs.append(Evidence(source_id=source, source_type="poi", provider="amap", source_url=result.source_url,
++                                 retrieved_at=result.retrieved_at, fields=poi.model_dump()))
++        return pois, refs
++
++    async def attractions(self, request: TravelRequest):
++        keywords = ["博物馆", "美术馆", "科技馆", "纪念馆"] if request.indoor_only else ["景点", "公园", "博物馆", "历史景点"]
++        if request.preferences and not request.indoor_only:
++            keywords[-1] = request.preferences[0]
++        results = await asyncio.gather(*(self.search(request.destination, key, request.indoor_only) for key in keywords), return_exceptions=True)
++        pois, refs = {}, {}
++        for result in results:
++            if isinstance(result, Exception):
++                continue
++            for poi in result[0]: pois[poi.poi_id] = poi
++            for ref in result[1]: refs[ref.source_id] = ref
++        needed = request.day_count * request.activities_per_day
++        if len(pois) < needed:
++            raise ValueError(f"仅获得{len(pois)}个可核验景点，少于所需{needed}个；请减少每日景点数或调整偏好")
++        return list(pois.values()), list(refs.values())
++
++    async def weather(self, request):
++        result = await self.call("maps_weather", city=request.destination)
++        if result.status != "ok":
++            return {}, [], ["天气查询失败；未生成天气预报，请在出行前核实"]
++        forecasts = {day["date"]: day for day in result.data.get("forecasts", []) if day.get("date")}
++        source = evidence_id("weather", request.destination + result.retrieved_at.isoformat())
++        ref = Evidence(source_id=source, source_type="weather", provider="amap", source_url=result.source_url,
++                       retrieved_at=result.retrieved_at, fields={"city": request.destination, "forecasts": forecasts})
++        return forecasts, [ref], []
++
++    async def knowledge(self, city):
++        from ..tools.rag_tool import get_rag_instance
++        rag = await asyncio.to_thread(get_rag_instance)
++        if not rag.vector_store:
++            return []
++        # City metadata is populated by scripts/upgrade_rag_metadata.py.
++        docs = await asyncio.to_thread(rag.vector_store.similarity_search, f"{city} 旅游攻略 景点", k=3, filter={"city": city.removesuffix("市")})
++        refs = []
++        for doc in docs:
++            key = doc.metadata.get("chunk_id") or hashlib.sha256(doc.page_content.encode()).hexdigest()
++            source = evidence_id("guide", str(key))
++            filename = Path(doc.metadata.get("source", "unknown")).name
++            refs.append(Evidence(source_id=source, source_type="local_guide", provider="local_rag",
++                                 source_url="https://github.com/a805026135/travel-planning-agent/blob/73240af9e768f923aecb0c710d118d7333c0cb6a/aggentic_RAG/data/travel_docs/" + quote(filename),
++                                 retrieved_at=datetime.now(timezone.utc), fields={"city": city, "title": doc.metadata.get("title", filename), "text": doc.page_content[:700], "freshness": "未核实发布日期，价格和开放时间待确认"}))
++        return refs
++
++    async def route(self, a: Poi, b: Poi, request):
++        names = {"walking": "maps_direction_walking", "driving": "maps_direction_driving", "transit": "maps_direction_transit_integrated"}
++        result = await self.call(names[request.transport], origin=f"{a.longitude},{a.latitude}", destination=f"{b.longitude},{b.latitude}", city=request.destination)
++        if result.status != "ok":
++            raise ValueError("路线查询不可用，无法验证景点间的交通时间")
++        paths = result.data.get("route", {}).get("transits" if request.transport == "transit" else "paths") or []
++        if not paths:
++            raise ValueError("未返回可用路线，不能估造交通时间")
++        path = paths[0]
++        try:
++            minutes = math.ceil(float(path["duration"]) / 60)
++            distance = math.ceil(float(path["distance"]))
++        except (KeyError, TypeError, ValueError):
++            raise ValueError("路线缺少有效的距离和时长") from None
++        source = evidence_id("route", f"{request.transport}:{a.poi_id}:{b.poi_id}")
++        transfer = Transfer(from_poi_id=a.poi_id, to_poi_id=b.poi_id, mode=request.transport,
++                            duration_minutes=minutes, distance_meters=distance, source_id=source)
++        ref = Evidence(source_id=source, source_type="route", provider="amap", source_url=result.source_url,
++                       retrieved_at=result.retrieved_at, fields=transfer.model_dump())
++        return transfer, ref
+diff --git a/aggentic_RAG/travel_agent/tripmind/validation.py b/aggentic_RAG/travel_agent/tripmind/validation.py
+new file mode 100644
+index 0000000..a6c3a66
+--- /dev/null
++++ b/aggentic_RAG/travel_agent/tripmind/validation.py
+@@ -0,0 +1,79 @@
++"""Deterministic money, date, time, provenance and version invariants."""
++from decimal import Decimal
++from datetime import timedelta
++import math
++from .models import BudgetBreakdown, CostItem, ValidationIssue, ValidationReport
++
++
++def estimate_budget(request, activity_count):
++    people, days = request.travelers, request.day_count
++    rooms = math.ceil(people / 2)
++    entries = [
++        ("food", 35*people*days, 60*people*days, "按每人每天35–60元预留餐饮，未查询真实餐价"),
++        ("lodging", 100*rooms*(days-1) if request.needs_lodging else 0, 180*rooms*(days-1) if request.needs_lodging else 0, "按每间每晚100–180元估算，2人一间；真实房价未查询" if request.needs_lodging else "用户选择不计住宿"),
++        ("local_transport", 15*people*days, (60 if request.transport == "driving" else 30)*people*days, "市内交通预留，非实时报价；驾车按每人每天最高60元预留"),
++        ("tickets", 0, 80*people*activity_count, "每人每个景点预留0–80元；并非确认免费或真实票价，购票前需核实"),
++    ]
++    items = [CostItem(category=cat, estimated_min=Decimal(low), estimated_max=Decimal(high), assumptions=note) for cat, low, high, note in entries]
++    return BudgetBreakdown(items=items, estimated_min=sum((x.estimated_min for x in items), Decimal(0)),
++                           estimated_max=sum((x.estimated_max for x in items), Decimal(0)))
++
++
++def minutes(value):
++    return value.hour * 60 + value.minute
++
++
++def validate_plan(plan):
++    issues = []
++    def fail(code, message, day=None):
++        issues.append(ValidationIssue(code=code, message=message, day=str(day) if day else None))
++    request = plan.request
++    expected = [request.start_date + timedelta(days=i) for i in range(request.day_count)]
++    if [day.date for day in plan.days] != expected:
++        fail("dates", "每日日期与请求范围不一致")
++    if sum((x.estimated_min for x in plan.costs.items), Decimal(0)) != plan.costs.estimated_min or sum((x.estimated_max for x in plan.costs.items), Decimal(0)) != plan.costs.estimated_max:
++        fail("budget_sum", "费用明细与汇总不一致")
++    if plan.costs.estimated_max > request.budget:
++        fail("budget_limit", "费用估算上界超过预算；请增加预算或降低每日景点数/住宿要求")
++    references = {ref.source_id: ref for ref in plan.references}
++    if len(references) != len(plan.references):
++        fail("source_duplicates", "来源标识重复")
++    seen_activities, seen_pois = set(), set()
++    for day in plan.days:
++        if len(day.activities) != request.activities_per_day:
++            fail("activity_count", "每日活动数量不符合请求", day.date)
++        if len(day.transfers) != max(0, len(day.activities)-1):
++            fail("route_count", "相邻活动的交通记录不完整", day.date)
++        for index, activity in enumerate(day.activities):
++            if activity.activity_id in seen_activities or activity.poi_id in seen_pois:
++                fail("duplicate_activity", "活动标识或景点重复", day.date)
++            seen_activities.add(activity.activity_id); seen_pois.add(activity.poi_id)
++            if minutes(activity.start_time) < minutes(request.daily_start) or minutes(activity.end_time) > minutes(request.daily_end) or minutes(activity.end_time) <= minutes(activity.start_time):
++                fail("time_bounds", "活动时间超出可用时段或起止时间非法", day.date)
++            if activity.start_time.second or activity.end_time.second or activity.start_time.tzinfo or activity.end_time.tzinfo:
++                fail("time_precision", "活动时间只能使用本地HH:MM", day.date)
++            poi_refs = [references[source] for source in activity.references if source in references and references[source].source_type == "poi"]
++            if any(source not in references for source in activity.references) or not poi_refs:
++                fail("source_missing", "活动缺少可追溯来源", day.date)
++            if not any(ref.fields.get("poi_id") == activity.poi_id and ref.fields.get("name") == activity.name and ref.fields.get("longitude") == activity.longitude and ref.fields.get("latitude") == activity.latitude for ref in poi_refs):
++                fail("poi_mismatch", "活动地点与地图证据不一致", day.date)
++            if request.indoor_only and not activity.indoor:
++                fail("indoor", "室内约束未满足", day.date)
++            if index and index-1 < len(day.transfers):
++                transfer = day.transfers[index-1]
++                previous = day.activities[index-1]
++                if (transfer.from_poi_id, transfer.to_poi_id) != (previous.poi_id, activity.poi_id) or transfer.source_id not in references:
++                    fail("route_source", "交通与相邻景点或来源不匹配", day.date)
++                else:
++                    route = references[transfer.source_id]
++                    if route.source_type != "route" or route.fields.get("duration_minutes") != transfer.duration_minutes or route.fields.get("distance_meters") != transfer.distance_meters or route.fields.get("mode") != transfer.mode:
++                        fail("route_mismatch", "交通时长或方式与地图证据不一致", day.date)
++                if minutes(activity.start_time) < minutes(previous.end_time) + transfer.duration_minutes + 15:
++                    fail("time_overlap", "活动间交通时间或15分钟缓冲不足", day.date)
++        if day.weather.get("status") == "forecast":
++            source = references.get(day.weather.get("source_id"))
++            actual = source.fields.get("forecasts", {}).get(str(day.date)) if source else None
++            if not actual or day.weather.get("data") != actual:
++                fail("weather_source", "天气不属于对应日期的真实预报", day.date)
++    warnings = ["所有费用为规划估算，不是报价或实际支出承诺；开放时间、预约规则和门票需出行前核实", "预算范围不含往返目的地的大交通和购物"]
++    return ValidationReport(passed=not issues, issues=issues, warnings=warnings)

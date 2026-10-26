@@ -4,17 +4,21 @@ import secrets
 import sqlite3
 import time
 import uuid
+import argparse
 from datetime import datetime, timedelta, timezone
 import httpx
 from workspace_config import load
 
 root, _ = load()
+parser = argparse.ArgumentParser()
+parser.add_argument("--with-amap", action="store_true")
+args = parser.parse_args()
 events = []
 username = "live_" + uuid.uuid4().hex[:14]
 uid = sid = None
 started = time.monotonic()
 today = datetime.now(timezone(timedelta(hours=8))).date()
-report = {"recorded_at": datetime.now(timezone.utc).isoformat(), "scope": "real DeepSeek + local RAG + SSE + SQLite; maps/weather not verified", "passed": False}
+report = {"recorded_at": datetime.now(timezone.utc).isoformat(), "scope": "real DeepSeek + local RAG + SSE + SQLite" + (" + Amap" if args.with_amap else "; maps/weather not verified"), "passed": False}
 try:
     with httpx.Client(base_url="http://127.0.0.1:8765", trust_env=False, timeout=300) as client:
         account = client.post("/api/auth/register", json={"username": username, "password": secrets.token_urlsafe(24)}).raise_for_status().json()
@@ -24,7 +28,7 @@ try:
         task = client.post("/api/plan/stream", headers=headers, json={
             "destination": "杭州", "origin": "杭州", "start_date": str(today + timedelta(days=1)),
             "end_date": str(today + timedelta(days=2)), "budget": 1000,
-            "notes": "1人，两日自由行，偏好历史文化和自然风光。本次联调只使用本地攻略，不查询车票航班和酒店实时价格。地图与天气未配置，请明确说明不可用；价格只作未核实估算，不要编造实时信息。",
+            "notes": "1人，两日自由行，偏好历史文化和自然风光。不查询车票航班，不要求酒店实时价格；价格只作未核实估算，不要编造实时信息。" + ("请实际查询高德景点和旅行日期内的天气，只有工具返回的数据才能称为查询结果。" if args.with_amap else "本次只用本地攻略，地图与天气未配置，请明确说明不可用。"),
             "skip_profile": True}).raise_for_status().json()
         sid = task["session_id"]
         terminal = None
@@ -50,7 +54,7 @@ try:
         (root / "docs/live-baseline-plan.md").write_text(plan, encoding="utf-8")
         report.update(passed=True, event_count=len(events), plan_chars=len(plan),
                       history_saved=True, duration_seconds=round(time.monotonic()-started, 2),
-                      missing_live_maps_and_weather=True)
+                      missing_live_maps_and_weather=not args.with_amap)
 except Exception as exc:
     report.update(error_type=type(exc).__name__, error=str(exc) if isinstance(exc, AssertionError) else "Live baseline did not complete; inspect local application logs")
 finally:
