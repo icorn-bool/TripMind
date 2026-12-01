@@ -21,6 +21,20 @@ Invoke-Checked $Uv @('python','install','3.12.15','3.11.17','3.13.17','--no-bin'
 $Lock = Get-Content -LiteralPath "$Root\repos.lock.json" -Raw | ConvertFrom-Json
 foreach ($Repo in $Lock.repositories) {
     $RepoPath = "$Root\repos\$($Repo.name)"
+    # A GitHub checkout carries readable source without the nested repository metadata.
+    if ($Repo.role -eq 'main' -and
+        (Test-Path -LiteralPath "$Root\source\aggentic_RAG\travel_agent\tripmind\workflow.py") -and
+        !(Test-Path -LiteralPath "$RepoPath\.git")) {
+        $BundledDestination = "$RepoPath\aggentic_RAG"
+        if (!(Test-Path -LiteralPath "$BundledDestination\travel_agent\tripmind\workflow.py")) {
+            New-Item -ItemType Directory -Path $BundledDestination -Force | Out-Null
+            Get-ChildItem -LiteralPath "$Root\source\aggentic_RAG" -Force | ForEach-Object {
+                Copy-Item -LiteralPath $_.FullName -Destination $BundledDestination -Recurse -Force
+            }
+        }
+        Write-Host 'Using the main source bundle; its history is tracked by the outer repository.'
+        continue
+    }
     if (!(Test-Path -LiteralPath $RepoPath)) {
         Invoke-Checked 'git' @('-c','http.sslBackend=openssl','clone',$Repo.url,$RepoPath)
         Invoke-Checked 'git' @('-c',"safe.directory=$($RepoPath.Replace('\','/'))",'-C',$RepoPath,'checkout','--detach',$Repo.commit)
@@ -30,12 +44,16 @@ foreach ($Repo in $Lock.repositories) {
     }
 }
 $Main = "$Root\repos\travel-planning-agent"
+if (Test-Path -LiteralPath "$Main\.git") {
 & git -c "safe.directory=$($Main.Replace('\','/'))" -C $Main apply --check "$Root\patches\main-baseline.patch" 2>$null
 if ($LASTEXITCODE -eq 0) {
     Invoke-Checked 'git' @('-c',"safe.directory=$($Main.Replace('\','/'))",'-C',$Main,'apply',"$Root\patches\main-baseline.patch")
 } else {
     & git -c "safe.directory=$($Main.Replace('\','/'))" -C $Main apply --reverse --check "$Root\patches\main-baseline.patch" 2>$null
     if ($LASTEXITCODE -ne 0) { throw 'Main patch conflicts with local modifications; no source was overwritten.' }
+}
+} elseif (!(Test-Path -LiteralPath "$Main\aggentic_RAG\travel_agent\tripmind\workflow.py")) {
+    throw 'Main source is missing. Restore source/aggentic_RAG before running setup.'
 }
 $Reference = "$Root\repos\tripbreeze-ai"
 & git -c "safe.directory=$($Reference.Replace('\','/'))" -C $Reference apply --check "$Root\patches\tripbreeze-windows-test.patch" 2>$null

@@ -1,27 +1,43 @@
-# Stage 6：容器部署与最终交付验收报告
+# Stage 6：Docker 部署与持久化验收报告
 
-日期：2026-10-26。状态：**按用户要求暂缓Docker**；配置保留，运行Gate未验收。本轮不再请求安装或开展容器工作。
+更新：2026-11-27。**本机 Linux Docker 部署已完成，真实业务、重启、重新创建与独立卷恢复验收均通过。** 用户已安装 Docker Desktop，早期暂缓状态现已恢复并完成本机运行验收。
 
-## 已完成
+## 1. 入口与数据
 
-- Docker多阶段构建文件、非root运行用户、固定Linux哈希依赖锁。
-- Compose单服务API+SPA、127.0.0.1:8088端口、SQLite/Chroma命名卷、模型缓存挂载、稳定JWT与健康检查。
-- .dockerignore排除私密.env、业务数据库、缓存、参考仓库与node_modules。
-- 官方Compose独立CLI config -q通过，实际私密Key前端构建扫描通过。
-- 主项目原生运行重启与JWT/版本持久化通过。
-- 原生SQLite/向量/配置备份及独立恢复演练通过，未改写用户数据库。
-- 架构、来源许可、API、评测、部署/备份、演示和改进文档已整理为V1.2本地工程交付版。
+页面：http://127.0.0.1:8088/tripmind；API 文档：http://127.0.0.1:8088/docs。
 
-## 尚缺的实际证据
+容器以 tripmind 非 root 用户运行，仅绑定 127.0.0.1:8088。SQLite、Chroma 使用独立命名卷，BGE 模型缓存挂载自 runtime/embedding-models。原本机数据未覆盖或自动迁移，首次使用容器入口需注册账号。
 
-本机未检测到Docker CLI/引擎或Docker Desktop；已有Ubuntu WSL2本身不等于可用Docker。WSL对官方Docker下载源的直接连接失败，未安装系统容器服务、未更改代理/防火墙或接受软件条款。用户已选择暂缓Docker，其他工程工作及本地文档已完成；本轮不安装Docker。
+## 2. 实际验收结果
 
-仍需：真实镜像构建、Linux依赖安装、无缓存/干净环境冷部署、容器内注册与规划/编辑/恢复、重启及重新创建后的卷持久化、卷备份/恢复、部署排障演练。原生恢复结果不能替代这些测试。
+| 项目 | 结果与证据 |
+|---|---|
+| Linux 构建 | 官方基础镜像、Linux 哈希依赖真实安装、npm ci 与 Vite 构建通过；logs/docker-build-2026-11-27.log |
+| 可复现基础 | Node、Python、Dockerfile frontend 均按已验证摘要固定；deploy/Dockerfile |
+| 服务健康 | healthy；端口、用户、重启策略见 docker-deployment-results.json |
+| 真实生成 | DeepSeek + 高德规划成功，SSE 游标重放通过 |
+| 编辑与规则 | 局部替换、自然语言取消住宿/降预算、超支拒绝不保存 |
+| 权限与版本 | 跨用户 404、过期写入 409、恢复创建版本 4 |
+| 检索 | 系统 41 块资料可查询，个人资料上传与隔离通过 |
+| 重启持久化 | JWT、口令登录、四个版本及系统/个人向量保留 |
+| 重新创建 | 命名卷内容保留，系统片段仍为 41，无重复增长 |
+| 卷备份恢复 | 停止后一致备份，恢复到独立临时卷和随机本机端口；SQLite 完整性/计数、JWT、计划、版本、个人与系统语义查询均一致 |
+| 私密配置 | 19 个前端文件未包含已配置私密值；镜像 ENV 未烘焙 Key |
 
-[Docker官方Windows安装说明](https://docs.docker.com/desktop/setup/install/windows-install/)提供WSL2方式。用户安装、启动引擎并自行处理许可确认后，按stage6_deployment.md执行；或提供有权限的远程Docker环境。不要把docker compose config成功当成服务已运行。
+真实业务结果见 docker-live-results.json，恢复结果见 docker-volume-restore-results.json。验收账号、测试个人集合及本轮唯一标签的临时容器/卷在结束后清理；正式卷与原生数据库没有被覆盖。
 
-## 后续恢复容器验收的条件
+## 3. 构建网络
 
-Docker运行证据补齐后更新本报告、验收矩阵和机器汇总，才可将容器Gate标记通过。独立人工检索标签/旅行体验评价仍单独保留审核状态；可选JS内嵌地图若要宣称实际验收也需JSAPI凭据。技术文档不会为“全部完成”字样而隐藏这些边界。
+Docker Hub 直连超时，通过已有 Windows 本机系统代理完成官方镜像与依赖拉取。仅为当前构建进程配置代理，容器构建通过 host.docker.internal 连接本机端口；未改系统代理、镜像源或防火墙。日常构建脚本自动识别已启用、无认证的本机系统代理，不在项目中写死端口。
 
-入口与操作、卷配置、停止和恢复说明见stage6_deployment.md、deployment.md；当前项目总文档为TripMind_项目技术文档.md。
+## 4. 日常操作
+
+在 E:/AI-Agent/TripMind 执行 scripts/docker.ps1，支持 start、stop、restart、status、logs、build。完整命令见 [操作说明](stage6_deployment.md)。
+
+备份位于 runtime/docker-backups，最新路径记录在 runtime/latest-docker-backup.json。备份包含私密配置与验收时的数据快照，不应公开上传。docker_volume_backup.py 默认只备份；--verify-restore 在独立卷演练，不覆盖正式卷。
+
+## 5. 仍保留的边界
+
+本轮完成本机 Docker 实测。另一台干净机器全量源码复装、公网 HTTPS/负载验收、独立人工检索标签与旅行体验审核仍未完成。JS 内嵌地图需独立 JSAPI 凭据验收，已有地点链接可使用。费用、营业时间、预约仍按原业务范围标注。
+
+未完成任务驻内存，容器重启不能续跑；已完成计划、版本与知识库持久化。原生恢复与本轮真实 Docker 卷恢复为两份独立证据。

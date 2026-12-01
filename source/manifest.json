@@ -1,0 +1,843 @@
+{
+  "format": 1,
+  "source": "repos/travel-planning-agent/aggentic_RAG",
+  "published_source": "source/aggentic_RAG",
+  "content_policy": "UTF-8 text normalized to LF; secrets, databases, caches and uploads excluded",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "9389d285b9a6d8dda1d8191178cd064e0e38710eab0e736aee8a01e402d697af",
+      "bytes": 2425
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "12104c38fbe442042bd6d3cdfdbcf6914500917847a9ecdf8519523a007bdf76",
+      "bytes": 157
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "backend/app/auth.py",
+      "sha256": "0a6875419316807fbfe5972899c8ce7ee5dbf21057731ade4b3ae27cdea7c67a",
+      "bytes": 1423
+    },
+    {
+      "path": "backend/app/database.py",
+      "sha256": "87ddb51a7f8d48497b0baac3ee460f53345620f120036b3fb514ce6dd878a464",
+      "bytes": 7255
+    },
+    {
+      "path": "backend/app/logger.py",
+      "sha256": "971a1181126548389b952e2b91cfc0c1d4068f219777e3458a8f73c430c1fa9b",
+      "bytes": 555
+    },
+    {
+      "path": "backend/app/main.py",
+      "sha256": "4d14af3ccf5a6856df9c9e111ee504b353967ed13b12375fd7fa3cdd67478a23",
+      "bytes": 5286
+    },
+    {
+      "path": "backend/app/routers/__init__.py",
+      "sha256": "c651a17880ef25b895b9a13fd54500185cbde03a4d4902182b78910ccb3ccfa4",
+      "bytes": 83
+    },
+    {
+      "path": "backend/app/routers/admin.py",
+      "sha256": "1a0b5bcac0b59f2f3c63ce716f66d57e3b5502028557553a01f3361307f31cba",
+      "bytes": 5084
+    },
+    {
+      "path": "backend/app/routers/auth.py",
+      "sha256": "fad7ebd6ec046ceddbf65a5736b7088d6163bdf5c6b3ee4d0b6d0de36a8dc416",
+      "bytes": 3449
+    },
+    {
+      "path": "backend/app/routers/config.py",
+      "sha256": "b9a8a2d084c0b08b4dc66d56036f0cf99795d1c1c26cb6621398561e6d158df5",
+      "bytes": 2516
+    },
+    {
+      "path": "backend/app/routers/feedback.py",
+      "sha256": "d737ba3cf534a68426f497e9572e09606e49cfbe8bcfef8b0de8ed8ae379fe13",
+      "bytes": 2513
+    },
+    {
+      "path": "backend/app/routers/health.py",
+      "sha256": "79eae6ede0aaaaab6aedab345d105fe03da97ef3ebd608dfa1a16e6b9e518982",
+      "bytes": 2864
+    },
+    {
+      "path": "backend/app/routers/knowledge.py",
+      "sha256": "b157de8906527f375d3bc078f92aab6ecea8992f15be880cf1a3ca10a57b14ed",
+      "bytes": 2476
+    },
+    {
+      "path": "backend/app/routers/modify.py",
+      "sha256": "db34a6edbcf4a1884583d62d6f61afaf9f87bceafc04753bb1ca6e0b94ce1c8f",
+      "bytes": 15993
+    },
+    {
+      "path": "backend/app/routers/plan.py",
+      "sha256": "f659ffb63dadbee04e84bdc6d7dca31367e325f3aca2e73629a87a3520b434e7",
+      "bytes": 7669
+    },
+    {
+      "path": "backend/app/routers/profile.py",
+      "sha256": "7b4f96e3af9dba76131f011e953e500224b262f0c5303e891867979cd3e80f3c",
+      "bytes": 1138
+    },
+    {
+      "path": "backend/app/routers/sessions.py",
+      "sha256": "529369f45d99f5791a8d9bf93a06448c31c56af166b9505f4454152a265cbcf5",
+      "bytes": 3470
+    },
+    {
+      "path": "backend/app/routers/sse.py",
+      "sha256": "98c8ad4279db4b1d74191e933694ef1a95e30b332dbe792c9a6fb22914eaed81",
+      "bytes": 4980
+    },
+    {
+      "path": "backend/app/routers/tripmind.py",
+      "sha256": "02d002dfbd5d2f39c331cf2ae9c9ec085bf75f88d2d681a9f32930c9495e21c6",
+      "bytes": 8608
+    },
+    {
+      "path": "backend/app/routers/user_knowledge.py",
+      "sha256": "03f57f5d3c8133689b218cb88058e44adc1a0a49cd83aa6e38e6eab7ab68887e",
+      "bytes": 1904
+    },
+    {
+      "path": "backend/app/schemas/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "backend/app/schemas/auth.py",
+      "sha256": "248872ef56bc5b85f00a57413f79aa18cbd982ffc11d3abc64d7a624113b5e17",
+      "bytes": 519
+    },
+    {
+      "path": "backend/app/schemas/feedback.py",
+      "sha256": "6e94b7ec0133e4a0c4554259402dad01f171236c8c1cee90bc3be1e74a776a67",
+      "bytes": 436
+    },
+    {
+      "path": "backend/app/schemas/knowledge.py",
+      "sha256": "74fbe25f721044be11b9af6badda18d80d3169498e4fcc12bee0daff6289c63c",
+      "bytes": 431
+    },
+    {
+      "path": "backend/app/schemas/plan.py",
+      "sha256": "486f6e4a0d0ae4dfe3e5e60da119d653e88879b934ddf07fc3210bbaf9a5f90b",
+      "bytes": 3562
+    },
+    {
+      "path": "backend/app/schemas/profile.py",
+      "sha256": "99879dae14936aeb18aa2a42b1383ed259797cca014b0c51481a20b8d5a212ca",
+      "bytes": 915
+    },
+    {
+      "path": "backend/app/services/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "backend/app/services/agent_service.py",
+      "sha256": "52983fc3367d248c336d806f08445cb6217cac6a7499d40ed3bb5674cfed3e50",
+      "bytes": 19214
+    },
+    {
+      "path": "backend/app/services/cost_tracker.py",
+      "sha256": "8748bf77255cb4fab16b99b2c6359b9b5d15c624dbe1bb572efad47b975ef8cf",
+      "bytes": 8249
+    },
+    {
+      "path": "backend/app/services/guardrails.py",
+      "sha256": "d6301d21711a3552384355788290ce8c541d074c8ff3b3b7a2e1d94424dbd9cb",
+      "bytes": 4455
+    },
+    {
+      "path": "backend/app/services/knowledge_service.py",
+      "sha256": "ff30a32af9119922b5dc295e8f014316ba5649d07998fc8ba5754e5b5a2f45a8",
+      "bytes": 3159
+    },
+    {
+      "path": "backend/app/services/model_config_service.py",
+      "sha256": "c48a5350092dce650e125f3f5baa56779695c2669c68f6f4522f4f13022ecaee",
+      "bytes": 5349
+    },
+    {
+      "path": "backend/app/services/profile_service.py",
+      "sha256": "dfce8b74da0434f1f75d10770a2548b6782bd4810f8c4365b59214714225d76a",
+      "bytes": 6799
+    },
+    {
+      "path": "backend/app/services/session_history.py",
+      "sha256": "32ebb29418f3a87974a3c0ba10cd0e8093e20313549bb21ee54047c6dba8f139",
+      "bytes": 1285
+    },
+    {
+      "path": "backend/app/services/user_knowledge_service.py",
+      "sha256": "e17d6f451518c8b31063347ab2598b8bbd2ea2736950068fa8b55ed9d76b3a2f",
+      "bytes": 5276
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "147c01ee8e0bffb6005de9a0bcdbe54ccbd11cd673bd10cb737fba49ac36615f",
+      "bytes": 105
+    },
+    {
+      "path": "backend/run.py",
+      "sha256": "886615775182f6d67cf53c1c2b8c01e843bb31798ecdeba7a39eb88bccf15c45",
+      "bytes": 747
+    },
+    {
+      "path": "backend/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "sha256": "8114d56fe42e7dada188407b2b579d94344d2662151062a19d2e5ea5fea39885",
+      "bytes": 11547
+    },
+    {
+      "path": "backend/tests/test_amap_adapter.py",
+      "sha256": "c73835b5d7a6b48e538a61c863c1c22555e3d6860277fc57c3bb2a9e76e06030",
+      "bytes": 2312
+    },
+    {
+      "path": "backend/tests/test_amap_retry.py",
+      "sha256": "cdf4fc6db8ac28069983193dd12fbad4b418a826daf91b0aa9332cedf4b9721b",
+      "bytes": 2125
+    },
+    {
+      "path": "backend/tests/test_auth.py",
+      "sha256": "c824bb5579ea75b03f3f1246b628c8d41f84eb92dcda5d587a254c3b58c49060",
+      "bytes": 5622
+    },
+    {
+      "path": "backend/tests/test_clarification.py",
+      "sha256": "75ff18cb0f718102746dc664e13927ae1ded85558e25e353adf5160966f30240",
+      "bytes": 5474
+    },
+    {
+      "path": "backend/tests/test_deepseek_provider.py",
+      "sha256": "5b7bd8d5007c6e65b3b0ae674b694e4ad4d4b0f8a4b9bce79044b3505faae7b3",
+      "bytes": 3593
+    },
+    {
+      "path": "backend/tests/test_extract_preferences.py",
+      "sha256": "986380be904ca0704d4b31a5cdbaf45ba4dfc4b8e0b7e0a5eac61f84c36409e7",
+      "bytes": 5399
+    },
+    {
+      "path": "backend/tests/test_fuzzy_intent.py",
+      "sha256": "4728058dff9a97067e798a069ef60ae0825ea6db11993578f068a3770b171fe5",
+      "bytes": 3290
+    },
+    {
+      "path": "backend/tests/test_integration.py",
+      "sha256": "e56525142283a9415ff561ddd1b5952c4110dc876f13777181b087826373c0c2",
+      "bytes": 9218
+    },
+    {
+      "path": "backend/tests/test_langgraph.py",
+      "sha256": "9eed76e36ed0e52613940df0d5f98221609069c64ab76cf0ba0250121ff6f5cb",
+      "bytes": 5832
+    },
+    {
+      "path": "backend/tests/test_model_config.py",
+      "sha256": "4b196221adaa6e7e18857faaf52f9b27cc6442518a872858911e9d640a97e906",
+      "bytes": 4871
+    },
+    {
+      "path": "backend/tests/test_multi_plan.py",
+      "sha256": "2532bb0412a9e73ad1148fa415211a66a9ce1423f89888e233c84e9c32ad80f1",
+      "bytes": 6211
+    },
+    {
+      "path": "backend/tests/test_phase6.py",
+      "sha256": "bcef551f31da0519849e912cf9d5a8ceece7edeb8ebe36c951b37d94f11e9734",
+      "bytes": 5655
+    },
+    {
+      "path": "backend/tests/test_resilient.py",
+      "sha256": "c641328d8c8c93b4795ba1b770df85753f098fda77daa6384b6b03cc4ef1ed38",
+      "bytes": 6523
+    },
+    {
+      "path": "backend/tests/test_sessions.py",
+      "sha256": "6edb9de3ac27911d584f6024d98f899d185ad44cc0f1274d1cfa6b1bb6ef0777",
+      "bytes": 5608
+    },
+    {
+      "path": "backend/tests/test_tripmind_adjustments.py",
+      "sha256": "70f80d88be5768739281967369e1c301367183ee5c8cdc14911b87e6f73b6f3c",
+      "bytes": 4533
+    },
+    {
+      "path": "backend/tests/test_tripmind_contracts.py",
+      "sha256": "3cdbdafb2227ceecf9e1ac65fffe528c9bf3c3c60ab43ad5bf32c64d621ded98",
+      "bytes": 4602
+    },
+    {
+      "path": "backend/tests/test_tripmind_failure_scenarios.py",
+      "sha256": "7b4c836848ad11f2598937ee6a8f4ed255a8d9be7bdc6802b2a5b8ef01ad4491",
+      "bytes": 2902
+    },
+    {
+      "path": "backend/tests/test_tripmind_llm.py",
+      "sha256": "a0959c76dcc6e676d02422d59f23137fb5423a38b0aad93b96f15bdf7e8ca51d",
+      "bytes": 3651
+    },
+    {
+      "path": "backend/tests/test_tripmind_providers.py",
+      "sha256": "e1e44fd537114f2b1711f29e12ed59cfd5bafadff7009955379f3661635ea2c9",
+      "bytes": 5746
+    },
+    {
+      "path": "backend/tests/test_tripmind_rag_policy.py",
+      "sha256": "618b69a542ba2faefdc139e5327ac0ae85e75f3c069057b246f182305918623f",
+      "bytes": 2143
+    },
+    {
+      "path": "backend/tests/test_tripmind_static.py",
+      "sha256": "710c43295324823665208b12f01300191b55d0890130d78d8b624ed90b0706d1",
+      "bytes": 1008
+    },
+    {
+      "path": "backend/tests/test_tripmind_storage_api.py",
+      "sha256": "ccadafc9235f6293f6dd48e3593ca54337c265bd4dc5f738f426b6d711b625e1",
+      "bytes": 5644
+    },
+    {
+      "path": "backend/tests/test_tripmind_workflow.py",
+      "sha256": "4e47f13d389aacf5c410ab70f45615b84f998dee4b73cd2f8cae916b0034f0fb",
+      "bytes": 6349
+    },
+    {
+      "path": "data/travel_docs/01_北京故宫攻略.md",
+      "sha256": "7c48aa6d3a92803bef7c915f256e96ad99147f68e987bd2590b19a11432048df",
+      "bytes": 1133
+    },
+    {
+      "path": "data/travel_docs/02_上海外滩攻略.md",
+      "sha256": "d59f324b9bc897e8c61b5824f136fc5d60309eb09720393329bac8d626dcd72a",
+      "bytes": 1187
+    },
+    {
+      "path": "data/travel_docs/03_杭州西湖攻略.md",
+      "sha256": "40a8054ff9554a08e952a5841c7021ddf667bd0b5cfe4dadf21315656c488029",
+      "bytes": 1468
+    },
+    {
+      "path": "data/travel_docs/04_成都大熊猫基地攻略.md",
+      "sha256": "4012a1d04d368491ddaca0b1ac808f5cf7c9787032e8a693197a0ebec269f843",
+      "bytes": 1300
+    },
+    {
+      "path": "data/travel_docs/05_西安兵马俑攻略.md",
+      "sha256": "23c00c06f309af6f2707d58918859e4ed95a5312c50cc78b1a42f0e4fac6bef0",
+      "bytes": 1336
+    },
+    {
+      "path": "data/travel_docs/06_三亚旅游攻略.md",
+      "sha256": "46186ec228b586a3df2deb3932eec6da6e58d399ad17684b5128aca5f1540788",
+      "bytes": 1475
+    },
+    {
+      "path": "data/travel_docs/07_苏州园林攻略.md",
+      "sha256": "803886fab1191b6d376e9f04a43321e0cf8ded4a2dada96166013504981d39dd",
+      "bytes": 1506
+    },
+    {
+      "path": "data/travel_docs/08_丽江古城攻略.md",
+      "sha256": "ab858d575630c86812cf1122883564c10d090515108f559b4e53a42b69b90947",
+      "bytes": 1398
+    },
+    {
+      "path": "data/travel_docs/09_重庆旅游攻略.md",
+      "sha256": "e77e28bf5d30b409b74cd0ae24dbc7236f04b7558df0d00e81e3f09c45c11c16",
+      "bytes": 1686
+    },
+    {
+      "path": "data/travel_docs/10_桂林漓江攻略.md",
+      "sha256": "50e65626ebb79d81e9d67dbddcbc21e6f50ca018e2f639d55f768c437b076f15",
+      "bytes": 1457
+    },
+    {
+      "path": "data/travel_docs/11_厦门鼓浪屿攻略.md",
+      "sha256": "1f6d5463092e2f6c57dde0eb3915d730c79a2d9926f66f74aed8b48fee099884",
+      "bytes": 1443
+    },
+    {
+      "path": "data/travel_docs/12_张家界天门山攻略.md",
+      "sha256": "0b8406775e853604366463e163d2356060eeebe706a25e8f4e30613234032702",
+      "bytes": 1479
+    },
+    {
+      "path": "data/travel_docs/13_九寨沟攻略.md",
+      "sha256": "b277db0f4efc6b62c73575eeb6224b745c41edd1154004bdbc192a7a169fb482",
+      "bytes": 1513
+    },
+    {
+      "path": "data/travel_docs/14_大理洱海攻略.md",
+      "sha256": "c827f362a535addd95997e58a17a7ea6a9380de534fccece2d5bd250c2fe8d5e",
+      "bytes": 1517
+    },
+    {
+      "path": "data/travel_docs/15_黄山攻略.md",
+      "sha256": "e0dda9b2a76a38c3e244cad5b9b21a0ac8152f7cee55fc7f6fa8b8806731fc4d",
+      "bytes": 1609
+    },
+    {
+      "path": "data/travel_docs/16_西藏拉萨攻略.md",
+      "sha256": "42d243c9c885856d3fd67861d4f4c1486d23a180ee3eadc97d95f28380a6c9ca",
+      "bytes": 1553
+    },
+    {
+      "path": "data/travel_docs/17_哈尔滨冰雪大世界攻略.md",
+      "sha256": "608343672f72b5624913fde92e8754a042b8f95df58545e78ef1dce3511b7c3c",
+      "bytes": 1702
+    },
+    {
+      "path": "data/travel_docs/18_青岛旅游攻略.md",
+      "sha256": "a52c27f5d4d48ac751c493db67ca33d279de6e1f155a26594e2e4fa74062dc6f",
+      "bytes": 1607
+    },
+    {
+      "path": "data/travel_docs/19_广州长隆攻略.md",
+      "sha256": "eacfeabc7af0e33f8b3b17e0ecc7bed0f616398774794fd441f97a1e1d2f4221",
+      "bytes": 1583
+    },
+    {
+      "path": "data/travel_docs/20_旅行实用贴士.md",
+      "sha256": "16166e72c1eb2c66131e42443d2ecc05209237c8a35ee8ed144ad4c7345fb7f5",
+      "bytes": 2042
+    },
+    {
+      "path": "data/travel_docs/sample_guides.txt",
+      "sha256": "aec3739c452afba17b98d41f4042e3ed9e8531f2496b995cc7a3ee163ee4898a",
+      "bytes": 3131
+    },
+    {
+      "path": "evals/rag_eval/dataset.json",
+      "sha256": "7e885752aa6db3de033807dda0b9e9743cf92dbed8fbdaf9988aa185b4399913",
+      "bytes": 2423
+    },
+    {
+      "path": "evals/rag_eval/eval_rag.py",
+      "sha256": "f5b1ee9ae3a356646ea4356a3464b03b5e54edfb8456612cc43a468c23763420",
+      "bytes": 4259
+    },
+    {
+      "path": "fix_homeview_template.py",
+      "sha256": "c55ac4a31dfa669e66d7f6bec319f19bf961d7329331ac642078347b6b984e4a",
+      "bytes": 1308
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "6718d068594cb06461326d4ff601c11c622abeea341b4cbf35a1ab2588a0cb81",
+      "bytes": 494
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "333d6ae71125d5a1b4ae5d5a0abdf90e7760b22ff4a62d06ea7b33ead2cb5a14",
+      "bytes": 57173
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "f0eb964ff4e17586940ee61f505d3bc19e2db1b237afd59a6cc3cc499243b306",
+      "bytes": 428
+    },
+    {
+      "path": "frontend/src/App.vue",
+      "sha256": "d62372e3f02087eff02ab3d8de665404b97b3f57db5b331600247c26ee7eb16e",
+      "bytes": 1335
+    },
+    {
+      "path": "frontend/src/assets/main.css",
+      "sha256": "a3c050f4d108df857205f5f102b2e6961b5aafde6824fc9ecc4dab60b1abd4d1",
+      "bytes": 11655
+    },
+    {
+      "path": "frontend/src/components/AppHeader.vue",
+      "sha256": "b0544710ecd9418f28cf2e9a7b024b84fe9b876ce4b51ba2fcd99b0825e50659",
+      "bytes": 4605
+    },
+    {
+      "path": "frontend/src/components/CityPicker.vue",
+      "sha256": "4151631bd4909228478d0ef6e1d2790592d73600573224d72fc349100e5c9056",
+      "bytes": 17604
+    },
+    {
+      "path": "frontend/src/components/EmptyState.vue",
+      "sha256": "3512c4779d7a7e81eed73b14e60b419721135e68b0db6950f955a5ea88a8266e",
+      "bytes": 858
+    },
+    {
+      "path": "frontend/src/components/LoadingSpinner.vue",
+      "sha256": "37fb4f628a172ebc9b5ddcc5a073d2d40bafc0a05d32c56ed9d94836d31552a6",
+      "bytes": 311
+    },
+    {
+      "path": "frontend/src/components/MultiPlanView.vue",
+      "sha256": "1e2b12a4f271be86bb4f8336bb49aff8ef11fbda07a2586c007eb4e42ee3cd51",
+      "bytes": 7830
+    },
+    {
+      "path": "frontend/src/components/PlanDayCards.vue",
+      "sha256": "047e116aeb0ebe481f2aefdd914c2ecd506f84f793853d380173912518b729ce",
+      "bytes": 4791
+    },
+    {
+      "path": "frontend/src/components/PlanFeedback.vue",
+      "sha256": "5a0ba40081e730561c6e1e85e2d08d7c1d85eec78db68c8a66c75e97c0e374ab",
+      "bytes": 3882
+    },
+    {
+      "path": "frontend/src/components/PlanMeta.vue",
+      "sha256": "9fef3f8e9c6429ddf7ffc68fb4bed04bde309c2c3cb9facf215605ed9ed0842c",
+      "bytes": 2971
+    },
+    {
+      "path": "frontend/src/components/PlanVersions.vue",
+      "sha256": "61ce3293d4e82735c34aee6960d804bf028259bbf4c69083369b1c036fbbab51",
+      "bytes": 2134
+    },
+    {
+      "path": "frontend/src/components/QueryInput.vue",
+      "sha256": "eaefb7778aede2f48f76fc6c71896cb8b1448f5ae17152ea9a4ca03ddd77200b",
+      "bytes": 4811
+    },
+    {
+      "path": "frontend/src/components/StatusTimeline.vue",
+      "sha256": "50f9f136c36fe9cb9f8e30c73bfedfe742f3133fbf094ec46ebf99a29ccee7c5",
+      "bytes": 2664
+    },
+    {
+      "path": "frontend/src/components/ToastContainer.vue",
+      "sha256": "c4be6f318e0aca57a7064787bb78b1ce5dafb8ece41fd990c796008947746ca0",
+      "bytes": 1580
+    },
+    {
+      "path": "frontend/src/components/TravelMap.vue",
+      "sha256": "2110ed9fc04421cff5025a51969001070679687fefd34096e6efc9919a5a52a8",
+      "bytes": 8543
+    },
+    {
+      "path": "frontend/src/components/TravelPlan.vue",
+      "sha256": "c1df38389faade60476b43babad9cafaa80bdb4c68d1a5c55612efd0d98ab452",
+      "bytes": 496
+    },
+    {
+      "path": "frontend/src/composables/useAuth.js",
+      "sha256": "b9fdd63c61b0a4002d64149c52a672508f8305a76a9b98b337273c0051ed98af",
+      "bytes": 1853
+    },
+    {
+      "path": "frontend/src/composables/useKnowledgeBase.js",
+      "sha256": "c1ef68a3bd8170bdb497c18d13a31448f7c9dd460c4e8ef7a89d2d0a9add7d4d",
+      "bytes": 1390
+    },
+    {
+      "path": "frontend/src/composables/useProfile.js",
+      "sha256": "6facd43c1af9d2787c1d78273f36e8f21d15e839f50867a4d9cb9b57a31ae0bd",
+      "bytes": 1341
+    },
+    {
+      "path": "frontend/src/composables/useSSE.js",
+      "sha256": "97d65fc61a55dbca316b001d7df9608bfcfad6c851484e6e68dbd642e5a2c358",
+      "bytes": 2056
+    },
+    {
+      "path": "frontend/src/composables/useToast.js",
+      "sha256": "4597f4adcd97f44dcaca424a2caf9f29d03eeece78da0b892d471de0977bd486",
+      "bytes": 874
+    },
+    {
+      "path": "frontend/src/composables/useTravelPlan.js",
+      "sha256": "380f2b7916bb97e99d01d3fed897cd40aa8441bc5300cbee5ccfea742f244941",
+      "bytes": 2398
+    },
+    {
+      "path": "frontend/src/main.js",
+      "sha256": "8eb8cd0182883b3c230875de38b44c4fc906ef3ccab98cc42d84787b643b4a42",
+      "bytes": 195
+    },
+    {
+      "path": "frontend/src/router/index.js",
+      "sha256": "eda6493bd44525b4b70f3b7d5d81dd1ffe0db9721f74cf006637379c276caf94",
+      "bytes": 1405
+    },
+    {
+      "path": "frontend/src/services/api.js",
+      "sha256": "fed1ac7b1a849f6df849574ffb32ba7fb5954ed0c60c2fe427bf0c3a243ecc9d",
+      "bytes": 2576
+    },
+    {
+      "path": "frontend/src/utils/sanitize.js",
+      "sha256": "0948a28f32587199b09b600d073ba01318985fd7ffd66bc97c8399b96d1bc307",
+      "bytes": 674
+    },
+    {
+      "path": "frontend/src/views/AdminView.vue",
+      "sha256": "9c60c438b03186d614f51a524b64704b1345dec2f2a7595ae7d2d8ae7a23ac87",
+      "bytes": 10073
+    },
+    {
+      "path": "frontend/src/views/ConfigView.vue",
+      "sha256": "0818fc268e1f0376eb02173dbd806d24a86edc96fdf69dd3c2510689a7605e90",
+      "bytes": 6834
+    },
+    {
+      "path": "frontend/src/views/HomeView.vue",
+      "sha256": "128c9089bb0b442423b46a5db38892329c2d1b47b8ea59178f3d0d1f96642bea",
+      "bytes": 31450
+    },
+    {
+      "path": "frontend/src/views/KnowledgeBaseView.vue",
+      "sha256": "9ac1c086f6dc2b367b7564f969221a0244d16be36c1c29d8f6a07ab80a481f99",
+      "bytes": 7340
+    },
+    {
+      "path": "frontend/src/views/LoginView.vue",
+      "sha256": "5dff2b25848880c345def12d97a1daae11d122b2ff46606c8d5d1451aacc3df4",
+      "bytes": 3986
+    },
+    {
+      "path": "frontend/src/views/ProfileView.vue",
+      "sha256": "09cf91831b5551a2d24e3fb5f5fdb843ae467218fe6afd619f27b32237cf944e",
+      "bytes": 8927
+    },
+    {
+      "path": "frontend/src/views/RegisterView.vue",
+      "sha256": "2f34751c7d569ab116c5287c2740377c07d71c26800b8402679a62ed2cffbc19",
+      "bytes": 4428
+    },
+    {
+      "path": "frontend/src/views/SessionsView.vue",
+      "sha256": "2006befdab103e41b830879b98ce59dbf35d2005ad02f214e3b94afb896690c2",
+      "bytes": 6315
+    },
+    {
+      "path": "frontend/src/views/TripMindView.vue",
+      "sha256": "4ecc5fd18ebb3cdc8236610fbce0a492ad000e197a2e8f9d276fcf24ff36ca22",
+      "bytes": 25193
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "sha256": "6000f3e3750d789a4f0a4378154602032be3972943aefa4aa571cf68e55a89c3",
+      "bytes": 277
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "5012eba40e70d1ac7b6bbb27d0f1bab9f38048ed9fe29253786f1e2680358d22",
+      "bytes": 720
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ad9781bbd00810a0e5a2a4f3d17cba6e38358490088f6cf43605e4196f2b87b4",
+      "bytes": 433
+    },
+    {
+      "path": "scripts/create_admin.py",
+      "sha256": "782724de555d17c3e502fe5e6cd59f54c811bd0447707d5b19d23a5f32755f5c",
+      "bytes": 1072
+    },
+    {
+      "path": "scripts/import_docs.py",
+      "sha256": "bd0917b013bf2af174d7b586575ba5c34cb8b69cfa1482a2cc76d3cf348335b7",
+      "bytes": 1578
+    },
+    {
+      "path": "setup.py",
+      "sha256": "b5ce9170001ef29525656d4fefe07cd1bf9ee9619f073e84d5c5d5e4f3bc43a5",
+      "bytes": 496
+    },
+    {
+      "path": "start_backend.py",
+      "sha256": "e8d17f7f5b4547546a7acad24e089fd8c067ec88d0ac158f7c426a0753cf8c85",
+      "bytes": 478
+    },
+    {
+      "path": "travel_agent/__init__.py",
+      "sha256": "9a6ecd1aa281b9abdd36117197aa226bdb32ad65b49db3bf722a3d467fc759a5",
+      "bytes": 307
+    },
+    {
+      "path": "travel_agent/app.py",
+      "sha256": "1a125ba2258f656cb47b235317ca1a13afd15df6a8c81abab288bd9ed1ea6af4",
+      "bytes": 3492
+    },
+    {
+      "path": "travel_agent/config/__init__.py",
+      "sha256": "fc67995c81e8ef2394a0e8617cfb3bd5c19abf1dd61fa3d5e4c8836a39fe6180",
+      "bytes": 78
+    },
+    {
+      "path": "travel_agent/config/prompts.py",
+      "sha256": "79270c9e1571e866174709b1b1550e27a741490181716bccd63a8ea1a3bca417",
+      "bytes": 11694
+    },
+    {
+      "path": "travel_agent/config/servers_config.json",
+      "sha256": "ef3ebd51eaf9ff3e9297cead3a830e5d609569e270c73f96b4f92e6ac671b134",
+      "bytes": 24
+    },
+    {
+      "path": "travel_agent/config/servers_config.json.example",
+      "sha256": "19894b2af0ba86ec2438de1f7046ba7e7c013f7b7cbcf8aa1f293da9c6f443af",
+      "bytes": 2459
+    },
+    {
+      "path": "travel_agent/config/settings.py",
+      "sha256": "8475ab90f23148bfe86a31c05e4fa1b7729edf3f625eb4b8b35a4009127fae3d",
+      "bytes": 3947
+    },
+    {
+      "path": "travel_agent/core/agent_executor.py",
+      "sha256": "bb6c667e498f8b0e442e0cf0fd29147947b91c03bb2fbf17c6961f73151d59a7",
+      "bytes": 13623
+    },
+    {
+      "path": "travel_agent/graph/__init__.py",
+      "sha256": "8bd8d3f442c68e9c20fb942a71d7849971b56b1facfb2e99b9e13c5d930f3962",
+      "bytes": 366
+    },
+    {
+      "path": "travel_agent/graph/nodes.py",
+      "sha256": "cc8c81bfb6aceff6b0c953353c787ad06cca88af12bd492facd4ba7428dd6883",
+      "bytes": 135826
+    },
+    {
+      "path": "travel_agent/graph/reflect_node.py",
+      "sha256": "c1d8e73c056aeba19989c10cef9b4924201bf5ca03142442c4a60bad22ae18c7",
+      "bytes": 3047
+    },
+    {
+      "path": "travel_agent/graph/state.py",
+      "sha256": "2b404f3d51d09bb04645a45d3f05ae65bea18b4300880589eb7f8d5cad5d7df4",
+      "bytes": 4709
+    },
+    {
+      "path": "travel_agent/graph/workflow.py",
+      "sha256": "f0c8e2ab58a7bd9f75859800a92188587e2ae573c56996b4228f9b537551f305",
+      "bytes": 13354
+    },
+    {
+      "path": "travel_agent/tools/__init__.py",
+      "sha256": "aa20922749231b1450b66c3cddfe358552eaa937cc6342808c851a4149f0f9db",
+      "bytes": 566
+    },
+    {
+      "path": "travel_agent/tools/amap_adapter.py",
+      "sha256": "58fe0a85a151e8157ce5bf11921b9800316abea1cba2f699b9d96e44a0fb9895",
+      "bytes": 5893
+    },
+    {
+      "path": "travel_agent/tools/deep_analysis_tool.py",
+      "sha256": "e4be16a406ef176e81227ab6f6006bc765a73bbdc8a77ff21637e620949a1a28",
+      "bytes": 3631
+    },
+    {
+      "path": "travel_agent/tools/embeddings.py",
+      "sha256": "4a8cb4de8bf737b1324a5b803b92042b3765ab36df9b63fa7426ae69eb81fe05",
+      "bytes": 1101
+    },
+    {
+      "path": "travel_agent/tools/handlers.py",
+      "sha256": "aaf14bd5b30ce6390fdd6b8dd2e5fa3b7b7d277f150ce449e61c75415bcc8013",
+      "bytes": 14451
+    },
+    {
+      "path": "travel_agent/tools/mcp_tools.py",
+      "sha256": "ee51c68a992433fb303248ccb5162f34eb45a0b8f48331a330b455859c0918cd",
+      "bytes": 13358
+    },
+    {
+      "path": "travel_agent/tools/r1_tool.py",
+      "sha256": "331670e1fb3f1ff1700ed81ee2d4240a78d6546eb53dc159bccad0304dc1d03f",
+      "bytes": 348
+    },
+    {
+      "path": "travel_agent/tools/rag_tool.py",
+      "sha256": "540dd6f0041897805c0de5b5a5aa445b4a349f858f4e0eeeda5cd9d21ec81b5a",
+      "bytes": 16071
+    },
+    {
+      "path": "travel_agent/tools/resilient.py",
+      "sha256": "4e18ff515b8e592b4db3412f4aac8f093f12276ad6895ccdaa01a3c0a1dfc464",
+      "bytes": 7437
+    },
+    {
+      "path": "travel_agent/tools/resilient_mcp.py",
+      "sha256": "94e1ea4466696935b93289278d388ccd6891aeb00af9013cf37c18b4c45af669",
+      "bytes": 2159
+    },
+    {
+      "path": "travel_agent/tools/tool_cache.py",
+      "sha256": "d6666bb28166eac1c414b7edb4ceeeefbeba69242998a976dddda07eadec98b0",
+      "bytes": 1400
+    },
+    {
+      "path": "travel_agent/tools/tool_registry.py",
+      "sha256": "695bc3bd968d2c8d82866e7d9de527789d0801b71f0596e2a032f2686d5448b1",
+      "bytes": 11494
+    },
+    {
+      "path": "travel_agent/tools/tracing.py",
+      "sha256": "88708a2ecbda9814ac54de7c985dd9abb256abe35f3a11336f451afe980cb3f3",
+      "bytes": 8990
+    },
+    {
+      "path": "travel_agent/tripmind/__init__.py",
+      "sha256": "a7eef26102124a5f0886c7d1765551348170ee5aa4ce1ee79f64570c9807ecba",
+      "bytes": 83
+    },
+    {
+      "path": "travel_agent/tripmind/adjustments.py",
+      "sha256": "8cbd3d274feda84d90043c22f813d038a5eb676a2ee32170e118b7beebb6f002",
+      "bytes": 2991
+    },
+    {
+      "path": "travel_agent/tripmind/editing.py",
+      "sha256": "6341a8d962b51a2176b4af24728d90ce4612cb4816fcf18eafb19fae8cd2471a",
+      "bytes": 6564
+    },
+    {
+      "path": "travel_agent/tripmind/models.py",
+      "sha256": "5bebac2ac8f9556c4152343404d4efaece328fde944ff9e3a6a4761f2a6e9ba5",
+      "bytes": 6357
+    },
+    {
+      "path": "travel_agent/tripmind/providers.py",
+      "sha256": "597fd98885615ae25ac80f71bbebfd44d80ad6d95b39c95e2b824674a34fa6a9",
+      "bytes": 9362
+    },
+    {
+      "path": "travel_agent/tripmind/rag_metadata.py",
+      "sha256": "a12805cf0c40bc728a86fee962290779434360a6b72bf2a9501fde9dca0e5743",
+      "bytes": 1463
+    },
+    {
+      "path": "travel_agent/tripmind/storage.py",
+      "sha256": "636b241e195e04cbf45dd5070d9d9e28f93f9b35859205fa94996746e4f5fca7",
+      "bytes": 5180
+    },
+    {
+      "path": "travel_agent/tripmind/validation.py",
+      "sha256": "02f821d8d3ac0d5916aa4d243582df6d313624aae13507bb62739986acc968d3",
+      "bytes": 6513
+    },
+    {
+      "path": "travel_agent/tripmind/workflow.py",
+      "sha256": "3b3b76cdaa644f8ea4fd20df0d8705e3374f754dd514cc2b684c6a4bf572d0c5",
+      "bytes": 19073
+    }
+  ]
+}

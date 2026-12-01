@@ -34,10 +34,15 @@
   "clean_machine_installation": "not_tested",
   "docker_deployment": {
     "compose_config": "passed",
-    "linux_hash_lock": "resolved_not_installed",
-    "image_build": "not_tested_no_engine",
-    "container_volume_recovery": "not_tested",
-    "user_decision": "deferred_by_user"
+    "linux_hash_lock": "installed_and_built_in_Linux",
+    "image_build": "passed_official_digest_pinned",
+    "container_runtime": "healthy",
+    "live_model_and_map": "passed",
+    "restart_and_recreate": "passed",
+    "container_volume_recovery": "passed_in_isolated_volumes",
+    "native_data_migration": "not_performed_native_data_preserved",
+    "user_decision": "resumed_and_local_Docker_completed",
+    "clean_machine_source_reinstall": "not_tested"
   },
   "live_provider_integration": "DeepSeek_chat_Amap_POI_weather_walking_and_V2_edit_restore_passed",
   "local_chinese_rag": {
@@ -69,7 +74,7 @@
     "stage3": "passed",
     "stage4": "passed",
     "stage5": "engineering_targets_passed_independent_human_review_pending",
-    "stage6": "deferred_by_user_not_accepted"
+    "stage6": "local_Docker_runtime_passed_clean_machine_source_reinstall_not_tested"
   },
   "limitations": [
     "Prices, opening hours and reservations remain unverified",
@@ -130,7 +135,7 @@
   "native_backup_restore": "passed_in_isolated_copy_not_Docker",
   "date_and_budget_adjustments": "passed_unit_and_real_natural_language_HTTP",
   "public_http_after_setup": "passed_spa_404_and_adjustment_openapi",
-  "delivery_scope": "non_docker_local_engineering_release_V1.2",
+  "delivery_scope": "local_engineering_with_verified_Docker_runtime",
   "documentation": "local_engineering_release_finalized_with_deferred_and_pending_items_disclosed",
   "independent_human_review": {
     "status": "pending",
@@ -138,5 +143,6 @@
     "paired_itinerary_cases": 30,
     "corpus_files": 21,
     "reviewer_scores_fabricated": false
-  }
+  },
+  "last_updated": "2026-11-27"
 }

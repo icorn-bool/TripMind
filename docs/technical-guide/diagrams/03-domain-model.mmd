@@ -1,0 +1,13 @@
+flowchart TD
+  plan["ItineraryPlan<br/>plan_id / version / trace"]
+  req["TravelRequest<br/>日期、人数、预算、偏好、约束"]
+  day["DayPlan[]<br/>日期、天气、说明"]
+  cost["BudgetBreakdown<br/>Decimal 明细与区间汇总"]
+  act["Activity[] / Transfer[]<br/>稳定活动 ID、POI、时间、路线"]
+  ref["Evidence[] / ValidationReport<br/>来源映射、规则结果与警告"]
+  plan -->|"请求快照"| req
+  plan -->|"每日安排"| day
+  plan -->|"费用"| cost
+  day -->|"组成"| act
+  plan -->|"全局证据与校验"| ref
+  act -->|"source_id 引用"| ref

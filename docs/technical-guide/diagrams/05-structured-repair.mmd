@@ -1,0 +1,13 @@
+flowchart TD
+  in["LLM.ask(role, schema, payload)<br/>System 角色指令 + JSON 证据"]
+  call["Function Calling<br/>include_raw=True，最多 6000 Token"]
+  check["检查 parsed 与 parsing_error<br/>同时记录耗时、Token、结构结果"]
+  ok["结构有效<br/>返回 Pydantic 对象"]
+  retry["首轮无效<br/>附 Schema + 安全错误类型重试"]
+  fail["两轮均无效<br/>StructuredOutputError"]
+  in -->|"计入最多 8 次逻辑尝试"| call
+  call --> check
+  check -->|"通过"| ok
+  check -->|"首次不通过"| retry
+  check -->|"修复后仍不通过"| fail
+  retry -->|"同一工具 / Schema"| call

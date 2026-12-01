@@ -25,3 +25,10 @@ output
 docs
 evals
 patches
+**/*.sqlite
+**/*.sqlite3
+**/*.sqlite3-*
+source/aggentic_RAG/backend/data
+source/aggentic_RAG/data/test_vectordb
+source/aggentic_RAG/data/travel_vectordb*
+source/aggentic_RAG/data/embedding_models

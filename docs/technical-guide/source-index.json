@@ -1,0 +1,1059 @@
+{
+  "date": "2026-11-27",
+  "purpose": "Source fingerprints and symbol locations, no source contents or credentials",
+  "files": [
+    {
+      "path": "deploy/compose.yml",
+      "sha256": "caaba5460c464521953e025c64e35d154e4da85eb62d76bd5ffb1acca258c2bf",
+      "lines": 39,
+      "symbols": []
+    },
+    {
+      "path": "deploy/Dockerfile",
+      "sha256": "de0bf392c800bcc3770a6c002e5489c2e5a198d5a63a0744c8dd2182598059bd",
+      "lines": 32,
+      "symbols": []
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/backend/app/auth.py",
+      "sha256": "ad77053d6ea3d678130c2774d92ac5435e121a6c7198123882a3c45abe5fb7e3",
+      "lines": 49,
+      "symbols": [
+        {
+          "name": "is_admin",
+          "line": 16,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "hash_password",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_password",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "create_token",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "decode_token",
+          "line": 45,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/backend/app/database.py",
+      "sha256": "38bad440231ccb5f5d39e81813bb3b4b5c4630fc79395409adefbabe8891322f",
+      "lines": 204,
+      "symbols": [
+        {
+          "name": "get_db",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_db_ctx",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_column_exists",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_migrate",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_create_indexes",
+          "line": 61,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_init_default_model_config",
+          "line": 92,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "init_db",
+          "line": 109,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/backend/app/main.py",
+      "sha256": "72a4b895f99294c60c12f58ca512b8ef5c47a8a9e0394813d64fee84d0a8e0d8",
+      "lines": 134,
+      "symbols": [
+        {
+          "name": "SPAStaticFiles",
+          "line": 31,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "get_response",
+          "line": 32,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "lifespan",
+          "line": 58,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "create_app",
+          "line": 83,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "global_exception_handler",
+          "line": 106,
+          "kind": "AsyncFunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/backend/app/routers/auth.py",
+      "sha256": "6b8dba3b70c9f458210907924f418d40de0bb6b5c42ef5e0aba68d0d4059c6b4",
+      "lines": 92,
+      "symbols": [
+        {
+          "name": "get_current_user",
+          "line": 12,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "require_user",
+          "line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "require_admin",
+          "line": 36,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "register",
+          "line": 46,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "login",
+          "line": 65,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "me",
+          "line": 83,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "admin_check",
+          "line": 89,
+          "kind": "AsyncFunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/backend/app/routers/tripmind.py",
+      "sha256": "0175f30fcd1ff0bde6263e03ba529c745c6dc53ad56f718b1580512870750ca0",
+      "lines": 202,
+      "symbols": [
+        {
+          "name": "Job",
+          "line": 24,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "emit",
+          "line": 32,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "Jobs",
+          "line": 38,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 39,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get",
+          "line": 43,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start",
+          "line": 49,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 59,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "shutdown",
+          "line": 79,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "load",
+          "line": 88,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "operation_error",
+          "line": 93,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "settings",
+          "line": 101,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "start",
+          "line": 106,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "events",
+          "line": 112,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "stream",
+          "line": 114,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "list_plans",
+          "line": 134,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "get_plan",
+          "line": 139,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "versions",
+          "line": 144,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "get_version",
+          "line": 150,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "edit",
+          "line": 155,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "NaturalEdit",
+          "line": 164,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "natural_edit",
+          "line": 170,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "restore",
+          "line": 181,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "delete",
+          "line": 187,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "adjust_plan",
+          "line": 194,
+          "kind": "AsyncFunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/backend/app/services/cost_tracker.py",
+      "sha256": "ebe3f82b6bc28c53284035f9981654f3263a53fc73b2df18ee372b547e0ee141",
+      "lines": 223,
+      "symbols": [
+        {
+          "name": "set_session_context",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_session_context",
+          "line": 23,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "calculate_cost",
+          "line": 43,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "estimate_cost",
+          "line": 51,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "record_cost",
+          "line": 58,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_session_cost",
+          "line": 84,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_user_total_cost",
+          "line": 97,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "BudgetController",
+          "line": 110,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 113,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "remaining",
+          "line": 120,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "is_over_budget",
+          "line": 126,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "should_downgrade",
+          "line": 129,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "should_skip_reflection",
+          "line": 135,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "record",
+          "line": 141,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_cheaper_model",
+          "line": 148,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "CostTrackingCallback",
+          "line": 169,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 172,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "on_llm_end",
+          "line": 176,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_cost_callback",
+          "line": 221,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/backend/app/services/model_config_service.py",
+      "sha256": "8b3eafca9a23c334882e718df13e4a53bf394f4f4b95dbbcd9ae05835967fed5",
+      "lines": 148,
+      "symbols": [
+        {
+          "name": "_effective_config",
+          "line": 23,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_model_config",
+          "line": 32,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_module_config",
+          "line": 56,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_model_config",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_llm_for_module",
+          "line": 102,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_analysis_llm",
+          "line": 146,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/frontend/src/composables/useAuth.js",
+      "sha256": "a51150281e7a17bc26e7420890613672bf02851566cff7151934a958f2e7efc5",
+      "lines": 65,
+      "symbols": []
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/frontend/src/router/index.js",
+      "sha256": "c78b90e9674b2d3536381628a6f6af177f29c1cbb496240b6f5f622342f0377d",
+      "lines": 23,
+      "symbols": []
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/frontend/src/services/api.js",
+      "sha256": "c9e3c303e76a3c83f29453fc56aab2d0669821b3188deda00b1b85998defe797",
+      "lines": 99,
+      "symbols": []
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/frontend/src/views/TripMindView.vue",
+      "sha256": "b476375d9b4f86008a598d45685d2251e3df1d61bbcdc14050196a9cdd2a672b",
+      "lines": 206,
+      "symbols": []
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/config/settings.py",
+      "sha256": "7d3fd2491153d698b61335f6534b506fe4f0d01ab80db59f83b4a0f8a615b925",
+      "lines": 83,
+      "symbols": []
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tools/amap_adapter.py",
+      "sha256": "a41f591efeabfa555afff969b2e5695f70b6b6204e57d21d9243b0c68f7ac217",
+      "lines": 109,
+      "symbols": [
+        {
+          "name": "AmapRestAdapter",
+          "line": 8,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_get",
+          "line": 16,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "_coordinate",
+          "line": 49,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "call_tool",
+          "line": 57,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "list_tools",
+          "line": 105,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 108,
+          "kind": "AsyncFunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tools/embeddings.py",
+      "sha256": "4a8cb4de8bf737b1324a5b803b92042b3765ab36df9b63fa7426ae69eb81fe05",
+      "lines": 20,
+      "symbols": [
+        {
+          "name": "create_embeddings",
+          "line": 7,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tools/rag_tool.py",
+      "sha256": "3bdabbd1455be09266fc66ac89f92adf6c3b82aa88558ddbbd6a6e039d799a45",
+      "lines": 437,
+      "symbols": [
+        {
+          "name": "TravelRAG",
+          "line": 26,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_initialize_vector_store",
+          "line": 52,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_documents",
+          "line": 81,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "generate_doc_id",
+          "line": 217,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "build_knowledge_base",
+          "line": 235,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "delete_by_source",
+          "line": 314,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_stats",
+          "line": 347,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "search",
+          "line": 363,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "get_rag_instance",
+          "line": 398,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "search_unified",
+          "line": 406,
+          "kind": "AsyncFunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tripmind/__init__.py",
+      "sha256": "a7eef26102124a5f0886c7d1765551348170ee5aa4ce1ee79f64570c9807ecba",
+      "lines": 1,
+      "symbols": []
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tripmind/adjustments.py",
+      "sha256": "8cbd3d274feda84d90043c22f813d038a5eb676a2ee32170e118b7beebb6f002",
+      "lines": 43,
+      "symbols": [
+        {
+          "name": "adjust",
+          "line": 8,
+          "kind": "AsyncFunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tripmind/editing.py",
+      "sha256": "2cd502d6755fdf03a1b40696d6b414de8c99614cea06e7c96b2164f4efd93e3b",
+      "lines": 95,
+      "symbols": [
+        {
+          "name": "EditIntent",
+          "line": 11,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "parse_edit",
+          "line": 23,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "modify",
+          "line": 43,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "poi",
+          "line": 68,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tripmind/models.py",
+      "sha256": "93080eb02c4c8a5d6511d197a7eec57198c7adddc74a1f7a808491edbaaa3413",
+      "lines": 194,
+      "symbols": [
+        {
+          "name": "Model",
+          "line": 9,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TravelRequest",
+          "line": 13,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "one_city",
+          "line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "valid_preferences",
+          "line": 39,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "valid_dates",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "day_count",
+          "line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ToolResult",
+          "line": 59,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Evidence",
+          "line": 68,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Poi",
+          "line": 78,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "CostItem",
+          "line": 88,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ordered",
+          "line": 97,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "BudgetBreakdown",
+          "line": 103,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Transfer",
+          "line": 112,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Activity",
+          "line": 122,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "DayPlan",
+          "line": 136,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ValidationIssue",
+          "line": 144,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ValidationReport",
+          "line": 150,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ItineraryPlan",
+          "line": 156,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ModifyRequest",
+          "line": 170,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "RestoreRequest",
+          "line": 179,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "AdjustRequest",
+          "line": 184,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "has_change",
+          "line": 191,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tripmind/providers.py",
+      "sha256": "5cb7327b7b568b2eef7e26f4d17265e1d73d59e86f431e28b0b3d6f6f5242296",
+      "lines": 155,
+      "symbols": [
+        {
+          "name": "useful_poi",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "evidence_id",
+          "line": 24,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Providers",
+          "line": 28,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "call",
+          "line": 35,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "search",
+          "line": 52,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "attractions",
+          "line": 79,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "weather",
+          "line": 95,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "knowledge",
+          "line": 105,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "route",
+          "line": 136,
+          "kind": "AsyncFunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tripmind/rag_metadata.py",
+      "sha256": "100bff3e1a5abb71a43380a68a4baac9a57b01e0716a886e53919a27c47db673",
+      "lines": 22,
+      "symbols": [
+        {
+          "name": "metadata_for",
+          "line": 11,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tripmind/storage.py",
+      "sha256": "636b241e195e04cbf45dd5070d9d9e28f93f9b35859205fa94996746e4f5fca7",
+      "lines": 118,
+      "symbols": [
+        {
+          "name": "Conflict",
+          "line": 7,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "connection",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "checked",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Store",
+          "line": 37,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "create",
+          "line": 38,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_insert",
+          "line": 51,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get",
+          "line": 54,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "list",
+          "line": 65,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "versions",
+          "line": 78,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "revise",
+          "line": 86,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "restore",
+          "line": 106,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "delete",
+          "line": 111,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tripmind/validation.py",
+      "sha256": "02f821d8d3ac0d5916aa4d243582df6d313624aae13507bb62739986acc968d3",
+      "lines": 81,
+      "symbols": [
+        {
+          "name": "estimate_budget",
+          "line": 8,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "minutes",
+          "line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_plan",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "fail",
+          "line": 28,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "repos/travel-planning-agent/aggentic_RAG/travel_agent/tripmind/workflow.py",
+      "sha256": "7890c5a119e644575336128f085dcf99e094cef632016a88d7309803600769fe",
+      "lines": 296,
+      "symbols": [
+        {
+          "name": "Selection",
+          "line": 18,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Advice",
+          "line": 23,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ActivityDraft",
+          "line": 27,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "DayDraft",
+          "line": 34,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ScheduleDraft",
+          "line": 39,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "State",
+          "line": 43,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "StructuredOutputError",
+          "line": 68,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "LLM",
+          "line": 72,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 73,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ask",
+          "line": 77,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "ordered_groups",
+          "line": 121,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "clock",
+          "line": 131,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "scaffold",
+          "line": 137,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "build_workflow",
+          "line": 151,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "coordinate",
+          "line": 154,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "attraction",
+          "line": 161,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "weather",
+          "line": 177,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "collect",
+          "line": 183,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "route",
+          "line": 187,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "budget",
+          "line": 197,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "planner",
+          "line": 213,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "validate",
+          "line": 252,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "wrap",
+          "line": 262,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 263,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "generate",
+          "line": 289,
+          "kind": "AsyncFunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "scripts/build_main_frontend.py",
+      "sha256": "844d86a218bfe6a1029a89af18031117bfa86169d693a541e35c82d60824d8ce",
+      "lines": 23,
+      "symbols": []
+    },
+    {
+      "path": "scripts/run_service.py",
+      "sha256": "c60bd4176cf4f92d3611ac91a5dbc7028ef2e9cebe6f5faf74cae91adc217c9c",
+      "lines": 57,
+      "symbols": []
+    },
+    {
+      "path": "scripts/workspace_config.py",
+      "sha256": "134e7ceab4abb7cd9c0c0fc65cb0b4620b06bfd6a95b13ccc49b863fae536734",
+      "lines": 17,
+      "symbols": [
+        {
+          "name": "load",
+          "line": 11,
+          "kind": "FunctionDef"
+        }
+      ]
+    }
+  ]
+}

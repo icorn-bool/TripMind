@@ -1,0 +1,15 @@
+flowchart TD
+  input["自然语言 /revise<br/>expected_version + message"]
+  intent["editor LLM → EditIntent<br/>目标不明或混合操作 → 422 澄清"]
+  replace["replace_activity<br/>查询替代 POI，最多尝试 3 个<br/>只重查相邻路线，保留活动 ID"]
+  adjust["adjust_constraints<br/>改期 / 预算 / 住宿要求<br/>保持活动与路线，改期重查天气"]
+  valid["深拷贝候选 + 费用重算<br/>全局硬校验与不变范围检查"]
+  save["Store.revise<br/>事务核对版本并新增快照"]
+  fail["任一约束失败 / 冲突<br/>拒绝保存，原方案保持不变"]
+  input -->|"先核对当前版本"| intent
+  intent -->|"单活动替换"| replace
+  intent -->|"整体约束调整"| adjust
+  replace --> valid
+  adjust --> valid
+  valid -->|"通过"| save
+  valid -->|"不通过"| fail

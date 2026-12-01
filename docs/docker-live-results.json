@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-27",
+  "base_url": "http://127.0.0.1:8088",
+  "real_model_and_map": true,
+  "generate": true,
+  "sse_replay": true,
+  "local_edit": true,
+  "natural_budget_adjustment": true,
+  "budget_rejection_preserves_version": true,
+  "cross_user_isolation": true,
+  "stale_write_409": true,
+  "history_restore_to_new_version": true,
+  "spa_and_api_404": true,
+  "system_chunks": 41,
+  "personal_knowledge_upload": true,
+  "restart_persistence": true,
+  "recreate_persistence": true,
+  "isolated_volume_restore": true,
+  "temporary_accounts_removed": true
+}

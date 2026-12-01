@@ -1,0 +1,12 @@
+flowchart TD
+  initial["当前版本 v3<br/>客户端 A / B 均读取 expected=3"]
+  a["A 提交修改<br/>BEGIN IMMEDIATE + 核对版本"]
+  b["B 提交修改<br/>等待写锁后重新读取版本"]
+  aok["A 提交事务<br/>新增 v4，current_version=4"]
+  bno["B 发现 4 ≠ expected 3<br/>回滚并返回 409，不覆盖 v4"]
+  restore["恢复历史 v1，expected=4<br/>复制 v1 内容 → 校验 → 新增 v5<br/>保留 v1…v4，不回拨版本指针"]
+  initial --> a
+  initial --> b
+  a -->|"版本相等"| aok
+  b -->|"版本已变化"| bno
+  aok -->|"用户显式恢复"| restore

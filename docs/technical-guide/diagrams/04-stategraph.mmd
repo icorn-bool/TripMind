@@ -1,0 +1,23 @@
+flowchart TD
+  start["START"]
+  coord["coordinator · 确定性<br/>需求校验、预算前置判断"]
+  at["attraction · LLM<br/>真实 POI + RAG → 景点选择"]
+  we["weather · LLM<br/>真实日期预报 → 风险建议"]
+  col["collector · 确定性<br/>等待两分支，合并去重证据"]
+  ro["route · 确定性<br/>分组排序、查询相邻真实路线"]
+  bu["budget · 程序 + LLM<br/>费用区间、取舍与风险建议"]
+  pl["planner · LLM + 程序<br/>安排时段，依据路线修正时间"]
+  va["validator · 确定性<br/>日期 / 时间 / 金额 / 来源校验"]
+  end["END → generate 检查结果"]
+  start --> coord
+  coord -->|"并行分支"| at
+  coord -->|"并行分支"| we
+  at --> col
+  we --> col
+  col -->|"并行分支"| ro
+  col -->|"并行分支"| bu
+  ro -->|"等待两分支"| pl
+  bu --> pl
+  pl --> va
+  va -->|"不通过且未超修复次数"| pl
+  va -->|"通过或超过修复轮数"| end

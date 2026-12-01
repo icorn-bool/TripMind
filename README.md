@@ -1,10 +1,38 @@
 # TripMind · 智能旅行规划系统
 
-**本地工程交付版 V1.2；用户已暂缓Docker，独立人工质量审核仍待审。** [本次交付范围](docs/non-docker-delivery.md)。 完整 [项目技术文档](docs/TripMind_项目技术文档.md)、[相对原仓库改进](docs/source_attribution.md)、[逐项验收矩阵](docs/acceptance-matrix.md)、[正式V1/V2评测](docs/stage5_evaluation_report.md)。
+基于 LangGraph、DeepSeek、本地中文 RAG 和高德工具的结构化旅行规划系统，支持预算与时间约束、自然语言修改、历史行程和 Docker 本地部署。
+
+## 从 GitHub 开始
+
+完整业务源码位于 [source/aggentic_RAG](source/aggentic_RAG)，包含 Python 后端、Vue 3 前端、知识样本和测试；不包含私密配置、用户数据库、模型权重或依赖缓存。原许可证保存在 [source/LICENSE](source/LICENSE)，其他来源说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+Windows 上安装 Git 与 Docker Desktop（Linux 引擎）后，在 PowerShell 执行：
+
+```powershell
+git clone https://github.com/icorn-bool/TripMind.git
+cd TripMind
+.\scripts\configure-docker.ps1
+```
+
+在本地 `.env` 填入 `DEEPSEEK_API_KEY` 和 `AMAP_WEB_SERVICE_KEY`，再运行：
+
+```powershell
+.\scripts\download_embeddings.ps1
+.\scripts\docker.ps1 build
+.\scripts\docker.ps1 start
+```
+
+访问 http://127.0.0.1:8088/tripmind 并注册账号。模型从固定版本下载并验证 SHA-256，首次构建需要访问镜像与依赖仓库。配置初始化会保留已有密钥，不需要把密钥提交到 GitHub。
+
+`source/` 是可独立构建的发布源码；`repos/` 是本机隔离开发与参考检出的目录，不提交。当本机存在主项目开发检出及 Python 环境时，`docker.ps1 build` 会先执行 `export_main_source.py` 同步源码副本。直接从 GitHub 克隆时使用已提交的副本；原生环境可继续使用 `setup.ps1`。
+
+详细学习与维护文档：[离线 HTML](docs/TripMind_详细技术设计与源码导读.html) · [Markdown 源文件](docs/TripMind_详细技术设计与源码导读.md)。包含 24 个章节、10 张结构图、完整请求链路与源码阅读路线。
+
+**本机 Docker 部署已验收（2026-11-27）；独立人工质量审核仍待审。** [本次交付范围](docs/non-docker-delivery.md)。 完整 [项目技术文档](docs/TripMind_项目技术文档.md)、[相对原仓库改进](docs/source_attribution.md)、[逐项验收矩阵](docs/acceptance-matrix.md)、[正式V1/V2评测](docs/stage5_evaluation_report.md)。
 
 项目目录：`E:\AI-Agent\TripMind`。2026-10-26 已完成三仓库基础部署，并在主仓库上完成可本地使用的 V2：DeepSeek、多专家规划、真实高德 POI/路线/天气、本地中文 RAG、结构化行程、局部修改、整体改期、预算/住宿调整和历史恢复。
 
-**使用入口：[TripMind](http://127.0.0.1:5173/tripmind)**。首次进入注册自己的账号。也可使用后端托管的生产构建：[8765/tripmind](http://127.0.0.1:8765/tripmind)。API 文档：[8765/docs](http://127.0.0.1:8765/docs)。全部服务仅对本机开放。
+**Docker 使用入口：[TripMind](http://127.0.0.1:8088/tripmind)**；[API 文档](http://127.0.0.1:8088/docs)。首次在此入口注册自己的账号。容器使用独立数据库，原生入口账号与行程未自动迁移，原本机数据保留。原生开发入口 5173/8765 仍可单独使用，全部服务仅对本机开放。
 
 支持单个国内目的地、2–7天、1–20人。程序验证预算估算上界、每日时间、真实交通时长、地点来源和版本一致性。费用为明确标注的估算，不含往返目的地的大交通与购物；门票、开放时间和预约状态仍需出行前核实。超过高德预报范围时显示天气不可用，不补写预测。
 
@@ -28,7 +56,20 @@ WORKFLOW_VERSION=v2
 
 JWT 随机密钥由初始化脚本保存在主仓库 `.env`，已有密钥不会覆盖。没有默认管理员账号，`ADMIN_USERS` 为空；普通用户不能修改全局模型配置。请勿运行上游带固定口令的 `create_admin.py`。
 
-## 启停与验证
+## Docker 启停
+
+先启动 Docker Desktop，再在 PowerShell 执行：
+
+```powershell
+cd E:\AI-Agent\TripMind
+.\scripts\docker.ps1 status
+.\scripts\docker.ps1 start
+.\scripts\docker.ps1 stop
+```
+
+源码或前端配置变化后执行 docker.ps1 build 再 start。脚本可定位用户安装路径，并复用已启用的本机系统代理完成构建。完整操作与备份见 [Docker 部署说明](docs/stage6_deployment.md)；实际业务与卷恢复结果见 [验收报告](docs/stage6_deployment_report.md)。
+
+## 原生启停与验证
 
 在 PowerShell 中运行：
 
@@ -66,7 +107,7 @@ cd E:\AI-Agent\TripMind
 - DeepSeek/高德真实生成、局部修改、跨用户隔离、冲突拒绝、恢复到新版本及重启持久化通过；浏览器桌面/390px 手机交互通过。
 - 中文 RAG：21 个原始资料文件、41 块；50 个回归问题文档 Recall@5=1.0。标注由开发代理编写，未经独立人工审核，不能据此声称 V2 推荐质量优于 V1。
 - 30 个明确使用离线模型和工具夹具的规则场景全部符合预期；生产前端构建和实际私密 Key 扫描通过。
-- Dockerfile、Linux 哈希依赖锁与 Compose 配置已提供并完成配置校验；**本机无 Docker 引擎，镜像构建、容器启动与卷恢复尚未实测**。操作见 [容器交付说明](docs/stage6_deployment.md)。
+- **Docker Linux 镜像构建、哈希锁安装、真实规划/编辑、重启/重新创建与独立卷恢复均已实测通过**；原生数据未覆盖，干净新机器全量复装仍未验收。操作见 [容器交付说明](docs/stage6_deployment.md)。
 
 详细证据：[Stage 4 行程与版本验收](docs/stage4_itinerary_report.md)、[Stage 5 评测](docs/stage5_quality_report.md)、[汇总](docs/validation-summary.json)、[路线与剩余工作](docs/roadmap.md)。
 
@@ -86,4 +127,4 @@ cd E:\AI-Agent\TripMind
 
 默认表单预算专家结构故障已修复；真实默认参数连续3次通过，含一次首轮异常自动修复。详见 [修复记录](docs/budget-structure-fix.md)。
 
-本轮补齐30组正式同模型/同数据快照对照、60个含歧义/无答案的检索案例、240组结构引用审计、日期/费用调整和独立数据恢复演练。实验限制、未审核标签和Docker未运行状态均保留，详见验收矩阵。
+本轮补齐30组正式同模型/同数据快照对照、60个含歧义/无答案的检索案例、240组结构引用审计、日期/费用调整和独立数据恢复演练。实验限制与未审核标签保留；2026-11-27 已补齐本机 Docker 运行和卷恢复验收，详见验收矩阵。

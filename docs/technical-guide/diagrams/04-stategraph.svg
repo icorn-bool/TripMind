@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1040" role="img" aria-labelledby="04-stategraph-title 04-stategraph-desc">
+<title id="04-stategraph-title">图 4  V2 StateGraph 的实际拓扑</title><desc id="04-stategraph-desc">START；coordinator · 确定性 需求校验、预算前置判断；attraction · LLM 真实 POI + RAG → 景点选择；weather · LLM 真实日期预报 → 风险建议；collector · 确定性 等待两分支，合并去重证据；route · 确定性 分组排序、查询相邻真实路线；budget · 程序 + LLM 费用区间、取舍与风险建议；planner · LLM + 程序 安排时段，依据路线修正时间；validator · 确定性 日期 / 时间 / 金额 / 来源校验；END → generate 检查结果</desc>
+<defs><marker id="04-stategraph-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#61768b"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#ffffff"/>
+<text x="28" y="34" fill="#183c58" font-size="21" font-weight="700" font-family="Microsoft YaHei,Arial,sans-serif">图 4  V2 StateGraph 的实际拓扑</text>
+<path d="M 520,114 L 520,154" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<path d="M 410,224 L 410,250 L 240,250 L 240,285" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<rect x="294.0" y="239.0" width="62" height="22" rx="4" fill="white"/>
+<text x="325.0" y="254.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">并行分支</text>
+<path d="M 630,224 L 630,250 L 800,250 L 800,285" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<rect x="684.0" y="239.0" width="62" height="22" rx="4" fill="white"/>
+<text x="715.0" y="254.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">并行分支</text>
+<path d="M 240,361 L 240,390 L 440,390 L 440,420" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<path d="M 800,361 L 800,390 L 600,390 L 600,420" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<path d="M 440,490 L 440,520 L 240,520 L 240,555" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<rect x="309.0" y="509.0" width="62" height="22" rx="4" fill="white"/>
+<text x="340.0" y="524.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">并行分支</text>
+<path d="M 600,490 L 600,520 L 800,520 L 800,555" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<rect x="669.0" y="509.0" width="62" height="22" rx="4" fill="white"/>
+<text x="700.0" y="524.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">并行分支</text>
+<path d="M 240,631 L 240,660 L 440,660 L 440,690" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<rect x="303.0" y="649.0" width="74" height="22" rx="4" fill="white"/>
+<text x="340.0" y="664.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">等待两分支</text>
+<path d="M 800,631 L 800,660 L 600,660 L 600,690" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<path d="M 520,766 L 520,820" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<path d="M 360,855 L 45,855 L 45,728 L 360,728" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<rect x="135.5" y="844.0" width="134" height="22" rx="4" fill="white"/>
+<text x="202.5" y="859.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">不通过且未超修复次数</text>
+<path d="M 520,890 L 520,935" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#04-stategraph-arrow)"/>
+<rect x="459.0" y="901.5" width="122" height="22" rx="4" fill="white"/>
+<text x="520.0" y="916.5" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">通过或超过修复轮数</text>
+<rect x="400" y="60" width="240" height="54" rx="10" fill="#f3f5f8" stroke="#a0acbd" stroke-width="1.4"/>
+<text x="520.0" y="92.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">START</text>
+<rect x="360" y="154" width="320" height="70" rx="10" fill="#eff6ff" stroke="#7ba5de" stroke-width="1.4"/>
+<text x="520.0" y="183.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">coordinator · 确定性</text>
+<text x="520.0" y="205.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">需求校验、预算前置判断</text>
+<rect x="90" y="285" width="300" height="76" rx="10" fill="#f4f0ff" stroke="#a28acb" stroke-width="1.4"/>
+<text x="240.0" y="317.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">attraction · LLM</text>
+<text x="240.0" y="339.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">真实 POI + RAG → 景点选择</text>
+<rect x="650" y="285" width="300" height="76" rx="10" fill="#f4f0ff" stroke="#a28acb" stroke-width="1.4"/>
+<text x="800.0" y="317.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">weather · LLM</text>
+<text x="800.0" y="339.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">真实日期预报 → 风险建议</text>
+<rect x="360" y="420" width="320" height="70" rx="10" fill="#eff6ff" stroke="#7ba5de" stroke-width="1.4"/>
+<text x="520.0" y="449.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">collector · 确定性</text>
+<text x="520.0" y="471.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">等待两分支，合并去重证据</text>
+<rect x="90" y="555" width="300" height="76" rx="10" fill="#edf8f3" stroke="#69ab94" stroke-width="1.4"/>
+<text x="240.0" y="587.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">route · 确定性</text>
+<text x="240.0" y="609.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">分组排序、查询相邻真实路线</text>
+<rect x="650" y="555" width="300" height="76" rx="10" fill="#f4f0ff" stroke="#a28acb" stroke-width="1.4"/>
+<text x="800.0" y="587.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">budget · 程序 + LLM</text>
+<text x="800.0" y="609.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">费用区间、取舍与风险建议</text>
+<rect x="360" y="690" width="320" height="76" rx="10" fill="#f4f0ff" stroke="#a28acb" stroke-width="1.4"/>
+<text x="520.0" y="722.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">planner · LLM + 程序</text>
+<text x="520.0" y="744.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">安排时段，依据路线修正时间</text>
+<rect x="360" y="820" width="320" height="70" rx="10" fill="#edf8f3" stroke="#69ab94" stroke-width="1.4"/>
+<text x="520.0" y="849.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">validator · 确定性</text>
+<text x="520.0" y="871.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">日期 / 时间 / 金额 / 来源校验</text>
+<rect x="400" y="935" width="240" height="45" rx="10" fill="#f3f5f8" stroke="#a0acbd" stroke-width="1.4"/>
+<text x="520.0" y="962.5" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">END → generate 检查结果</text>
+<text x="28" y="1020" fill="#64778b" font-size="13" font-family="Microsoft YaHei,Arial,sans-serif">END 也可能表示修复耗尽；仅 validation.passed=true 的计划可从 generate 正常返回。</text>
+</svg>

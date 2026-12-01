@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-27",
+  "image_id": "sha256:e32ab30fea0e5fb94f5692f29870d5e93ff592cb635cfd8606d37e66180140e3",
+  "size_bytes": 1162788741,
+  "image_user": "tripmind",
+  "private_key_hits_in_assets": 0,
+  "frontend_files_scanned": 19,
+  "private_keys_baked_into_image_environment": false,
+  "health": "healthy",
+  "restart_policy": "unless-stopped",
+  "port_bindings": {
+    "8765/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "8088"
+      }
+    ]
+  },
+  "volumes": [
+    {
+      "Type": "bind",
+      "Destination": "/app/persist/models"
+    },
+    {
+      "Type": "volume",
+      "Destination": "/app/persist/vectors"
+    },
+    {
+      "Type": "volume",
+      "Destination": "/app/main/backend/data"
+    }
+  ],
+  "running_image_id": "sha256:e32ab30fea0e5fb94f5692f29870d5e93ff592cb635cfd8606d37e66180140e3",
+  "uid": 10001,
+  "final_http_statuses": {
+    "/tripmind": 200,
+    "/docs": 200,
+    "/api/health": 200,
+    "/api/does-not-exist": 404,
+    "/api/tripmind/plans": 401
+  },
+  "browser_console_errors": 0,
+  "desktop_viewport": 1440,
+  "mobile_viewport": 390,
+  "restore_test_resources_removed": true
+}

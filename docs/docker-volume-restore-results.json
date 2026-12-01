@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-27T11:57:11.836082+00:00",
+  "scope": "Docker volumes restored into separate disposable volumes",
+  "consistent_stopped_backup": true,
+  "sqlite_integrity": "ok",
+  "database_counts_match": true,
+  "system_chunks": 41,
+  "semantic_query_passed": true,
+  "jwt_and_personal_vectors_verified": true,
+  "live_volumes_overwritten": false,
+  "host_native_database_touched": false,
+  "scratch_resources_removed": true
+}

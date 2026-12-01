@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 690" role="img" aria-labelledby="05-structured-repair-title 05-structured-repair-desc">
+<title id="05-structured-repair-title">图 5  单次专家调用的结构修复边界</title><desc id="05-structured-repair-desc">LLM.ask(role, schema, payload) System 角色指令 + JSON 证据；Function Calling include_raw=True，最多 6000 Token；检查 parsed 与 parsing_error 同时记录耗时、Token、结构结果；结构有效 返回 Pydantic 对象；首轮无效 附 Schema + 安全错误类型重试；两轮均无效 StructuredOutputError</desc>
+<defs><marker id="05-structured-repair-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#61768b"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#ffffff"/>
+<text x="28" y="34" fill="#183c58" font-size="21" font-weight="700" font-family="Microsoft YaHei,Arial,sans-serif">图 5  单次专家调用的结构修复边界</text>
+<path d="M 550,135 L 550,200" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#05-structured-repair-arrow)"/>
+<rect x="471.0" y="156.5" width="158" height="22" rx="4" fill="white"/>
+<text x="550.0" y="171.5" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">计入最多 8 次逻辑尝试</text>
+<path d="M 550,270 L 550,340" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#05-structured-repair-arrow)"/>
+<path d="M 420,410 L 420,460 L 165,460 L 165,520" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#05-structured-repair-arrow)"/>
+<rect x="271.5" y="449.0" width="42" height="22" rx="4" fill="white"/>
+<text x="292.5" y="464.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">通过</text>
+<path d="M 550,410 L 550,520" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#05-structured-repair-arrow)"/>
+<rect x="513.0" y="454.0" width="74" height="22" rx="4" fill="white"/>
+<text x="550.0" y="469.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">首次不通过</text>
+<path d="M 680,410 L 680,460 L 935,460 L 935,520" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#05-structured-repair-arrow)"/>
+<rect x="758.5" y="449.0" width="98" height="22" rx="4" fill="white"/>
+<text x="807.5" y="464.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">修复后仍不通过</text>
+<path d="M 685,558 L 755,558 L 755,235 L 710,235" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#05-structured-repair-arrow)"/>
+<rect x="635.0" y="547.0" width="170" height="22" rx="4" fill="white"/>
+<text x="720.0" y="562.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">同一工具 / Schema</text>
+<rect x="390" y="65" width="320" height="70" rx="10" fill="#f4f0ff" stroke="#a28acb" stroke-width="1.4"/>
+<text x="550.0" y="94.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">LLM.ask(role, schema, payload)</text>
+<text x="550.0" y="116.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">System 角色指令 + JSON 证据</text>
+<rect x="390" y="200" width="320" height="70" rx="10" fill="#f4f0ff" stroke="#a28acb" stroke-width="1.4"/>
+<text x="550.0" y="229.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">Function Calling</text>
+<text x="550.0" y="251.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">include_raw=True，最多 6000 Token</text>
+<rect x="390" y="340" width="320" height="70" rx="10" fill="#eff6ff" stroke="#7ba5de" stroke-width="1.4"/>
+<text x="550.0" y="369.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">检查 parsed 与 parsing_error</text>
+<text x="550.0" y="391.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">同时记录耗时、Token、结构结果</text>
+<rect x="30" y="520" width="270" height="76" rx="10" fill="#edf8f3" stroke="#69ab94" stroke-width="1.4"/>
+<text x="165.0" y="552.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">结构有效</text>
+<text x="165.0" y="574.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">返回 Pydantic 对象</text>
+<rect x="415" y="520" width="270" height="76" rx="10" fill="#fff6e9" stroke="#d5a15d" stroke-width="1.4"/>
+<text x="550.0" y="552.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">首轮无效</text>
+<text x="550.0" y="574.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">附 Schema + 安全错误类型重试</text>
+<rect x="800" y="520" width="270" height="76" rx="10" fill="#fff0ef" stroke="#cf8a84" stroke-width="1.4"/>
+<text x="935.0" y="552.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">两轮均无效</text>
+<text x="935.0" y="574.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">StructuredOutputError</text>
+<text x="28" y="644" fill="#64778b" font-size="13" font-family="Microsoft YaHei,Arial,sans-serif">预算文字建议的该异常可透明降级；其他必要角色或网络异常不会在此变成伪造成功结果。</text>
+<text x="28" y="668" fill="#64778b" font-size="13" font-family="Microsoft YaHei,Arial,sans-serif">图中次数指 LLM.ask 尝试；SDK 内部网络重试另有配置，不等于实际 HTTP 请求总数。</text>
+</svg>

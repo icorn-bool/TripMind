@@ -1,0 +1,18 @@
+flowchart TD
+  docs["离线：攻略文档加载<br/>TXT / Markdown 等"]
+  chunk["RecursiveCharacterTextSplitter<br/>chunk_size=500，overlap=50"]
+  meta["补充元数据<br/>城市、文档/片段 ID、来源、日期"]
+  embed["本地 BGE Embedding<br/>CPU 推理、固定模型缓存"]
+  store["Chroma 持久化<br/>travel_knowledge 集合"]
+  query["在线：城市 + 查询文本<br/>可选知识类型与资料新鲜度"]
+  filter["元数据条件 + 语义检索<br/>city / type / publication_epoch"]
+  rank["取前 5 个距离结果<br/>归一化分数 ≥ 0.4，最多保留 3"]
+  evidence["转为 local_guide Evidence<br/>ID、来源、日期、最多 700 字文本"]
+  docs --> chunk
+  chunk --> meta
+  meta --> embed
+  embed -->|"写向量与元数据"| store
+  query -->|"同一 Embedding 空间"| filter
+  store -->|"查询本地索引"| filter
+  filter --> rank
+  rank --> evidence

@@ -1,0 +1,22 @@
+[
+  {"query_id": 1, "query": "北京故宫旅游攻略", "relevant_keywords": ["故宫", "紫禁城", "天安门"]},
+  {"query_id": 2, "query": "上海外滩附近有什么好吃的", "relevant_keywords": ["外滩", "南京路", "美食"]},
+  {"query_id": 3, "query": "杭州西湖一日游怎么安排", "relevant_keywords": ["西湖", "断桥", "雷峰塔", "灵隐寺"]},
+  {"query_id": 4, "query": "成都大熊猫基地门票和交通", "relevant_keywords": ["大熊猫", "成都", "门票"]},
+  {"query_id": 5, "query": "西安兵马俑参观攻略", "relevant_keywords": ["兵马俑", "西安", "秦始皇"]},
+  {"query_id": 6, "query": "九寨沟最佳旅游时间", "relevant_keywords": ["九寨沟", "秋天", "彩林"]},
+  {"query_id": 7, "query": "三亚亚龙湾酒店推荐", "relevant_keywords": ["亚龙湾", "酒店", "三亚"]},
+  {"query_id": 8, "query": "苏州园林有哪些值得去的", "relevant_keywords": ["拙政园", "留园", "苏州园林"]},
+  {"query_id": 9, "query": "丽江古城自由行攻略", "relevant_keywords": ["丽江", "古城", "玉龙雪山"]},
+  {"query_id": 10, "query": "重庆火锅推荐地点", "relevant_keywords": ["重庆", "火锅", "解放碑"]},
+  {"query_id": 11, "query": "北京到上海高铁多少钱", "relevant_keywords": ["高铁", "北京", "上海", "票价"]},
+  {"query_id": 12, "query": "厦门鼓浪屿怎么去", "relevant_keywords": ["鼓浪屿", "厦门", "轮渡"]},
+  {"query_id": 13, "query": "桂林漓江游船攻略", "relevant_keywords": ["漓江", "桂林", "游船", "阳朔"]},
+  {"query_id": 14, "query": "张家界天门山门票价格", "relevant_keywords": ["天门山", "张家界", "玻璃栈道"]},
+  {"query_id": 15, "query": "青岛啤酒节什么时候", "relevant_keywords": ["青岛", "啤酒节", "八月"]},
+  {"query_id": 16, "query": "大理洱海骑行路线", "relevant_keywords": ["洱海", "大理", "骑行", "环海"]},
+  {"query_id": 17, "query": "黄山日出最佳观赏点", "relevant_keywords": ["黄山", "日出", "光明顶"]},
+  {"query_id": 18, "query": "西藏拉萨高原反应注意事项", "relevant_keywords": ["拉萨", "高原反应", "西藏"]},
+  {"query_id": 19, "query": "广州长隆野生动物园攻略", "relevant_keywords": ["长隆", "广州", "动物园"]},
+  {"query_id": 20, "query": "哈尔滨冰雪大世界门票", "relevant_keywords": ["冰雪大世界", "哈尔滨", "冬季"]}
+]

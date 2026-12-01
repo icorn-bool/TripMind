@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 770" role="img" aria-labelledby="10-deployment-title 10-deployment-desc">
+<title id="10-deployment-title">图 10  本机运行、持久化与容器设计边界</title><desc id="10-deployment-desc">本机浏览器 8088 容器 / 5173 开发 / 8765 原生；开发访问 · Vite 5173 Vue 静态资源与 API 开发代理；原生 FastAPI 8765 · 单进程 内存 Jobs / Semaphore / SSE 事件 生产访问可托管 frontend/dist；外部网络 DeepSeek Chat API 高德 Web 服务 API；SQLite 文件 backend/data/app.db；Chroma + 模型缓存 本地向量索引 / 模型权重缓存；Docker · 已实测通过 127.0.0.1:8088 独立 SQLite / Chroma 卷</desc>
+<defs><marker id="10-deployment-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#61768b"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#ffffff"/>
+<text x="28" y="34" fill="#183c58" font-size="21" font-weight="700" font-family="Microsoft YaHei,Arial,sans-serif">图 10  本机运行、持久化与容器设计边界</text>
+<path d="M 410,100 L 190,100 L 190,225" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#10-deployment-arrow)"/>
+<rect x="269.0" y="89.0" width="62" height="22" rx="4" fill="white"/>
+<text x="300.0" y="104.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">开发入口</text>
+<path d="M 190,301 L 190,340 L 470,340 L 470,385" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#10-deployment-arrow)"/>
+<rect x="281.0" y="329.0" width="98" height="22" rx="4" fill="white"/>
+<text x="330.0" y="344.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">/api 代理</text>
+<path d="M 570,135 L 570,385" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#10-deployment-arrow)"/>
+<rect x="527.0" y="249.0" width="86" height="22" rx="4" fill="white"/>
+<text x="570.0" y="264.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">生产静态入口</text>
+<path d="M 730,100 L 1120,100 L 1120,650 L 1100,650" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#10-deployment-arrow)"/>
+<rect x="894.0" y="89.0" width="62" height="22" rx="4" fill="white"/>
+<text x="925.0" y="104.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">容器入口</text>
+<path d="M 730,430 L 800,430" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#10-deployment-arrow)"/>
+<rect x="728.0" y="419.0" width="74" height="22" rx="4" fill="white"/>
+<text x="765.0" y="434.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">HTTPS</text>
+<path d="M 460,477 L 460,535 L 190,535 L 190,600" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#10-deployment-arrow)"/>
+<rect x="288.0" y="524.0" width="74" height="22" rx="4" fill="white"/>
+<text x="325.0" y="539.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">事务与快照</text>
+<path d="M 570,477 L 570,600" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#10-deployment-arrow)"/>
+<rect x="539.0" y="527.5" width="62" height="22" rx="4" fill="white"/>
+<text x="570.0" y="542.5" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">本地检索</text>
+<rect x="410" y="65" width="320" height="70" rx="10" fill="#eff6ff" stroke="#7ba5de" stroke-width="1.4"/>
+<text x="570.0" y="94.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">本机浏览器</text>
+<text x="570.0" y="116.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">8088 容器 / 5173 开发 / 8765 原生</text>
+<rect x="40" y="225" width="300" height="76" rx="10" fill="#eff6ff" stroke="#7ba5de" stroke-width="1.4"/>
+<text x="190.0" y="257.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">开发访问 · Vite 5173</text>
+<text x="190.0" y="279.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">Vue 静态资源与 API 开发代理</text>
+<rect x="410" y="385" width="320" height="92" rx="10" fill="#f4f0ff" stroke="#a28acb" stroke-width="1.4"/>
+<text x="570.0" y="414.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">原生 FastAPI 8765 · 单进程</text>
+<text x="570.0" y="436.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">内存 Jobs / Semaphore / SSE 事件</text>
+<text x="570.0" y="458.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">生产访问可托管 frontend/dist</text>
+<rect x="800" y="385" width="300" height="92" rx="10" fill="#edf8f3" stroke="#69ab94" stroke-width="1.4"/>
+<text x="950.0" y="414.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">外部网络</text>
+<text x="950.0" y="436.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">DeepSeek Chat API</text>
+<text x="950.0" y="458.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">高德 Web 服务 API</text>
+<rect x="40" y="600" width="300" height="76" rx="10" fill="#fff6e9" stroke="#d5a15d" stroke-width="1.4"/>
+<text x="190.0" y="632.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">SQLite 文件</text>
+<text x="190.0" y="654.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">backend/data/app.db</text>
+<rect x="420" y="600" width="300" height="76" rx="10" fill="#fff6e9" stroke="#d5a15d" stroke-width="1.4"/>
+<text x="570.0" y="632.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">Chroma + 模型缓存</text>
+<text x="570.0" y="654.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">本地向量索引 / 模型权重缓存</text>
+<rect x="800" y="600" width="300" height="100" rx="10" fill="#edf8f3" stroke="#69ab94" stroke-width="1.4"/>
+<text x="950.0" y="633.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">Docker · 已实测通过</text>
+<text x="950.0" y="655.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">127.0.0.1:8088</text>
+<text x="950.0" y="677.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">独立 SQLite / Chroma 卷</text>
+<text x="28" y="744" fill="#64778b" font-size="13" font-family="Microsoft YaHei,Arial,sans-serif">SQLite / Chroma 不替代任务队列。当前多进程部署会分散内存作业状态，应先改造持久任务与共享事件。</text>
+</svg>

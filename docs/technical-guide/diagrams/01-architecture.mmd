@@ -1,0 +1,14 @@
+flowchart TD
+  ui["浏览器 · Vue 3 / Vite<br/>结构化页面、历史、编辑与导出"]
+  api["FastAPI 接入层<br/>JWT、任务管理、SSE、版本接口"]
+  core["TripMind 领域层<br/>StateGraph、契约、编辑、硬规则"]
+  llm["LLM 适配<br/>LangChain / DeepSeek API"]
+  map["事实 Provider<br/>高德 REST：POI / 天气 / 路线"]
+  rag["本地知识检索<br/>BGE CPU 推理 + Chroma"]
+  db["SQLite 持久化<br/>账号、当前版本指针、JSON 快照"]
+  ui -->|"HTTP / SSE"| api
+  api -->|"调用领域函数"| core
+  core -->|"结构化推理"| llm
+  core -->|"工具调用"| map
+  core -->|"攻略证据"| rag
+  api -->|"Store：校验后保存 / 读取"| db

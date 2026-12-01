@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 740" role="img" aria-labelledby="09-version-cas-title 09-version-cas-desc">
+<title id="09-version-cas-title">图 9  并发修改与版本恢复</title><desc id="09-version-cas-desc">当前版本 v3 客户端 A / B 均读取 expected=3；A 提交修改 BEGIN IMMEDIATE + 核对版本；B 提交修改 等待写锁后重新读取版本；A 提交事务 新增 v4，current_version=4；B 发现 4 ≠ expected 3 回滚并返回 409，不覆盖 v4；恢复历史 v1，expected=4 复制 v1 内容 → 校验 → 新增 v5 保留 v1…v4，不回拨版本指针</desc>
+<defs><marker id="09-version-cas-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#61768b"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#ffffff"/>
+<text x="28" y="34" fill="#183c58" font-size="21" font-weight="700" font-family="Microsoft YaHei,Arial,sans-serif">图 9  并发修改与版本恢复</text>
+<path d="M 410,133 L 410,170 L 195,170 L 195,220" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#09-version-cas-arrow)"/>
+<path d="M 690,133 L 690,170 L 905,170 L 905,220" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#09-version-cas-arrow)"/>
+<path d="M 195,296 L 195,390" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#09-version-cas-arrow)"/>
+<rect x="164.0" y="332.0" width="62" height="22" rx="4" fill="white"/>
+<text x="195.0" y="347.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">版本相等</text>
+<path d="M 905,296 L 905,390" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#09-version-cas-arrow)"/>
+<rect x="868.0" y="332.0" width="74" height="22" rx="4" fill="white"/>
+<text x="905.0" y="347.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">版本已变化</text>
+<path d="M 195,466 L 195,510 L 550,510 L 550,565" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#09-version-cas-arrow)"/>
+<rect x="329.5" y="499.0" width="86" height="22" rx="4" fill="white"/>
+<text x="372.5" y="514.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">用户显式恢复</text>
+<rect x="380" y="65" width="340" height="68" rx="10" fill="#eff6ff" stroke="#7ba5de" stroke-width="1.4"/>
+<text x="550.0" y="93.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">当前版本 v3</text>
+<text x="550.0" y="115.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">客户端 A / B 均读取 expected=3</text>
+<rect x="45" y="220" width="300" height="76" rx="10" fill="#f4f0ff" stroke="#a28acb" stroke-width="1.4"/>
+<text x="195.0" y="252.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">A 提交修改</text>
+<text x="195.0" y="274.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">BEGIN IMMEDIATE + 核对版本</text>
+<rect x="755" y="220" width="300" height="76" rx="10" fill="#f4f0ff" stroke="#a28acb" stroke-width="1.4"/>
+<text x="905.0" y="252.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">B 提交修改</text>
+<text x="905.0" y="274.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">等待写锁后重新读取版本</text>
+<rect x="45" y="390" width="300" height="76" rx="10" fill="#edf8f3" stroke="#69ab94" stroke-width="1.4"/>
+<text x="195.0" y="422.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">A 提交事务</text>
+<text x="195.0" y="444.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">新增 v4，current_version=4</text>
+<rect x="755" y="390" width="300" height="76" rx="10" fill="#fff0ef" stroke="#cf8a84" stroke-width="1.4"/>
+<text x="905.0" y="422.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">B 发现 4 ≠ expected 3</text>
+<text x="905.0" y="444.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">回滚并返回 409，不覆盖 v4</text>
+<rect x="380" y="565" width="340" height="92" rx="10" fill="#fff6e9" stroke="#d5a15d" stroke-width="1.4"/>
+<text x="550.0" y="594.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">恢复历史 v1，expected=4</text>
+<text x="550.0" y="616.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">复制 v1 内容 → 校验 → 新增 v5</text>
+<text x="550.0" y="638.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">保留 v1…v4，不回拨版本指针</text>
+<text x="28" y="709" fill="#64778b" font-size="13" font-family="Microsoft YaHei,Arial,sans-serif">恢复沿用历史天气和路线证据，不自动刷新上游事实。需更新日期时应使用调整接口。</text>
+</svg>

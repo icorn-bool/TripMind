@@ -1,0 +1,92 @@
+{
+  "document_version": "1.1",
+  "document_date": "2026-11-27",
+  "code_delivery": "V1.2",
+  "diagrams": [
+    {
+      "id": "01-architecture",
+      "title": "图 1  系统分层与外部依赖",
+      "width": 1120,
+      "height": 720,
+      "nodes": 7,
+      "edges": 6
+    },
+    {
+      "id": "02-request-flow",
+      "title": "图 2  一次生成请求的关键时序",
+      "width": 1100,
+      "height": 680,
+      "nodes": 8,
+      "edges": 8
+    },
+    {
+      "id": "03-domain-model",
+      "title": "图 3  结构化计划的对象组合",
+      "width": 1100,
+      "height": 590,
+      "nodes": 6,
+      "edges": 6
+    },
+    {
+      "id": "04-stategraph",
+      "title": "图 4  V2 StateGraph 的实际拓扑",
+      "width": 1040,
+      "height": 1040,
+      "nodes": 10,
+      "edges": 12
+    },
+    {
+      "id": "05-structured-repair",
+      "title": "图 5  单次专家调用的结构修复边界",
+      "width": 1100,
+      "height": 690,
+      "nodes": 6,
+      "edges": 6
+    },
+    {
+      "id": "06-rag",
+      "title": "图 6  RAG 索引与在线检索流程",
+      "width": 1160,
+      "height": 800,
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "id": "07-editing",
+      "title": "图 7  修改意图、局部编辑与约束调整",
+      "width": 1160,
+      "height": 800,
+      "nodes": 7,
+      "edges": 7
+    },
+    {
+      "id": "08-database",
+      "title": "图 8  账号、计划指针与版本快照关系",
+      "width": 1160,
+      "height": 650,
+      "nodes": 5,
+      "edges": 4
+    },
+    {
+      "id": "09-version-cas",
+      "title": "图 9  并发修改与版本恢复",
+      "width": 1100,
+      "height": 740,
+      "nodes": 6,
+      "edges": 5
+    },
+    {
+      "id": "10-deployment",
+      "title": "图 10  本机运行、持久化与容器设计边界",
+      "width": 1140,
+      "height": 770,
+      "nodes": 7,
+      "edges": 7
+    }
+  ],
+  "chapters": 24,
+  "source_characters": 43452,
+  "source_lines": 1456,
+  "external_runtime_assets": 0,
+  "html_sha256": "e83e1eb8b7a2cb1684c45d7a4b46c52398198c5067c39fbe98c4267145afd559"
+}

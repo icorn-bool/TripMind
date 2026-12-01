@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 650" role="img" aria-labelledby="08-database-title 08-database-desc">
+<title id="08-database-title">图 8  账号、计划指针与版本快照关系</title><desc id="08-database-desc">users id · INTEGER PK username · UNIQUE password_hash created_at；tripmind_plans plan_id · TEXT PK user_id · FK → users.id current_version created_at；tripmind_versions PK (plan_id, version) plan_id → tripmind_plans.plan_id payload · 完整 JSON change_summary created_at；其他业务表 sessions / plans / user_profile 反馈、配置及成本记录等；读取当前版：所有者 + current_version 读取历史版：所有者 + 指定 version 删除计划：级联删除所属版本</desc>
+<defs><marker id="08-database-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#61768b"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#ffffff"/>
+<text x="28" y="34" fill="#183c58" font-size="21" font-weight="700" font-family="Microsoft YaHei,Arial,sans-serif">图 8  账号、计划指针与版本快照关系</text>
+<path d="M 350,160 L 420,160" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#08-database-arrow)"/>
+<rect x="348.0" y="149.0" width="74" height="22" rx="4" fill="white"/>
+<text x="385.0" y="164.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">1 : N</text>
+<path d="M 740,160 L 810,160" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#08-database-arrow)"/>
+<rect x="738.0" y="149.0" width="74" height="22" rx="4" fill="white"/>
+<text x="775.0" y="164.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">1 : N</text>
+<path d="M 190,260 L 190,420" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#08-database-arrow)"/>
+<rect x="159.0" y="329.0" width="62" height="22" rx="4" fill="white"/>
+<text x="190.0" y="344.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">账号关联</text>
+<path d="M 970,290 L 970,420" fill="none" stroke="#61768b" stroke-width="1.7" marker-end="url(#08-database-arrow)"/>
+<rect x="939.0" y="344.0" width="62" height="22" rx="4" fill="white"/>
+<text x="970.0" y="359.0" text-anchor="middle" fill="#526679" font-size="12" font-family="Microsoft YaHei,Arial,sans-serif">快照读取</text>
+<rect x="30" y="80" width="320" height="180" rx="10" fill="#eff6ff" stroke="#7ba5de" stroke-width="1.4"/>
+<text x="190.0" y="131.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">users</text>
+<text x="190.0" y="153.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">id · INTEGER PK</text>
+<text x="190.0" y="175.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">username · UNIQUE</text>
+<text x="190.0" y="197.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">password_hash</text>
+<text x="190.0" y="219.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">created_at</text>
+<rect x="420" y="80" width="320" height="180" rx="10" fill="#fff6e9" stroke="#d5a15d" stroke-width="1.4"/>
+<text x="580.0" y="131.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">tripmind_plans</text>
+<text x="580.0" y="153.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">plan_id · TEXT PK</text>
+<text x="580.0" y="175.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">user_id · FK → users.id</text>
+<text x="580.0" y="197.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">current_version</text>
+<text x="580.0" y="219.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">created_at</text>
+<rect x="810" y="80" width="320" height="210" rx="10" fill="#fff6e9" stroke="#d5a15d" stroke-width="1.4"/>
+<text x="970.0" y="135.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">tripmind_versions</text>
+<text x="970.0" y="157.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">PK (plan_id, version)</text>
+<text x="970.0" y="179.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">plan_id → tripmind_plans.plan_id</text>
+<text x="970.0" y="201.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">payload · 完整 JSON</text>
+<text x="970.0" y="223.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">change_summary</text>
+<text x="970.0" y="245.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">created_at</text>
+<rect x="30" y="420" width="320" height="110" rx="10" fill="#f3f5f8" stroke="#a0acbd" stroke-width="1.4"/>
+<text x="190.0" y="458.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">其他业务表</text>
+<text x="190.0" y="480.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">sessions / plans / user_profile</text>
+<text x="190.0" y="502.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">反馈、配置及成本记录等</text>
+<rect x="640" y="420" width="430" height="110" rx="10" fill="#edf8f3" stroke="#69ab94" stroke-width="1.4"/>
+<text x="855.0" y="458.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">读取当前版：所有者 + current_version</text>
+<text x="855.0" y="480.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">读取历史版：所有者 + 指定 version</text>
+<text x="855.0" y="502.0" text-anchor="middle" fill="#223c52" font-size="15" font-family="Microsoft YaHei,Arial,sans-serif">删除计划：级联删除所属版本</text>
+<text x="28" y="605" fill="#64778b" font-size="13" font-family="Microsoft YaHei,Arial,sans-serif">图中字段来自实际建表语句。current_version 是应用维护的指针，不是指向版本表的数据库外键。</text>
+<text x="28" y="629" fill="#64778b" font-size="13" font-family="Microsoft YaHei,Arial,sans-serif">不可覆盖指 API 采用追加快照语义；数据库未设置防篡改触发器，管理员仍可直接修改文件。</text>
+</svg>

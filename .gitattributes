@@ -1,2 +1,3 @@
 # Patch context must keep its original whitespace and Unix line endings.
 patches/*.patch text eol=lf -whitespace
+source/** text eol=lf

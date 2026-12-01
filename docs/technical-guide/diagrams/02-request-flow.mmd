@@ -1,0 +1,17 @@
+flowchart TD
+  u["① 前端提交 TravelRequest<br/>Authorization: Bearer JWT"]
+  a["② FastAPI 校验与限额<br/>创建内存 Job，返回 202"]
+  s["③ 前端连接 SSE<br/>按游标接收节点进度"]
+  g["④ 获取并发执行名额<br/>generate() 运行 StateGraph"]
+  v["⑤ 形成结构化计划<br/>规则通过后交给 Store"]
+  d["⑥ SQLite 事务提交<br/>当前指针 + v1 快照"]
+  c["⑦ emit complete(plan)<br/>前端接收已持久化结果"]
+  f["异常路径<br/>emit error，不保存失败计划"]
+  u -->|"POST /jobs"| a
+  a -->|"job_id"| s
+  a -->|"异步作业"| g
+  g -->|"progress 持续写入事件列表"| v
+  v -->|"create(owner, plan)"| d
+  d -->|"提交成功后通知"| c
+  g -->|"失败 / 超时"| f
+  c -->|"已建立的 SSE 连接接收"| s

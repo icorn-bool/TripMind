@@ -1,0 +1,10 @@
+flowchart TD
+  users["users<br/>id · INTEGER PK<br/>username · UNIQUE<br/>password_hash<br/>created_at"]
+  plans["tripmind_plans<br/>plan_id · TEXT PK<br/>user_id · FK → users.id<br/>current_version<br/>created_at"]
+  versions["tripmind_versions<br/>PK (plan_id, version)<br/>plan_id → tripmind_plans.plan_id<br/>payload · 完整 JSON<br/>change_summary<br/>created_at"]
+  legacy["其他业务表<br/>sessions / plans / user_profile<br/>反馈、配置及成本记录等"]
+  note["读取当前版：所有者 + current_version<br/>读取历史版：所有者 + 指定 version<br/>删除计划：级联删除所属版本"]
+  users -->|"1 : N"| plans
+  plans -->|"1 : N"| versions
+  users -->|"账号关联"| legacy
+  versions -->|"快照读取"| note
